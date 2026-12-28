@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.4
+- Seguridad: al escribir una ficha, Claude solo puede ver la carpeta de ese video y la de fichas. No llega a las claves, la cuenta ni el resto de la PC.
+- Seguridad: los datos de ritmo y de tomas de un video se limpian antes de mostrarse.
+
 ## 1.1.3
 - Se puede instalar pasándole a Claude el enlace del repositorio, o con una sola línea en PowerShell, sin bajar el ZIP.
 - Claude entiende el pedido de actualizar dicho de cualquier forma.

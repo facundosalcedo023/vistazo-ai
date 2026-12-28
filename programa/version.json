@@ -1,6 +1,6 @@
 {
-  "version": "1.1.3",
+  "version": "1.1.4",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Pedile a Claude que actualice Vistazo con tus propias palabras."
+  "notas": "Mejoras de seguridad. Conviene actualizar."
 }

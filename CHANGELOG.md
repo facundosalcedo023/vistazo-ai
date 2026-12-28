@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.3.0
+- El diseño nuevo llega a todas las pantallas: Ajustes, link del curso, análisis en curso, métricas, informe, chat, cola, menús y avisos.
+- La app abre sin esperar a que se revise todo el disco. Con muchos videos guardados podía quedarse trabada en la animación de inicio.
+
 ## 1.2.0
 - Diseño nuevo en toda la app: barra lateral, portada, carpetas y videos.
 - La pantalla de cada video tiene el reproductor a la izquierda y sus datos a la derecha.

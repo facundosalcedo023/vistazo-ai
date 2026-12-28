@@ -114,7 +114,9 @@ Opciones de un análisis, solo si la persona las pide: `question`, `start`, `end
 
 ### Actualizar la app a pedido
 
-Cuando la persona pide «actualizá Vistazo» o algo parecido:
+Vale dicho de cualquier forma: «actualizar», «actualizá Vistazo», «ponelo al día», «bajá la última versión», «quiero lo nuevo», con o sin tildes o con errores de tipeo. Cuenta la intención. No es lo mismo que «actualizá el análisis» de un video, que es volver a analizarlo.
+
+Pasos:
 
 1. Escribir `RAIZ/Videos/queue/actualizar-<AAAAMMDD-HHMMSS>.json` con `{"actualizar":true}`. Si solo pregunta si hay una versión nueva, usar `"ver"` en vez de `true`.
 2. Leer cada 5 segundos el `.status.json` con el mismo nombre. `actualizando` quiere decir que se está bajando y que la app se va a reiniciar sola.

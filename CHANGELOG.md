@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.3
+- Se puede instalar pasándole a Claude el enlace del repositorio, o con una sola línea en PowerShell, sin bajar el ZIP.
+- Claude entiende el pedido de actualizar dicho de cualquier forma.
+
 ## 1.1.2
 - Se le puede pedir a Claude que actualice Vistazo.
 - La guía explica cómo usarlo dentro de un proyecto de Claude.

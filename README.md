@@ -72,6 +72,20 @@ Los análisis los hace Claude. Pero todo queda en carpetas comunes de tu PC: con
 6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
 7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
 
+### Con Claude, sin bajar el ZIP
+
+En la app de Claude, abrí la pestaña **Code**, empezá una sesión **local** y escribí:
+
+> Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai
+
+Claude te pide permiso, lo instala y te guía. Si preferís hacerlo vos, abrí **PowerShell** desde el menú Inicio y pegá esta línea:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.ps1 | iex"
+```
+
+Después seguí desde el paso 5 de arriba. En un proyecto de Claude, primero instalalo así y después [conectá tu carpeta](#primeros-pasos).
+
 ### En Mac y Linux (en prueba)
 
 1. Abrí la **Terminal**. En Mac: Cmd + Espacio, escribí `Terminal` y Enter.
@@ -128,7 +142,7 @@ Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nu
 
 También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar. En Mac y Linux, pegá en la Terminal la misma línea con la que lo instalaste.
 
-**También se lo podés pedir a Claude:** con Vistazo abierto, escribí `/watch actualizá Vistazo` en Claude Code. Lo actualiza y te avisa a qué versión pasó. No hace falta conectar GitHub.
+**También se lo podés pedir a Claude:** con Vistazo abierto, escribí `/watch actualizá Vistazo` en Claude Code, o decilo con tus palabras. Lo actualiza y te avisa a qué versión pasó. No hace falta conectar GitHub.
 
 De todas las formas se reemplaza el programa viejo y **se conserva todo lo tuyo**: videos, análisis, carpetas, claves, ajustes y fichas.
 

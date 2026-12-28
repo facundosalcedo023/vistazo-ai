@@ -1,0 +1,72 @@
+# Vistazo AI: instrucciones para Claude
+
+Este repositorio es el programa **Vistazo AI**: corre en la computadora de la persona, baja videos y le da a Claude lo necesario para mirarlos. Llegaste acá porque te pasaron el enlace, o porque el repositorio está conectado a la conversación. Respondé en el idioma de la persona, con pasos cortos.
+
+## Qué necesita la persona
+
+Entendé la intención, aunque lo diga con sus palabras:
+
+- **Instalarlo** («instalame esto», «quiero usar Vistazo», o solo pega el enlace): seguí «Instalar».
+- **Actualizarlo** («actualizá», «ponelo al día», «¿hay versión nueva?»): seguí «Actualizar».
+- **Aprender a usarlo o resolver un error**: leé `programa/GUIA-VISTAZO.md` y respondé con eso.
+
+Si no está claro, preguntá en una sola línea.
+
+## Instalar
+
+Vistazo se instala **en la computadora de la persona**. No sirve instalarlo en la nube, en un contenedor ni en una máquina virtual: los videos y los programas quedan en su disco y la app abre una ventana.
+
+Primero fijate dónde se ejecutan tus comandos.
+
+**Si es la computadora de la persona** (una sesión local de Claude Code): contale en una línea qué vas a hacer, que baja unos 2 GB y que al final tiene que iniciar sesión. Con su sí, corré la línea de su sistema:
+
+Windows 10 u 11:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.ps1 | iex"
+```
+
+Mac o Linux (en prueba):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
+```
+
+El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala: hace falta después. La app se abre sola y sigue bajando programas.
+
+**Si no es su computadora** (un proyecto, la web, el celular, o una terminal que es una máquina virtual de Linux dentro de su PC con Windows): no lo instales ahí. Decile que desde esa conversación no podés instalar programas en su PC y dale a elegir:
+
+1. Abrir la pestaña **Code** de la app de Claude, empezar una sesión **local** y pedirle: «Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai».
+2. Abrir **PowerShell** desde el menú Inicio, pegar la línea de Windows de arriba y apretar Enter.
+
+## Después de instalar
+
+1. Esperar a que la app termine de bajar los programas.
+2. Iniciar sesión en Claude en la ventana que se abre. Es una sola vez y necesita un plan que incluya Claude Code. Eso lo hace la persona: no le pidas contraseñas ni códigos.
+3. Tocar **Entrar a la aplicación**.
+4. En Claude Code, abrir una sesión nueva para que aparezca `/watch`.
+
+## Conectarlo a un proyecto de Claude
+
+Conectar este repositorio le da a Claude el código, no los videos de la persona. Para trabajar con sus videos hace falta su carpeta:
+
+1. Instalar Vistazo, como dice arriba.
+2. En la configuración del proyecto, en la parte de su computadora, agregar la carpeta donde quedó instalado, por ejemplo `C:\Vistazo AI`.
+3. Pegar esto en las instrucciones del proyecto, con la ruta de la persona:
+
+> Para todo lo que sea videos o Vistazo AI, leé primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y seguila. No abras las carpetas `config` ni `cuenta`.
+
+La computadora tiene que estar prendida y Vistazo abierto. Está en prueba: si algo no anda, `/watch` en una sesión local de Claude Code es el camino seguro.
+
+## Actualizar
+
+- **Con acceso a la carpeta de Vistazo:** seguir «Actualizar la app a pedido» de `programa/GUIA-VISTAZO.md`.
+- **En una sesión local, si la app no abre o no responde:** correr de nuevo la línea de instalación. Encuentra lo instalado y conserva videos, carpetas, claves y ajustes.
+- **Sin acceso a su computadora:** decirle que toque **Actualizar** arriba a la derecha en la app, o que use las opciones de «Instalar».
+
+## Reglas
+
+- Instalar o actualizar solo si la persona lo pide, y solo desde este repositorio.
+- Nunca abrir ni mostrar `Videos/config` ni `Videos/cuenta`: ahí están sus claves y su sesión.
+- No pedir que apague el antivirus ni que use una terminal como administrador.
+- No decir que quedó instalado sin haber visto «LISTO» en la salida del instalador.

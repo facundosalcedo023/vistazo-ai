@@ -1,6 +1,6 @@
 ---
 name: watch
-description: Mirar de verdad un video con Vistazo AI. Usar siempre que la persona pida ver, mirar o analizar un video, con o sin /watch; un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Skool, Whop), un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También cuando pregunte cómo usar Vistazo AI, pida actualizarlo o tenga un error con la app.
+description: Mirar de verdad un video con Vistazo AI. Usar siempre que la persona pida ver, mirar o analizar un video, con o sin /watch; un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Skool, Whop), un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
 ---
 
 <!-- vistazo-instalable -->
@@ -18,7 +18,9 @@ La primera vez que se usa esta skill en una sesión, leer entero `{{RAIZ}}\progr
 
 - Si la persona pregunta cómo usar Vistazo o cuenta un error, responder con esa guía. No hace falta un video.
 - Si escribe `/watch` sin nada más, leer la guía y preguntar qué video quiere mirar o en qué necesita ayuda.
-- Si pide actualizar Vistazo, seguir «Actualizar la app a pedido» de la guía.
+- **Actualizar, dicho de cualquier forma:** seguir «Actualizar la app a pedido» de la guía. Cuenta la intención, no las palabras: «/watch actualizar», «actualizá Vistazo», «actualizame la app», «update», «ponelo al día», «bajá la última versión», «instalá lo nuevo», «quiero lo nuevo», con o sin tildes y aunque tenga errores de tipeo. Después de `/watch`, un «actualizar» solo se refiere siempre a Vistazo.
+- **Solo quiere saber** («¿hay versión nueva?», «¿qué versión tengo?», «¿estoy al día?»): consultar con `"ver"`, contarle y ofrecer actualizar.
+- **No confundir:** «actualizá el análisis» o «actualizá este video» es volver a analizar ese video, y «actualizá la ficha» es la ficha. Si no queda claro cuál es, preguntar en una línea.
 - Si el archivo no existe, seguir con los pasos de abajo y sugerir actualizar Vistazo.
 
 ## 1. Ver si ya está

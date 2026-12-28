@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.4
+- Un video se puede exportar sin entrar: al pasar el mouse aparece el ícono de exportar arriba a la izquierda.
+
 ## 1.3.3
 - La guía explica cada forma de usar `/watch` y para qué sirve. Escribiendo `/watch` solo, Claude te las cuenta.
 

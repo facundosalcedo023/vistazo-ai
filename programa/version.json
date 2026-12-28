@@ -1,6 +1,6 @@
 {
-  "version": "1.3.3",
+  "version": "1.3.4",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Guía de todas las formas de usar /watch y para qué sirve cada una."
+  "notas": "Exportar un video desde su tarjeta, sin entrar."
 }

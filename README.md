@@ -136,6 +136,23 @@ Más formas de usarlo:
 - **Aparece una cuenta regresiva:** es normal. Vistazo deja una pausa entre un video de YouTube y el siguiente para que no te bloquee. Se cambia en Ajustes.
 - **YouTube dice que confirmes que no sos un robot:** en Ajustes está la solución paso a paso.
 
+## Formas de usar `/watch`
+
+Se escribe en Claude Code, con Vistazo abierto. No hace falta memorizarlas: también lo entiende dicho con tus palabras.
+
+| Escribís | Para qué sirve |
+|---|---|
+| `/watch` | Que Claude te cuente qué podés hacer |
+| `/watch <link>` | Entender un video sin verlo entero |
+| `/watch <link> ¿qué herramienta usa?` | Buscar un dato puntual, con el minuto |
+| `/watch <link> del 2:10 al 3:40` | Mirar solo una parte y gastar menos |
+| `/watch <canal de YouTube>` | Estudiar a un creador: elegís qué videos |
+| `/watch <archivo o PDF de tu PC>` | Revisar un video tuyo o leer una guía |
+| `/watch <nombre, creador o carpeta>` | Volver a lo que ya tenés guardado |
+| `/watch compará estos videos: …` | Ver qué tienen en común los que funcionan |
+| `/watch ¿qué aprendimos sobre …?` | Consultar tus fichas |
+| `/watch actualizar` | Pasar a la última versión |
+
 ## Actualizar
 
 Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nueva, aparece el botón **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha).

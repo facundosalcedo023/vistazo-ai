@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.3
+- La guía explica cada forma de usar `/watch` y para qué sirve. Escribiendo `/watch` solo, Claude te las cuenta.
+
 ## 1.3.2
 - Al exportar una carpeta, el archivo se llama «Carpeta - Nombre», para distinguirlo del de un video.
 

@@ -8,7 +8,7 @@ Entendé la intención, aunque lo diga con sus palabras:
 
 - **Instalarlo** («instalame esto», «quiero usar Vistazo», o solo pega el enlace): seguí «Instalar».
 - **Actualizarlo** («actualizá», «ponelo al día», «¿hay versión nueva?»): seguí «Actualizar».
-- **Aprender a usarlo o resolver un error**: leé `programa/GUIA-VISTAZO.md` y respondé con eso.
+- **Aprender a usarlo o resolver un error**: leé `programa/GUIA-VISTAZO.md` y respondé con eso. Las formas de usar `/watch` y para qué sirve cada una están en su sección 6.
 
 Si no está claro, preguntá en una sola línea.
 

@@ -99,6 +99,40 @@ Para gastar menos del plan: detalle Eficiente o Solo transcripción, Visión bá
 
 ## 6. Pedirle cosas a la app desde Claude Code
 
+### Formas de usar `/watch` y para qué sirve cada una
+
+La persona no necesita recordar comandos: puede escribir `/watch` y lo que quiere con sus palabras, o pedirlo sin `/watch`. Esta tabla sirve para elegir qué hacer y para explicárselo cuando pregunta.
+
+| Qué escribe | Qué hace Claude | Para qué sirve |
+|---|---|---|
+| `/watch` solo, o «¿para qué sirve?» | Muestra estas formas en pocas líneas y pregunta qué quiere hacer | Empezar |
+| `/watch <link>` | Pregunta la carpeta, manda el video a la app, espera, lo mira y cuenta lo principal | Entender un video sin verlo entero |
+| `/watch <link> ¿pregunta?` | Lo analiza buscando esa respuesta y contesta eso primero, con el minuto | Sacar un dato puntual: un paso, un precio, una herramienta |
+| `/watch <link> del 2:10 al 3:40` | Analiza solo ese tramo | Videos largos, y gastar menos del plan |
+| `/watch <link> solo lo que dice` | Usa el detalle Solo transcripción | Charlas y podcasts, donde la imagen no importa |
+| Varios links juntos | Los pone en la cola y se hacen de a uno | Dejar una tanda preparada |
+| `/watch <canal o lista de YouTube>` | Muestra los videos y pregunta cuáles: últimos, más vistos o todos | Estudiar a un creador completo |
+| `/watch <archivo o PDF de la computadora>` | Lo analiza sin subirlo a ningún sitio. De un PDF cita páginas | Revisar un video propio antes de publicarlo, o leer un libro o una guía |
+| `/watch <link de un curso>` | Lo analiza con el link completo que da **Conseguir el link del curso**. Vence rápido | Convertir clases en apuntes |
+| `/watch <nombre de un video guardado>` | Busca el que ya está y lo mira, sin volver a analizarlo | Retomar un video o preguntarle algo más |
+| Lo que copia **Copiar para Claude** | Va directo a ese video | Cuando hay nombres repetidos |
+| `/watch <creador>` o `/watch <carpeta>` | Busca todos los suyos. Si son varios, pregunta cuáles mirar | Trabajar con un grupo de videos |
+| «Compará estos videos» | Mira las imágenes de cada uno y dice en qué se parecen y en qué no | Descubrir el patrón de lo que funciona |
+| «Aprendé este estilo» | Saca reglas concretas de edición, guion o animación, con sus minutos | Usarlas como referencia para crear algo propio |
+| «Mirá de cerca el segundo 12» | Pide a la app un tramo cuadro por cuadro | Entender una transición, un gesto o un efecto |
+| «¿Qué aprendimos sobre X?» | Busca en `RAIZ/Análisis/Aprendizajes/INDICE.md` y en las fichas | Consultar lo acumulado como un segundo cerebro |
+| `/watch actualizar` | Actualiza Vistazo y dice a qué versión pasó | Tener lo último |
+| `/watch ¿hay versión nueva?` | Solo consulta, sin instalar nada | Saber si está al día |
+| `/watch` y un error o una captura | Busca la solución en la sección 7 | Resolver problemas |
+
+**Si no queda claro qué forma quiere:** con un link, analizarlo; con un nombre, buscarlo entre los guardados; con una pregunta sobre la app, responder con esta guía. Si sigue la duda, preguntar en una línea.
+
+**Al explicarlas:** no copiar la tabla entera. Dar las 4 o 5 que le sirven a esa persona, cada una con un ejemplo para copiar.
+
+**Desde la app o desde `/watch`:** la app conviene para pegar links, ordenar carpetas y leer informes. `/watch`, para que Claude mire las imágenes, compare varios videos o use lo aprendido en otra tarea. Los dos usan la misma biblioteca.
+
+### Cómo se manda un pedido
+
 La app tiene que estar abierta y con todos los programas instalados. Se escribe un archivo `RAIZ/Videos/queue/<nombre>.json` y la respuesta aparece en `<nombre>.status.json`.
 
 | Pedido | Contenido |

@@ -26,7 +26,10 @@ async function sample(p,o={}){const imagenes=[];for(const b of o.images||[]){con
 sample.json=async(p,o)=>{const t=(await sample(plano(p)+'\n\nRespondé únicamente con JSON válido.',o)).text,m=t.match(/```(?:json)?\s*([\s\S]*?)```/),x=(m?m[1]:t).trim(),a=x.search(/[\[{]/),z=Math.max(x.lastIndexOf(']'),x.lastIndexOf('}'));try{return JSON.parse(x.slice(a,z+1))}catch{throw err({code:'bad_json',message:'Claude no devolvió el formato esperado.'})}};
 sample.limits=async()=>({images:{maxCount:20}});
 window.claude=Object.freeze({use:async k=>k==='desktop'?D:k==='sample'?sample:null});V.pide=pide;
-const seed=(k,v)=>{try{if(localStorage.getItem('watch.'+k)==null)localStorage.setItem('watch.'+k,JSON.stringify(v))}catch{}};seed('base',V.base);seed('fichaDir',V.fichas);
+const seed=(k,v)=>{try{if(localStorage.getItem('watch.'+k)==null)localStorage.setItem('watch.'+k,JSON.stringify(v))}catch{}};/* los ajustes también se guardan en la carpeta de Vistazo: si se reinstala, se cambia de navegador o se borra su memoria, vuelven solos */
+try{for(const [k,v] of Object.entries(V.ajustes||{}))if(/^(watch\.|ytUpdAt$)/.test(k)&&localStorage.getItem(k)==null)localStorage.setItem(k,String(v))}catch{}
+{let t=0;const guardaAj=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(watch\.|ytUpdAt$)/.test(k))o[k]=localStorage.getItem(k)}pide('ajustes',o).catch(()=>{})},sI=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){sI.call(this,k,v);if(this===localStorage&&/^(watch\.|ytUpdAt$)/.test(k)){clearTimeout(t);t=setTimeout(guardaAj,600)}};setTimeout(guardaAj,4000)}
+seed('base',V.base);seed('fichaDir',V.fichas);
 new EventSource('/api/vivo?t='+V.token);
 /* los enlaces se abren en el navegador de siempre, no en esta ventana */
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a&&/^https?:/i.test(a.href)&&!a.href.startsWith(location.origin)){e.preventDefault();pide('shell/abrirUrl',{u:a.href}).catch(()=>{})}},true);

@@ -1,30 +1,99 @@
 # Vistazo AI
 
-Claude mira videos por vos. Pegás un link (YouTube, TikTok, Instagram, Pinterest, Vimeo, Skool, Whop y más) o un archivo, y Vistazo baja el video, saca cuadros, transcribe, reconoce sonidos y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
+**Claude mira videos por vos.** Pegás un link, un archivo o un PDF. Vistazo lo baja, lo desarma cuadro por cuadro, transcribe lo que se dice, mide lo que suena y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
+
+**[Ir a cómo instalarlo](#cómo-instalarlo)**
 
 ![Vistazo AI](docs/vistazo.png)
 
-## Instalar
+## ¿Qué problema resuelve?
 
-1. Tocá el botón verde **Code** y después **Download ZIP**.
-2. Clic derecho sobre el archivo bajado > **Extraer todo**.
-3. Entrá a la carpeta y abrí **Instalar Vistazo**.
+Si le pegás un link de video a una inteligencia artificial, muchas veces solo lee el título o los subtítulos. Se pierde lo que se ve: los cortes, los gestos, los textos en pantalla, el ritmo, la música.
 
-Listo: queda un ícono en el Escritorio y en el menú Inicio, y la app se abre sola.
+Vistazo prepara el video para que Claude sí pueda verlo:
 
-- **Si Windows dice «Windows protegió su PC»**: tocá **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
-- **La primera vez** baja los programas que usa (unos 2 GB) y puede tardar un rato.
-- **Al final te pide iniciar sesión en Claude**: se abre el navegador, entrás con tu cuenta y autorizás. Es una sola vez.
+1. **Baja** el video y sus datos.
+2. **Saca cuadros** de las escenas y tiras de cuadros seguidos, para que se note el movimiento.
+3. **Transcribe** lo que se dice, con el minuto exacto.
+4. **Mide el sonido:** música, efectos, silencios y entonación. Claude no oye el audio: lo recibe por escrito.
+5. **Escribe el informe**, y después le podés hacer preguntas sobre ese video.
+
+## Para qué se usa
+
+### Estudiar referentes
+Guardá los videos de creadores que te gustan y pedí que te explique cómo están hechos: el gancho de los primeros segundos, el ritmo de los cortes, los planos, los textos, la música y la estructura. Pegando un canal o una lista de YouTube, elegís qué videos analizar.
+
+*«¿Qué hace en los primeros 5 segundos para que no me vaya?»*
+
+### Aprender un estilo para crear lo tuyo
+Juntá en una carpeta varios videos de un mismo estilo de animación, edición o guion. Después usalos como referencia cuando armes tus propios videos con Claude.
+
+*«Compará estos videos y decime qué tienen en común en la edición.»*
+
+### Estudiar cursos y acumular conocimiento
+Convertí clases, tutoriales y charlas en apuntes con tiempos. De cada video nuevo, Claude escribe una **ficha** con lo que enseña, y todas quedan en un índice. Con el tiempo tenés tu propia biblioteca de teoría para consultar.
+
+*«¿En qué clase explicaban cómo poner el precio? Llevame al minuto.»*
+
+### Leer PDF
+Sumá libros, guías y apuntes. Vistazo saca el texto, mira los gráficos y las imágenes, y responde citando la página. Quedan en las mismas carpetas que tus videos.
+
+### Analizar tus propios videos
+Pasale un video antes de publicarlo y pedile una opinión sobre el gancho, el ritmo o la claridad.
+
+### Trabajar en equipo
+Exportá un video o una carpeta completa en un solo archivo. La otra persona lo arrastra a su Vistazo y ve todo el análisis, sin volver a hacerlo.
+
+## Todo lo que podés hacer
+
+| | |
+|---|---|
+| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Vimeo, Skool, Whop, archivos de tu PC y PDF |
+| **Analizar** | Un video, varios juntos, un canal o una lista. También un tramo o momentos puntuales |
+| **Nivel de detalle** | Desde solo la transcripción hasta el máximo de cuadros |
+| **Ver** | Cuadros clave, movimiento, cortes, ritmo y desarme toma por toma |
+| **Preguntar** | Chat sobre cada video, con respuestas que citan el minuto |
+| **Ordenar** | Carpetas y subcarpetas con colores, creador, buscador, y orden a tu gusto arrastrando |
+| **Compartir** | Exportar e importar videos o carpetas completas |
+| **Claude Code** | Comando `/watch` para pedirle a Claude que mire un video, nuevo o guardado |
+
+### ¿Y con ChatGPT u otra inteligencia artificial?
+Los análisis los hace Claude. Pero todo queda en carpetas comunes de tu PC: con **Ver archivos** abrís la de cada video y podés subir el informe, la transcripción y los cuadros a la herramienta que uses.
+
+## Cómo instalarlo
+
+### En Windows 10 u 11
+
+1. **Bajalo:** [tocá acá para descargar Vistazo](https://github.com/facundosalcedo023/vistazo-ai/archive/refs/heads/main.zip). También podés tocar el botón verde **Code** y después **Download ZIP**.
+2. **Descomprimilo:** andá a Descargas, clic derecho sobre el archivo > **Extraer todo** > **Extraer**.
+3. **Abrí el instalador:** entrá a la carpeta y hacé doble clic en **Instalar Vistazo**.
+4. **Si Windows dice «Windows protegió su PC»:** tocá **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
+5. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
+6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
+7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
+
+### En Mac y Linux (en prueba)
+
+1. Abrí la **Terminal**. En Mac: Cmd + Espacio, escribí `Terminal` y Enter.
+2. Copiá esta línea, pegala y apretá Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
+```
+
+3. Vistazo se abre solo. Seguí desde el paso 5 de arriba.
+
+Conviene tener Chrome, Edge o Brave: así se abre en su propia ventana. Si no, se abre en tu navegador.
 
 ## Qué necesitás
 
-- Windows 10 u 11 de 64 bits. No hace falta ser administrador.
+- Windows 10 u 11 de 64 bits, macOS 12 o más nuevo, o un Linux de escritorio como Ubuntu, Fedora, Debian o Mint. No hace falta ser administrador.
 - Una cuenta de Claude con un plan que incluya Claude Code. Los análisis usan tu plan.
-- Unos 5 GB libres, más lo que pesen tus videos.
+- Unos 6 GB libres, más lo que pesen tus videos.
 
 ## Dónde queda cada cosa
 
-El instalador elige el disco interno con más lugar y crea una sola carpeta:
+En Windows, el instalador elige el disco interno con más lugar. En Mac y Linux usa tu carpeta personal. Crea una sola carpeta:
 
 ```
 Vistazo AI\
@@ -36,21 +105,37 @@ Vistazo AI\
 
 Las reglas de las fichas están en `Análisis\CLAUDE.md`. Podés cambiarlas: Vistazo nunca pisa ese archivo.
 
-## Usarlo
+## Primeros pasos
 
-- **Desde la app:** pegá uno o varios links y tocá **Analizar**.
-- **Desde Claude Code:** `/watch <link>`, o «mirate tal video» con el nombre de uno guardado. Vistazo tiene que estar abierto.
-- **Compartir un análisis:** botón **Exportar** dentro del video. La otra persona usa **Importar**.
+1. Creá una carpeta, por ejemplo «Referentes».
+2. Entrá, pegá el link de un video corto y tocá **Analizar**.
+3. Mientras tanto podés seguir usando la app. Un video corto tarda unos minutos; uno largo, bastante más.
+4. Cuando termine, leé el informe y hacele preguntas en el chat del video.
+
+Más formas de usarlo:
+
+- **Desde Claude Code:** `/watch <link>`, o «mirate tal video» con el nombre de uno guardado. Vistazo tiene que estar abierto. La primera vez en cada sesión, Claude lee la [guía completa de la app](programa/GUIA-VISTAZO.md), así que también podés preguntarle cómo se hace algo o qué significa un error.
+- **Compartir un análisis:** botón **Exportar** dentro del video. La otra persona usa **Importar** o arrastra el archivo a la carpeta donde lo quiere.
+- **Compartir una carpeta completa:** entrá a la carpeta y tocá **Exportar carpeta**. Van todos sus videos y subcarpetas en un solo archivo.
 - **Cursos de Skool, Whop o Vimeo:** botón **Conseguir el link de un curso**. Usalo con cursos a los que tenés acceso.
+- **Aparece una cuenta regresiva:** es normal. Vistazo deja una pausa entre un video de YouTube y el siguiente para que no te bloquee. Se cambia en ⚙.
 - **YouTube dice que confirmes que no sos un robot:** en ⚙ está la solución paso a paso.
 
 ## Actualizar
 
-Cuando hay una versión nueva aparece el botón **Actualizar** arriba a la derecha. Tus videos, carpetas y ajustes no se tocan. También podés bajar el ZIP de nuevo y abrir el instalador.
+Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nueva, aparece el botón **Actualizar** arriba a la derecha.
+
+También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar.
+
+De las dos formas se reemplaza el programa viejo y **se conserva todo lo tuyo**: videos, análisis, carpetas, claves, ajustes y fichas.
 
 ## Desinstalar
 
 Borrá los íconos y la carpeta `Vistazo AI`. Ojo: ahí adentro están tus videos y análisis.
+
+## Uso responsable
+
+Usalo para estudiar y con contenido al que tenés acceso. Los videos son de sus autores: no los vuelvas a publicar sin permiso.
 
 ## Privacidad
 

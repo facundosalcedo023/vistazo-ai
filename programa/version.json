@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Primera versión instalable."
+  "notas": "Carpetas completas para exportar e importar, arrastrar archivos, y versión de prueba para Mac y Linux."
 }

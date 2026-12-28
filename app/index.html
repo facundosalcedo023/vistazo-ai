@@ -37,6 +37,7 @@ input[type=text],input[type=number],select,textarea{background:var(--panel);bord
 .capg h5{margin:16px 0 10px;font-size:16px;color:var(--ink)}.capg p.note{margin:0}.capg .cv{margin:16px 0 12px}
 .cv{display:grid;gap:12px;background:#2b2b30;border-radius:12px;padding:16px;font-size:15px;color:#fff}.cm,.cd{background:#000;border-radius:8px;display:grid;overflow:hidden}.cm{width:max-content;max-width:100%;justify-self:end}.cm span{padding:8px 16px}.cm .on{background:#3a3a40;box-shadow:inset 3px 0 0 var(--red);font-weight:700}.cd{padding:12px 14px;gap:4px;width:max-content;max-width:100%}.cd mark{background:var(--red);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700}
 .works>.mono{color:var(--muted);margin-right:4px}
+button.wkb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:auto;padding:9px 18px}.wks{display:flex;gap:14px;font-size:13px;font-weight:600;color:var(--muted)}.wkb:hover .wks{color:#fff}.wks>span{display:inline-flex;align-items:center;gap:6px}.wks svg{width:17px;height:17px}
 .wk{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:16px}
 .wk svg{width:30px;height:30px;color:var(--red);flex:none}
 .wk.soft{color:var(--muted);font-weight:500;padding-left:16px}
@@ -154,7 +155,7 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .it[disabled]{opacity:.55;cursor:default}
 .fact{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
 .fc:hover .fact,.fc:focus-within .fact,.fc.menu .fact{opacity:1}
-.fc>.fact{left:10px;gap:5px}.fc>.fact button{flex:1 1 auto;padding:0 6px;min-width:0}.fc>.fact .fpal{flex:0 0 38px;padding:0;display:grid;place-items:center}.fpal svg{width:21px;height:21px}
+.fc>.fact{left:10px;gap:5px}.fc>.fact button{flex:1 1 auto;padding:0 3px;min-width:0;font-size:12px}.fc>.fact .fpal{flex:0 0 34px;padding:0;display:grid;place-items:center}.fpal svg{width:21px;height:21px}
 .fcp{padding:10px 10px 8px;display:grid;gap:14px}.fcp b{font-size:16px}.fcg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fcg button{width:100%;aspect-ratio:1;min-height:0;padding:0;border-radius:12px;background:var(--sw);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.fcg button:hover{transform:scale(1.08)}.fcg button.on,.fcx.on{outline:2.5px solid var(--ink);outline-offset:2px}.fcx{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;border-radius:12px;background:var(--panel2);cursor:pointer;font-weight:700;font-size:15px}.fcx input{width:32px;height:30px;min-height:0;padding:0;border:0;background:none;cursor:pointer}
 .fact button{min-height:38px;padding:0 12px;font-size:13px}
 .fact button.arm{background:var(--red);color:#fff;border-color:transparent}
@@ -200,7 +201,7 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .who-src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}.who-src svg{width:22px;height:22px;flex:none}.who-src a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.who-src a:hover{color:var(--red)}.who-src .note{margin:0}#vSrc{border-top:0;padding-top:0;margin-top:10px}
 .who-done{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;font-weight:600}.who.ok{border-color:var(--line)}.mv input{min-height:44px;width:200px}
 .mv{display:flex;gap:8px;align-items:center}.mv select{min-height:44px;width:auto;max-width:280px}
-.vbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}.vbar .back{margin:0}.expw{position:relative}#expBtn,.impb{display:inline-flex;align-items:center;gap:9px}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.vbar .back{margin:0}.expw{position:relative}#expBtn,.impb{display:inline-flex;align-items:center;gap:9px}
 .req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center;margin:18px 0 22px;padding:24px 26px;border-radius:20px;border:1.5px solid var(--red);background:color-mix(in srgb,var(--red) 9%,var(--panel))}.req.hidden{display:none}.req h3{margin:0;font-size:24px}.req p{margin:6px 0 10px;font-size:16px}.req ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:16px}.req li.now{font-weight:700}.req li.bad{color:var(--red);font-weight:700}.req .primary{min-height:58px;padding:0 28px;font-size:18px}@media(max-width:760px){.req{grid-template-columns:minmax(0,1fr)}}
 #vHome.locked .srcrow,#vHome.locked .works,#vHome.locked #capCard,#vHome.locked #picked,#vHome.locked #opts{display:none}
 .ckg{grid-column:1/-1;border:1.5px solid color-mix(in srgb,var(--red) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--red) 7%,var(--panel));margin:0 0 14px}.ckg summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px}.ckg summary::-webkit-details-marker{display:none}.ckg summary::after{content:'';width:11px;height:11px;flex:none;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}.ckg[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}.ckg summary b{font-size:18px;line-height:1.3;display:block}.ckg small{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px;font-weight:400}.ckb{padding:0 18px 18px}.ckb p{margin:0 0 14px;font-size:16px}.ckb ol{margin:0 0 16px;padding-left:24px;display:grid;gap:15px;font-size:16px;line-height:1.5}.ckb li::marker{font-weight:800;color:var(--red)}.ckb .tools-row{margin:10px 0 6px}.ckb p.note{font-size:15px;margin-bottom:8px}.ckb code{background:var(--panel2);padding:2px 7px;border-radius:6px;font-size:14px}.ckl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;text-decoration:none}.ckl:hover{border-color:var(--red)}
@@ -320,7 +321,28 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .empty{color:var(--muted)}
 .head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .head h2{font-size:clamp(30px,3.4vw,46px);max-width:28ch}
-.back{background:none;border:0;padding:0;min-height:32px;color:var(--muted);margin-bottom:8px}
+.back{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px 0 18px;margin-bottom:20px;font-size:18px;font-weight:700}.back svg{transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}.back:hover svg{transform:translateX(-5px)}
+.listo{display:flex;align-items:center;gap:24px;margin:22px 0;padding:28px 32px;border-radius:22px;background:color-mix(in srgb,#35b37e 14%,var(--panel));border:1px solid color-mix(in srgb,#35b37e 55%,var(--line));animation:listoIn .6s cubic-bezier(.2,.9,.3,1.25)}
+.listo>svg{flex:none;width:64px;height:64px}.listo h3{margin:0;font-size:30px}.listo p{margin:6px 0 0;color:var(--muted);font-size:16px}.listo div{flex:1;min-width:0}.listo button{flex:none;min-height:64px;padding:0 32px;font-size:19px}
+@keyframes listoIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:760px){.listo{flex-direction:column;align-items:stretch;text-align:center}.listo>svg{align-self:center}}
+/* soltar archivos: aparece sobre la app mientras se arrastra algo */
+#dropz{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:28px;pointer-events:none;visibility:hidden;opacity:0;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(7px);transition:opacity .24s ease,visibility 0s .24s}
+#dropz.on{visibility:visible;opacity:1;transition:opacity .24s ease}
+#dropz .dzc{position:relative;width:min(660px,100%);padding:52px 40px 44px;border-radius:30px;text-align:center;background:var(--panel);box-shadow:0 30px 90px rgba(0,0,0,.45);transform:translateY(46px) scale(.8);transition:transform .22s ease-in}
+#dropz.on .dzc{transform:none;transition:transform .62s linear(0,.32 12%,.74 24%,1.03 36%,1.07 44%,1.02 58%,.99 70%,1)}
+#dropz .dzb{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);overflow:visible}#dropz .dzb rect{width:100%;height:100%;fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:14 11;stroke-linecap:round}#dropz.on .dzb rect{animation:dzDash 1.1s linear infinite}
+@keyframes dzDash{to{stroke-dashoffset:-50}}
+#dropz .dzi{width:104px;height:104px}#dropz.on .dzi .ar{animation:dzFall 1.25s cubic-bezier(.45,0,.3,1) infinite}@keyframes dzFall{0%{transform:translateY(-13px);opacity:0}35%{opacity:1}70%{transform:translateY(7px);opacity:1}100%{transform:translateY(11px);opacity:0}}
+#dropz h2{margin:14px 0 8px;font-size:36px;line-height:1.1}#dropz p{margin:0;font-size:18px;color:var(--muted)}#dropz p b{color:var(--ink)}
+#dropz.land .dzc{transform:scale(.9);transition:transform .2s ease-in}
+.impg{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);animation:impIn .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes impIn{from{opacity:0;transform:scale(.75) translateY(-18px)}to{opacity:1;transform:none}}
+.impg .im{aspect-ratio:16/9;background:var(--panel2);position:relative;display:grid;place-items:center;overflow:hidden}.impg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.impg .it2{padding:14px 16px 18px}.impg b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px}.impg span{color:var(--muted);font-size:14px}
+.impg .pb{height:7px;border-radius:9px;background:var(--panel2);margin-top:12px;overflow:hidden}.impg .pb i{display:block;height:100%;width:4%;border-radius:9px;background:var(--red);transition:width .25s}
+#expBan{position:fixed;right:24px;bottom:24px;z-index:800;width:min(430px,calc(100vw - 48px));padding:18px 20px 20px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.4);animation:impIn .45s cubic-bezier(.2,.9,.3,1.25)}#expBan>div:first-child{display:flex;align-items:center;gap:14px}#expBan b{flex:1;min-width:0;font-size:15px}#expBan .fpb{position:static;margin-top:12px}
+.fpb{position:absolute;left:18px;right:18px;bottom:12px;height:7px;border-radius:9px;background:var(--panel2);overflow:hidden}.fpb i{display:block;height:100%;width:3%;border-radius:9px;background:var(--red);transition:width .3s}
+.recien{animation:impIn .55s cubic-bezier(.2,.9,.3,1.3);outline:3px solid var(--red);outline-offset:4px;border-radius:20px;transition:outline-color .8s}.recien.fin{outline-color:transparent}
+@media(prefers-reduced-motion:reduce){#dropz .dzc,#dropz.on .dzc{transform:none;transition:none}#dropz.on .dzb rect,#dropz.on .dzi .ar,.listo,.impg,.recien{animation:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;white-space:nowrap;color:var(--ink)}
 .chip.ok{color:var(--okc)}.chip.err{border-color:var(--red);color:var(--red)}
@@ -418,7 +440,7 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
         <button id="pickBtn">Elegir archivo</button>
         <button class="primary" id="goBtn">Analizar</button>
       </div>
-<div class="works"><span class="mono">Funciona con</span><span class="wk" title="MP4, MOV, MKV, WEBM y audio, desde tu PC con «Elegir archivo» o pegando la ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg>Archivos MP4 de tu PC</span><span class="wk" title="Videos, Shorts y transmisiones guardadas"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF0033"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>YouTube</span><span class="wk" title="Pegá el link completo del video, con ?token=… (vence en pocas horas)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path d="M13.4 2.6A9.5 9.5 0 0 1 21.4 10.6" fill="none" stroke="#D3513E" stroke-width="3" stroke-linecap="round"/><path d="M21.4 13.4A9.5 9.5 0 0 1 13.4 21.4" fill="none" stroke="#E0B467" stroke-width="3" stroke-linecap="round"/><path d="M10.6 21.4A9.5 9.5 0 0 1 2.6 13.4" fill="none" stroke="#6BB7EE" stroke-width="3" stroke-linecap="round"/><path d="M2.6 10.6A9.5 9.5 0 0 1 10.6 2.6" fill="none" stroke="#263397" stroke-width="3" stroke-linecap="round"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" fill="#263397" font-family="Archivo,Inter,sans-serif">S</text></svg>Skool</span><span class="wk" title="Pegá el link completo del video, con su token si lo tiene"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FA4616"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,Inter,sans-serif">W</text></svg>Whop</span><span class="wk" title="Videos y links cortos (vm.tiktok.com). Las publicaciones de fotos no tienen video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#111"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#25F4EE" stroke-width="2" stroke-linecap="round" transform="translate(-.7 -.5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#FE2C55" stroke-width="2" stroke-linecap="round" transform="translate(.7 .5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6M13.2 5.5c.4 2 1.8 3.3 3.8 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>TikTok</span><span class="wk" title="Reels y videos. Muchos piden iniciar sesión: en ⚙ elegí Firefox en «Cookies del navegador»"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.6" cy="8.4" r="1" fill="#fff"/></svg>Instagram</span><span class="wk" title="Pines con video, también links cortos pin.it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E60023"/><path d="M12.3 5.6c-3.6 0-5.4 2.5-5.4 4.6 0 1.3.5 2.4 1.5 2.8.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.5-.3-.4-.5-.8-.5-1.5 0-1.9 1.4-3.6 3.7-3.6 2 0 3.1 1.2 3.1 2.9 0 2.2-1 4-2.4 4-.8 0-1.4-.6-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.2 0 2.7 0 2.9 0 .1.1.1.2 0 .1-.1 1-1.3 1.3-2.4l.5-2c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.8-4.3z" fill="#fff"/></svg>Pinterest</span><span class="wk soft">y otros sitios (Loom, Vimeo…)</span><button class="wkb" id="capBtn" type="button" aria-expanded="false" aria-controls="capCard">Conseguir el link de un curso</button></div>
+<div class="works"><span class="mono">Funciona con</span><span class="wk" title="MP4, MOV, MKV, WEBM y audio, desde tu PC con «Elegir archivo» o pegando la ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg>Archivos MP4 de tu PC</span><span class="wk" title="Videos, Shorts y transmisiones guardadas"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF0033"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>YouTube</span><span class="wk" title="Pegá el link completo del video, con ?token=… (vence en pocas horas)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path d="M13.4 2.6A9.5 9.5 0 0 1 21.4 10.6" fill="none" stroke="#D3513E" stroke-width="3" stroke-linecap="round"/><path d="M21.4 13.4A9.5 9.5 0 0 1 13.4 21.4" fill="none" stroke="#E0B467" stroke-width="3" stroke-linecap="round"/><path d="M10.6 21.4A9.5 9.5 0 0 1 2.6 13.4" fill="none" stroke="#6BB7EE" stroke-width="3" stroke-linecap="round"/><path d="M2.6 10.6A9.5 9.5 0 0 1 10.6 2.6" fill="none" stroke="#263397" stroke-width="3" stroke-linecap="round"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" fill="#263397" font-family="Archivo,Inter,sans-serif">S</text></svg>Skool</span><span class="wk" title="Pegá el link completo del video, con su token si lo tiene"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FA4616"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,Inter,sans-serif">W</text></svg>Whop</span><span class="wk" title="Videos y links cortos (vm.tiktok.com). Las publicaciones de fotos no tienen video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#111"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#25F4EE" stroke-width="2" stroke-linecap="round" transform="translate(-.7 -.5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#FE2C55" stroke-width="2" stroke-linecap="round" transform="translate(.7 .5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6M13.2 5.5c.4 2 1.8 3.3 3.8 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>TikTok</span><span class="wk" title="Reels y videos. Muchos piden iniciar sesión: en ⚙ elegí Firefox en «Cookies del navegador»"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.6" cy="8.4" r="1" fill="#fff"/></svg>Instagram</span><span class="wk" title="Pines con video, también links cortos pin.it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E60023"/><path d="M12.3 5.6c-3.6 0-5.4 2.5-5.4 4.6 0 1.3.5 2.4 1.5 2.8.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.5-.3-.4-.5-.8-.5-1.5 0-1.9 1.4-3.6 3.7-3.6 2 0 3.1 1.2 3.1 2.9 0 2.2-1 4-2.4 4-.8 0-1.4-.6-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.2 0 2.7 0 2.9 0 .1.1.1.2 0 .1-.1 1-1.3 1.3-2.4l.5-2c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.8-4.3z" fill="#fff"/></svg>Pinterest</span><span class="wk soft">y otros sitios (Loom, Vimeo…)</span><button class="wkb" id="capBtn" type="button" aria-expanded="false" aria-controls="capCard"><span>Conseguir el link de un curso</span><span class="wks"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path d="M13.4 2.6A9.5 9.5 0 0 1 21.4 10.6" fill="none" stroke="#D3513E" stroke-width="3" stroke-linecap="round"/><path d="M21.4 13.4A9.5 9.5 0 0 1 13.4 21.4" fill="none" stroke="#E0B467" stroke-width="3" stroke-linecap="round"/><path d="M10.6 21.4A9.5 9.5 0 0 1 2.6 13.4" fill="none" stroke="#6BB7EE" stroke-width="3" stroke-linecap="round"/><path d="M2.6 10.6A9.5 9.5 0 0 1 10.6 2.6" fill="none" stroke="#263397" stroke-width="3" stroke-linecap="round"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" fill="#263397" font-family="Archivo,Inter,sans-serif">S</text></svg>Skool</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FA4616"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,Inter,sans-serif">W</text></svg>Whop</span></span></button></div>
       <div class="cap hidden" id="capCard">
         <div class="caph"><b>Bajar un video de Skool, Whop o Vimeo</b><button class="ghost" id="capX" type="button">Cerrar</button></div>
         <p>El link de la página del curso no alcanza: hace falta el del video. Tenés dos formas de conseguirlo.</p>
@@ -488,6 +510,7 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
 
     <!-- ANALIZANDO -->
     <section id="vJob" class="band hidden">
+      <button class="back" id="backBtn3"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mis videos</button>
       <div class="jobwrap">
         <div class="spin" id="jobSpin"></div>
         <div class="eyebrow mono" id="jobEyebrow">analizando video</div>
@@ -497,7 +520,7 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
         <div class="bar big"><i id="barFill"></i></div>
         <div class="pct mono" id="jobPct">0%</div>
         <div class="card who" id="whoCard"><h3>¿De quién es este contenido?</h3><p class="note">El creador o la sección a la que pertenece. Es lo que uso para encontrarlo después con <span class="mono">/watch Nombre</span>.</p>
-          <div class="who-ask" id="whoAsk"><input id="whoIn" type="text" placeholder="Ej.: Juan Pérez" autocomplete="off" aria-label="Creador o sección"><button class="primary" id="whoOk">Guardar</button><button id="whoSkip">Usar el nombre de la cuenta</button></div>
+          <div class="who-ask" id="whoAsk"><input id="whoIn" type="text" placeholder="Nombre del creador" autocomplete="off" aria-label="Creador o sección"><button class="primary" id="whoOk">Guardar</button><button id="whoSkip">Usar el nombre de la cuenta</button></div>
           <div class="sugs" id="whoSug"></div>
           <div class="who-done hidden" id="whoDone"><span id="whoDoneTxt"></span><button class="ghost" id="whoEdit">Cambiar</button></div>
           <div class="who-fold"><span class="mono">Carpeta</span><select id="whoFold" aria-label="Carpeta del video"></select></div>
@@ -511,7 +534,7 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
     <!-- VIDEO -->
     <section id="vVideo" class="hidden">
       <div class="band" style="padding-bottom:0">
-        <div class="vbar"><button class="back mono" id="backBtn">← Mis videos</button><div class="expw"><button id="expBtn" title="Exportar este video con todo su análisis"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/></svg><span id="expLbl">Exportar</span></button></div></div>
+        <div class="vbar"><button class="back" id="backBtn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mis videos</button><div class="expw"><button id="expBtn" title="Exportar este video con todo su análisis"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/></svg><span id="expLbl">Exportar</span></button></div></div>
         <div class="vtop"><div class="vmain">
         <div class="head">
           <div><div class="tline"><h2 id="vTitle"></h2><button class="ren" id="vRen" title="Cambiar el nombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Renombrar</span></button><button class="ren cpy" id="vCopy" title="Copiar nombre, carpeta y ruta para pegarle a Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copiar para Claude</span></button></div><div class="chips" id="vChips"></div><div class="who-src hidden" id="vSrc"></div><div class="who-src hidden" id="vLink"></div></div>
@@ -559,11 +582,12 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
 
     <!-- HERRAMIENTAS -->
     <section id="vTools" class="band hidden">
-      <button class="back mono" id="backBtn2">← Mis videos</button>
+      <button class="back" id="backBtn2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mis videos</button>
       <div class="eyebrow mono">instalación y ajustes</div>
       <h1 class="title">Herramientas</h1>
       <p class="lead">Todo se instala y se guarda en tu carpeta de Vistazo.</p>
       <div class="req hidden"></div>
+      <div class="listo hidden" id="listoBox"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#35b37e"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>¡Ya está todo listo!</h3><p>Todos los programas quedaron instalados. Ya podés analizar tu primer video.</p></div><button class="primary" id="listoBtn">Entrar a la aplicación</button></div>
       <div class="grid2">
         <div class="card">
           <h3>Programas</h3>
@@ -639,6 +663,8 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
 </div>
 
 <div class="lightbox" id="lb"><div><img id="lbImg" alt=""><p id="lbCap" class="mono"></p></div></div>
+<div id="dropz" aria-hidden="true"><div class="dzc"><svg class="dzb" aria-hidden="true"><rect rx="22"/></svg><svg class="dzi" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 56v18a8 8 0 0 0 8 8h52a8 8 0 0 0 8-8V56"/><g class="ar" stroke="#E8392C"><path d="M48 14v42M31 40l17 17 17-17"/></g></svg><h2 id="dzT"></h2><p id="dzP"></p></div></div>
+<div class="hidden" id="expBan" role="status"><div><b id="expBanT"></b><button id="expBanX">Cancelar</button></div><div class="fpb"><i></i></div></div>
 <div class="flash" id="flash"></div>
 <div class="pop hidden" id="pop" role="menu"></div>
 <div id="trashZone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -647,7 +673,8 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const J=(...p)=>p.filter(x=>x!==''&&x!=null).join('\\').replace(/\\{2,}/g,'\\');
+const UNIX=window.__VZ?.sep==='/';
+const J=(...p)=>{p=p.filter(x=>x!==''&&x!=null);return UNIX?p.join('/').replace(/\/{2,}/g,'/'):p.join('\\').replace(/\\{2,}/g,'\\')};
 const pad=(n,l=4)=>String(n).padStart(l,'0');
 const fmt=t=>{t=Math.max(0,Math.round(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${pad(m,2)}:${pad(s,2)}`:`${pad(m,2)}:${pad(s,2)}`};
 const parseTs=s=>s.split(':').map(Number).reduce((a,b)=>a*60+b,0);
@@ -778,11 +805,12 @@ let allBusy=false,allFail=[];
 function renderReq(){const L=missing(),lock=L.length>0;$('#vHome').classList.toggle('locked',lock);
   const only=L.length===1&&L[0][0]==='cc',lbl=allBusy?'Instalando…':allFail.length?'Reintentar lo que falta':only?(S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code'):'Instalar todo';
   for(const el of document.querySelectorAll('.req')){el.classList.toggle('hidden',!lock&&!allBusy);el.innerHTML=`<div><h3>${lock?`Falta${L.length===1?'':'n'} ${L.length} programa${L.length===1?'':'s'} para poder analizar`:'Terminando…'}</h3><p>Son obligatorios: sin ellos el análisis sale incompleto. Se instalan una sola vez, en ${esc(T())}.</p><ul>${L.map(x=>`<li class="${S.instNow===x[0]?'now':allFail.includes(x[0])?'bad':''}">${esc(x[1])}${S.instNow===x[0]?' · instalando…':allFail.includes(x[0])?' · no se pudo':''}</li>`).join('')}</ul></div><button class="primary" data-all ${allBusy||toolBusy?'disabled':''}>${lbl}</button>`}
+  const fin=!lock&&!allBusy&&!!S.primera;if(fin&&$('#listoBox').classList.contains('hidden')&&S.view==='tools')$('#main').scrollTop=0;$('#listoBox').classList.toggle('hidden',!fin);
   if(!lock&&S.wasLocked){S.wasLocked=false;flash('Está todo instalado. Ya podés analizar.');updBan();setTimeout(()=>{runLocalQ();pollQueue()},500)}else if(lock)S.wasLocked=true}
 async function installAll(){if(allBusy||toolBusy)return;if(S.job){flash('Esperá a que termine el análisis en curso.');return}allBusy=true;allFail=[];go('tools');
-  try{for(const [k] of missing()){if(k==='cc')continue;S.instNow=k;renderReq();await install(k);if(missing().some(x=>x[0]===k))allFail.push(k)}}
+  try{for(const [k] of missing()){if(k==='cc')continue;S.instNow=k;renderReq();const falta=()=>missing().some(x=>x[0]===k);await install(k);if(falta()){await sleep(3000);await install(k)}if(falta())allFail.push(k)}}
   finally{allBusy=false;S.instNow=null;renderReq()}
-  if(allFail.length)flash('Algo no se pudo instalar. Revisá tu conexión y el espacio en el disco, y tocá «Reintentar lo que falta».');else if(missing().some(x=>x[0]==='cc'))openCC()}
+  if(allFail.length)flash('Algo no se pudo instalar. Revisá tu conexión y el espacio en el disco, y tocá «Reintentar lo que falta».');if(missing().some(x=>x[0]==='cc'))openCC()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-all]'))installAll()});
 async function install(what){if(toolBusy||S.job)return;toolBusy=true;const lg=$('#toolLog');lg.classList.remove('hidden');lg.textContent='Preparando…\n';
   ['#instBase','#instWhisper','#instOido','#instPdf','#instRea','#instCC','#updYt'].forEach(s=>$(s).disabled=true);
@@ -898,17 +926,18 @@ Write-Host 'Ahora inicia sesion: se abre el navegador, entra con tu cuenta de Cl
 Write-Host ''
 Write-Host 'Si dice que la sesion quedo iniciada, ya podes cerrar esta ventana y volver a Vistazo.' -ForegroundColor Green
 `;
-async function openCC(){try{await D.fs.mkdir(T(),{recursive:true});const ps=J(T(),'claude-code.ps1'),go2=J(T(),'claude-code-abrir.ps1');await D.fs.writeFile(ps,CC_PS,'utf8');
-    await D.fs.writeFile(go2,`$f=Join-Path $PSScriptRoot 'claude-code.ps1'\nStart-Process powershell.exe -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$f+'"')\n`,'utf8');
+let ccAbriendo=false;
+async function openCC(){if(ccAbriendo)return;ccAbriendo=true;try{await D.fs.mkdir(T(),{recursive:true});const ps=J(T(),'claude-code.ps1'),go2=J(T(),'claude-code-abrir.ps1');await D.fs.writeFile(ps,CC_PS,'utf8');
+    await D.fs.writeFile(go2,`$f=Join-Path $PSScriptRoot 'claude-code.ps1'\n$m=Join-Path $PSScriptRoot 'claude-code.pid'\ntry { $v=(Get-Content $m -ErrorAction Stop) -split ' '; $p=Get-Process -Id ([int]$v[0]) -ErrorAction Stop; if([math]::Abs($p.StartTime.Ticks-[long]$v[1]) -lt 50000000){ Write-Output 'YA-ABIERTA'; exit 0 } } catch {}\n$p=Start-Process powershell.exe -PassThru -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$f+'"')\ntry { [IO.File]::WriteAllText($m,([string]$p.Id+' '+$p.StartTime.Ticks)) } catch {}\n`,'utf8');
     const r=await run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',go2],{side:true});if(r.code!==0)throw new Error(tail(r.err,2)||'código '+r.code);
-    flash('Se abrió una ventana de PowerShell: seguí los pasos ahí. Cuando inicies sesión, Vistazo lo detecta solo.');
+    flash(/YA-ABIERTA/.test(r.out||'')?'La ventana para iniciar sesión ya está abierta: seguí ahí. Si querés empezar de nuevo, cerrala y volvé a tocar el botón.':'Se abrió otra ventana: seguí los pasos ahí. Cuando inicies sesión, Vistazo lo detecta solo.');
     clearInterval(S.ccT);let n=0;S.ccT=setInterval(async()=>{if(++n>60||S.view!=='tools'){clearInterval(S.ccT);return}if(S.ccBusy)return;S.ccBusy=true;try{await ccState();if(S.cc&&S.ccLogin){clearInterval(S.ccT);flash('Claude Code listo: desde ahora escribe las fichas de los videos nuevos.')}}finally{S.ccBusy=false}},10000)}
-  catch(e){flash('No pude abrir la ventana: '+(e.message||e))}}
+  catch(e){flash('No pude abrir la ventana: '+(e.message||e))}finally{ccAbriendo=false}}
 async function findClaudeCode(){if(S.ccChecked)return S.cc;S.ccChecked=true;S.cc=null;
   const home=S.home||await D.os.homedir().catch(()=>'');const cands=[];
   try{const r=await run('where.exe',['claude'],{side:true});for(const l of String(r.out||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))cands.push(l)}catch{}
-  cands.push(J(home,'.local','bin','claude.exe'),J(home,'AppData','Roaming','npm','claude.cmd'));
-  for(const c of cands.sort((a,b)=>(/\.exe$/i.test(b)?1:0)-(/\.exe$/i.test(a)?1:0))){if(/\.(exe|cmd|bat)$/i.test(c)&&await D.fs.exists(c).catch(()=>false)){S.cc=c;break}}renderTools();return S.cc}
+  cands.push(J(home,'.local','bin','claude.exe'),J(home,'AppData','Roaming','npm','claude.cmd'));if(UNIX)cands.unshift(J(home,'.local','bin','claude'),'/opt/homebrew/bin/claude','/usr/local/bin/claude');
+  for(const c of cands.sort((a,b)=>(/\.exe$/i.test(b)?1:0)-(/\.exe$/i.test(a)?1:0))){if((UNIX||/\.(exe|cmd|bat)$/i.test(c))&&await D.fs.exists(c).catch(()=>false)){S.cc=c;break}}renderTools();return S.cc}
 const fichaQ=[];let fichaBusy=false;
 function queueFicha(id){if(cfg('ficha')==='off'||fichaQ.includes(id))return;fichaQ.push(id);setTimeout(runFichas,800)}
 async function runFichas(){if(fichaBusy||!fichaQ.length)return;fichaBusy=true;
@@ -988,7 +1017,7 @@ async function placeAll(){if(placing)return placing;placing=(async()=>{let moved
   try{const keep=new Set([J(VD(),SINC).toLowerCase()]);for(const f of S.folders){const d=folderDir(f.id);keep.add(d.toLowerCase());await D.fs.mkdir(d,{recursive:true}).catch(()=>{})}
     await D.fs.mkdir(J(VD(),SINC),{recursive:true}).catch(()=>{});
     for(const m of S.lib){if(S.job?.id===m.id||!m.dir)continue;let to=wantDir(m);if(to.toLowerCase()===m.dir.toLowerCase())continue;
-      try{const par=to.slice(0,to.lastIndexOf('\\'));await D.fs.mkdir(par,{recursive:true});
+      try{const par=to.replace(/[\\/][^\\/]*$/,'');await D.fs.mkdir(par,{recursive:true});
         if(await D.fs.exists(to)&&to.toLowerCase()!==m.dir.toLowerCase())to+=' ('+Date.now().toString(36).slice(-3)+')';
         await D.fs.rename(m.dir,to);m.dir=to;moved++}
       catch(e){if(!placeWarned){placeWarned=true;flash('No pude mover “'+dispTitle(m).slice(0,40)+'” en el disco (¿está abierto en otro programa?). Lo reintento después.')}}}
@@ -1031,7 +1060,7 @@ const PAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 
 function fcolHtml(f){const c=fcolOf(f),own=c&&!FCOL.some(x=>x[0]===c);return `<div class="fcp"><b>Color de la carpeta</b><div class="fcg">${FCOL.map(([v,n,k])=>`<button type="button" data-fcol="${v}" class="${v===c?'on':''}" style="--sw:${k||v}" title="${n}" aria-label="${n}" aria-pressed="${v===c}"></button>`).join('')}</div><label class="fcx${own?' on':''}"><input type="color" id="fcIn" value="${c||'#ef4e45'}"><span>Otro color</span></label></div>`}
 async function setFcol(id,c,save){const f=fById(id);if(!f)return;const el=document.querySelector(`#lib .fc[data-fid="${CSS.escape(id)}"]`);if(el)el.style.cssText=fcolCss(c);if(!save)return;if(c)f.color=c;else delete f.color;try{await saveFolders()}catch(e){flash('No pude guardar el color: '+(e.message||e))}}
 function folderCard(f){const ids=subtree(f.id),nv=S.lib.filter(m=>locsOf(m).some(l=>ids.includes(l))).length,nf=S.folders.filter(x=>x.parent===f.id).length;
-  return `<div class="fc${S.born===f.id?' born':''}" data-k="f:${esc(f.id)}" data-fid="${esc(f.id)}" draggable="true" style="${fcolCss(fcolOf(f))}"><button class="fopen" data-open="${esc(f.id)}">${FSVG}<b>${esc(f.name)}</b><span>${nv} video${nv===1?'':'s'}${nf?` · ${nf} carpeta${nf===1?'':'s'}`:''}</span></button><div class="fact"><button data-ren="${esc(f.id)}">Renombrar</button><button data-fdup="${esc(f.id)}" title="Duplicar la carpeta con sus videos (como accesos directos)">Duplicar</button><button data-del="${esc(f.id)}">Eliminar</button><button class="fpal" data-fpal="${esc(f.id)}" aria-label="Cambiar el color" title="Cambiar el color">${PAL}</button></div></div>`}
+  return `<div class="fc${S.born===f.id?' born':''}" data-k="f:${esc(f.id)}" data-fid="${esc(f.id)}" draggable="true" style="${fcolCss(fcolOf(f))}"><button class="fopen" data-open="${esc(f.id)}">${FSVG}<b>${esc(f.name)}</b><span>${nv} video${nv===1?'':'s'}${nf?` · ${nf} carpeta${nf===1?'':'s'}`:''}</span></button><div class="fact"><button data-ren="${esc(f.id)}">Renombrar</button><button data-fdup="${esc(f.id)}" title="Duplicar la carpeta con sus videos (como accesos directos)">Duplicar</button><button data-del="${esc(f.id)}">Eliminar</button><button class="fpal" data-fpal="${esc(f.id)}" aria-label="Cambiar el color" title="Cambiar el color">${PAL}</button><button class="fpal" data-fexp="${esc(f.id)}" aria-label="Exportar la carpeta completa" title="Exportar la carpeta completa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`}
 function newFolderHtml(f){return `<div class="fnew" style="${fcolCss(fcolOf(f))}">${FSVG}<input type="text" id="fname" maxlength="80" placeholder="Nombre de la carpeta" value="${esc(f?.name||'')}"><div class="tools-row"><button class="primary" id="fsave">${f?'Guardar':'Crear carpeta'}</button><button id="fcancel">Cancelar</button></div></div>`}
 const SORT_DEF={k:'an',d:'desc'};
 function getSort(){const all=ls.get('sorts',{})||{};return all[S.folder||'root']||ls.get('sortLast',SORT_DEF)}
@@ -1051,13 +1080,13 @@ function animOut(k){const n=document.querySelector(`#lib [data-k="${CSS.escape(k
   return n.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.82)'}],{duration:220,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).finished.catch(()=>{})}
 let libCtx='',idxT=0;function renderLib(){updSortUI();const el0=$('#lib'),ctx=(S.folder||'')+'|'+$('#q').value.trim(),same=ctx===libCtx&&!RM();libCtx=ctx;
   const prev=new Map();if(same)el0.querySelectorAll('[data-k]').forEach(n=>prev.set(n.dataset.k,n.getBoundingClientRect()));
-  renderLib0();if(!same||!prev.size)return;
+  renderLib0();if(S.imps?.length)impGhosts();if(!same||!prev.size)return;
   el0.querySelectorAll('[data-k]').forEach(n=>{const r=n.getBoundingClientRect(),o=prev.get(n.dataset.k);
     if(o){const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>1||Math.abs(dy)>1)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:620,easing:SPRING})}
     else n.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:480,easing:SPRING})})}
 function renderLib0(){const fi0=$('#fname'),keep=fi0?{v:fi0.value,a:fi0.selectionStart,b:fi0.selectionEnd,f:document.activeElement===fi0,ed:S.editing}:null;clearTimeout(idxT);idxT=setTimeout(()=>{pushIndex();saveLibCache()},1500);const q=$('#q').value.trim().toLowerCase();const el=$('#lib');
   if(S.folder&&!fById(S.folder))S.folder=null;
-  $('#crumbs').innerHTML=q?'<button class="crumb" data-f="">Resultados</button>':`<button class="crumb" data-f="">Mis videos</button>`+fpath(S.folder).map(f=>`<span class="sl">/</span><button class="crumb" data-f="${esc(f.id)}">${esc(f.name)}</button>`).join('')+(S.folder?`<button class="ren cpy" id="crumbCopy" title="Copiar la ruta para pegarla en /watch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copiar ruta</span></button>`:'');
+  $('#crumbs').innerHTML=q?'<button class="crumb" data-f="">Resultados</button>':`<button class="crumb" data-f="">Mis videos</button>`+fpath(S.folder).map(f=>`<span class="sl">/</span><button class="crumb" data-f="${esc(f.id)}">${esc(f.name)}</button>`).join('')+(S.folder?`<button class="ren cpy" id="crumbCopy" title="Copiar la ruta para pegarla en /watch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copiar ruta</span></button><button class="ren cpy" id="crumbExp" title="Exportar esta carpeta con todos sus videos y subcarpetas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span>Exportar carpeta</span></button>`:'');
   updRetryAll(q);
   let list;
   if(q){list=sortVids(S.lib.filter(m=>(m.title+' '+m.source+' '+(m.creator||'')+' '+(m.uploader||'')+' '+fpathStr(folderOf(m))).toLowerCase().includes(q)));
@@ -1102,7 +1131,7 @@ async function moveFolder(id,fid){await libReady();if(id===fid||subtree(id).incl
 function fillMove(m){$('#moveSel').innerHTML=`<option value="">Sin carpeta</option>`+[...S.folders].map(f=>({f,p:fpathStr(f.id)})).sort((a,b)=>a.p.localeCompare(b.p,'es')).map(x=>`<option value="${esc(x.f.id)}">${esc(x.p)}</option>`).join('');$('#moveSel').value=(S.cur?.id===m.id&&S.curLoc!==undefined&&locsOf(m).includes(S.curLoc)?S.curLoc:folderOf(m))||''}
 
 /* ---------- vistas ---------- */
-function go(v){if(v==='tools'&&S.view!=='tools'){S.setDirty=false;S.keyDirty=false;setTimeout(renderTools,0);if(S.base)ccState().catch(()=>{})}S.view=v;for(const [k,id] of [['home','#vHome'],['video','#vVideo'],['tools','#vTools'],['setup','#vSetup'],['job','#vJob']])$(id).classList.toggle('hidden',k!==v);updBan();$('#navLib').classList.toggle('on',v!=='tools');if(v!=='video'){S.cur=null;unloadPlayer();renderLib()}$('#main').scrollTop=0;if(v==='tools')checkTools()}
+function go(v){if(v==='home'&&S.primera&&ready()){S.primera=false;ls.set('entro',true);renderReq()}if(v==='tools'&&S.view!=='tools'){S.setDirty=false;S.keyDirty=false;setTimeout(renderTools,0);if(S.base)ccState().catch(()=>{})}S.view=v;for(const [k,id] of [['home','#vHome'],['video','#vVideo'],['tools','#vTools'],['setup','#vSetup'],['job','#vJob']])$(id).classList.toggle('hidden',k!==v);updBan();$('#navLib').classList.toggle('on',v!=='tools');if(v!=='video'){S.cur=null;unloadPlayer();renderLib()}$('#main').scrollTop=0;if(v==='tools')checkTools()}
 const DOC_STEPS=[['get','Conseguir el PDF','Archivo, páginas y datos'],['tx','Texto','Seleccionable o leído de las páginas'],['frames','Imágenes','Gráficos y figuras de las páginas'],['ai','Análisis','Claude']];
 const DOC_NOW={get:'Copiando el PDF y leyendo sus datos…',tx:'Sacando el texto de las páginas…',frames:'Claude está mirando las páginas con imágenes…',ai:'Claude está leyendo el documento y escribiendo el análisis…'};
 function renderSteps(st={}){$('#steps').innerHTML=(S.job?.doc?DOC_STEPS:STEPS).map(([k,l,d],i)=>{const s=st[k]||'';const ic=s==='ok'?'✓':s==='error'?'!':s==='skip'?'–':i+1;return `<div class="st ${s}"><div class="ic">${ic}</div><b>${l}</b><span>${d}</span></div>`}).join('')}
@@ -1226,9 +1255,11 @@ function ytHint(err,url){const l=String(err).toLowerCase();
   if(/certificate/.test(l))return 'Problema de certificados: revisá el antivirus (escaneo HTTPS), sin desactivar la verificación.';
   return 'Revisá el error y, si hace falta, ⚙ → Actualizar yt-dlp.'}
 async function ytPace(url){if(!/youtube\.com|youtu\.be/i.test(url||''))return;const gap=Math.max((+cfg('ytGap')||0)*1000,(S.lastYtDur||0)*150);const wait=(S.lastYtAt||0)+gap-Date.now();
-  if(wait>500){log(`Espero ${Math.ceil(wait/1000)} s antes de pedirle el próximo video a YouTube (para no saturarlo)…`);const end=Date.now()+wait;while(Date.now()<end){checkCancel();if(S.job?.full)$('#jobNow').textContent=`Esperando ${Math.ceil((end-Date.now())/1000)} s para no saturar a YouTube…`;await sleep(Math.min(1000,end-Date.now()))}}
+  if(wait>500){log(`Espero ${Math.ceil(wait/1000)} s antes de pedirle el próximo video a YouTube (para no saturarlo)…`);const end=Date.now()+wait;while(Date.now()<end){checkCancel();if(S.job?.full)$('#jobNow').textContent=`Empieza en ${Math.max(1,Math.ceil((end-Date.now())/1000))} s. Dejo una pausa entre videos para que YouTube no te bloquee.`;await sleep(Math.min(1000,end-Date.now()))}}
   S.lastYtAt=Date.now()}
-async function fetchInfo(url,dir){await ytPace(url);log('Leyendo los datos del video…'+(ckOn()?' (con '+(CK_LBL[ckSrc()]||ckSrc())+')':' (sin cookies)'));
+async function fetchInfo(url,dir){await ytPace(url);const j=S.job?.full?S.job:null,di=t=>{if(j&&S.job===j)$('#jobNow').textContent=t};di('Pidiendo los datos del video…');const lento=setTimeout(()=>di('Pidiendo los datos del video… El sitio está tardando más de lo normal, sigo esperando.'),20000);
+  try{return await fetchInfo0(url,dir)}finally{clearTimeout(lento);if(j?.steps?.get==='run')di(STEP_NOW.get)}}
+async function fetchInfo0(url,dir){log('Leyendo los datos del video…'+(ckOn()?' (con '+(CK_LBL[ckSrc()]||ckSrc())+')':' (sin cookies)'));
   const first=refFor(url,S.job?.meta?.opts);let cands=[first];const vim=/player\.vimeo\.com\/video\//i.test(url);if(!first&&(isProtected(url)||vim))cands=[null,REFS.skool,REFS.whop];
   let r;for(const c of cands){if(S.job)S.job.referer=c;r=await run(P.yt(),[url,...ytBase(url),'-J','--skip-download']);checkCancel();
     if(r.code!==0&&ckOn()&&cookieErr(r.err)){if(S.job)S.job.noCookies=true;log('No pude leer la cuenta de '+(CK_LBL[ckSrc()]||ckSrc())+': sigo sin cuenta.');flash('No pude usar la cuenta de '+(CK_LBL[ckSrc()]||ckSrc())+'. Sigo sin cuenta (en ⚙ probá con el archivo cookies.txt).');r=await run(P.yt(),[url,...ytBase(url),'-J','--skip-download']);checkCancel()}
@@ -1491,7 +1522,7 @@ async function putGuia(){const f=J(S.base,'COMO-MIRAR-UN-VIDEO.md');try{if(await
 /* tiras de 16 cuadros seguidos: Claude ve cómo cambia la imagen, no fotos sueltas */
 async function continuousVision(dir,meta,media,maxImg){const [s0,s1]=spanOf(meta),eff=s1-s0;if(eff<1)return '';
   const vert=isTall(meta),cols=vert?8:4,rows=vert?2:4,n=cols*rows;
-  const sheets=await buildStrips(dir,meta,media);
+  const out=J(dir,'strips'),sheets=await buildStrips(dir,meta,media);
   if(!sheets.length)return '';const per=Math.max(1,Math.min(8,maxImg)),L=[];let done=0;
   for(let i=0;i<sheets.length;i+=per){checkCancel();const g=sheets.slice(i,i+per);now2(`Claude está mirando el movimiento (${Math.min(i+per,sheets.length)}/${sheets.length} tiras)…`);
     const ctl=new AbortController();if(S.job)S.job.ctl=ctl;
@@ -1707,7 +1738,7 @@ async function startJob0(q,loc){if(S.job)return;
     if(isUrl){let info=null;
       if(S.tools.yt){try{info=await fetchInfo(raw,dir)}catch(e){if(!ytGem)throw e;log('No pude leer los datos (sigo con Gemini): '+e.message.split('\n')[0])}}
       if(info&&isProtected(raw)&&(meta.given||!info.title||/^[A-Za-z0-9_-]{16,}/.test(info.title)))info.title=meta.given||(S.job.referer===REFS.whop||isWhop(raw)?'Video de Whop · ':S.job.referer===REFS.skool||isSkool(raw)?'Video de Skool · ':'Video · ')+new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'});
-      if(info){meta.title=info.title||meta.title;meta.uploader=info.uploader||info.channel||'';meta.channel=info.channel||info.uploader||'';{const cu=info.channel_url||info.uploader_url||'';meta.channelUrl=/^https:\/\//i.test(cu)?cu:''}meta.site=info.extractor_key||'';showSrc('#whoSrc',meta);meta.description=(info.description||'').slice(0,8000);meta.webpage=info.webpage_url||raw;meta.duration=info.duration||0;autoCreator(id,meta)}
+      if(info){meta.title=info.title||meta.title;meta.uploader=info.uploader||info.channel||'';meta.channel=info.channel||info.uploader||'';{const cu=info.channel_url||info.uploader_url||'';meta.channelUrl=/^https:\/\//i.test(cu)?cu:''}meta.site=info.extractor_key||'';showSrc('#whoSrc',meta);whoHint();meta.description=(info.description||'').slice(0,8000);meta.webpage=info.webpage_url||raw;meta.duration=info.duration||0;0}
       if(info){meta.stats=statsFrom(info);meta.thumb=await thumbFromInfo(info,dir)||(isYT(raw)?null:await fetchThumb(raw,dir));checkCancel();meta.baseline=await channelBaseline(info,meta.stats).catch(()=>null);checkCancel();await saveMeta(dir,meta)}
       if(!ytGem){
         if(info){const tr=selectCaption(info,o.subLang);if(tr){meta.caption=tr;capPath=await fetchCaption(raw,dir,tr).catch(e=>{log('Subtítulos: '+e.message);return null})}else log('El video no tiene subtítulos'+(o.subLang!=='auto'?' en '+o.subLang:'')+'.')}
@@ -1718,7 +1749,7 @@ async function startJob0(q,loc){if(S.job)return;
         else log('Detalle solo transcripción: no hace falta bajar el video.')}}
     else{const ext=((file?file.name:raw).split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';media=J(dir,'video.'+ext);log('Copiando el archivo a tu carpeta de Vistazo…');
       if(file)await D.fs.writeFile(media,new Uint8Array(await file.arrayBuffer()));else await D.fs.copyFile(raw,media);bar(0.25)}
-    checkCancel();if(media){Object.assign(meta,await probe(media));meta.video=media.split('\\').pop()}
+    checkCancel();if(media){Object.assign(meta,await probe(media));meta.video=media.split(/[\\/]/).pop()}
     if(meta.duration&&o.start!=null&&o.start>=meta.duration)throw new Error(`“Desde” (${fmt(o.start)}) queda después del final del video (${fmt(meta.duration)}).`);
     setStep('get','ok');await saveMeta(dir,meta);
     cur='frames';
@@ -1738,6 +1769,7 @@ async function startJob0(q,loc){if(S.job)return;
     setStep('ai','run');
     if(o.engine==='gemini')await analyzeGemini(dir,meta,raw,media,$('#live'));else await analyzeClaude(dir,meta,$('#live'));
     await autoTitle(dir,meta);
+    await whoAuto(id,meta);
     setStep('ai','ok');meta.status='listo';delete meta.error;await saveMeta(dir,meta);log('Listo.');queueFicha(id);
     await qstat(q,'listo',{videoId:id,title:meta.title,duration:meta.duration});
     D.notification?.show({body:'Análisis listo: '+String(meta.title).slice(0,200)}).catch(()=>{});
@@ -1751,7 +1783,7 @@ async function startJob0(q,loc){if(S.job)return;
     $('#jobSpin').classList.add('stop');$('#jobNow').textContent=m==='Cancelado.'?'Se canceló el análisis.':'Algo salió mal.';$('#jobErrTxt').textContent=m;$('#jobErrCk').classList.toggle('hidden',!/not a bot|sign in to confirm|cookies\.txt|iniciar sesión/i.test(m));S.lastErrId=S.job?.id||S.lastErrId;if(/not a bot|sign in to confirm/i.test(m)){S.qPaused=true;S.pauseWhy='bot';saveLQ();updPause()}$('#jobErr').classList.toggle('hidden',m==='Cancelado.');$('#cancelBtn').classList.add('hidden');$('#jobHome').classList.add('hidden');if(S.view!=='job')flash(m.split('\n')[0])}
   finally{S.job=null;if(S.curItem?.id===id){S.curItem=null;saveLQ()}updBan();if(S.view==='home')renderLib();setTimeout(runLocalQ,400)}}
 /* ---------- PDF: texto seleccionable con Poppler; páginas escaneadas e imágenes las lee Claude ---------- */
-const PB=n=>J(S.tools.pdf.slice(0,S.tools.pdf.lastIndexOf('\\')),n);
+const PB=n=>J(S.tools.pdf.replace(/[\\/][^\\/]*$/,''),n);
 async function pdfRun(tool,args){const r=await run(PB(tool+'.exe'),args);if(r.code!==0&&tool!=='pdfimages')throw new Error(`${tool}: ${tail(r.err||r.out,2)||'falló'}`);return r}
 async function pageImg(pdf,dir,n,dpi=110){const base=J(dir,'pages','p_'+pad(n,4));await pdfRun('pdftoppm',['-jpeg','-jpegopt','quality=80','-r',String(dpi),'-f',String(n),'-l',String(n),'-singlefile',pdf,base]);return base+'.jpg'}
 async function imgBlob(p){const b=await D.fs.readFile(p);return new Blob([b],{type:'image/jpeg'})}
@@ -1801,6 +1833,7 @@ Formato: una línea por página, «N) descripción», donde N es el número de i
   meta.figPages=fl.length;await saveMeta(dir,meta);checkCancel();
   /* análisis */
   setCur('ai');setStep('ai','run');await analyzeDoc(dir,meta,$('#live'));
+  await whoAuto(id,meta);
   setStep('ai','ok');meta.status='listo';delete meta.error;await saveMeta(dir,meta);log('Listo.');queueFicha(id);
   await qstat(q,'listo',{videoId:id,title:meta.title,duration:0});D.notification?.show({body:'Análisis listo: '+String(meta.title).slice(0,200)}).catch(()=>{});
   if(!q&&!loc){$('#src').value='';S.picked=null;$('#picked').textContent=''}await saveLog();await loadLib();if(S.who?.id===id){S.who.done=true;S.who.title=meta.title}
@@ -1898,10 +1931,14 @@ function fillWho(){const set=new Map();for(const m of S.lib){for(const v of [m.c
   const sug=[...S.creators];if(up&&!sug.some(x=>x.toLowerCase()===up.toLowerCase()))sug.push(up);$('#whoSug').innerHTML=sug.slice(0,10).map(v=>chipHtml(v,'data-who')).join('')}
 const initial=v=>esc(String(v||'?').trim().charAt(0).toUpperCase()||'?');
 const chipHtml=(v,attr)=>`<button class="sug" ${attr}="${esc(v)}"><span class="av">${initial(v)}</span>${esc(v)}</button>`;
+/* en gris va el nombre de la cuenta del video; si no se escribe nada, queda ese */
+function whoHint(){const w=S.who;if(!w)return;const m=S.job?.id===w.id?S.job.meta:S.lib.find(x=>x.id===w.id),up=String(m?.uploader||m?.channel||'').trim();$('#whoIn').placeholder=up||(m?.kind==='url'&&S.job?.id===w.id&&S.job.steps?.get!=='ok'?'Buscando el nombre de la cuenta…':'Nombre del creador');$('#whoSkip').textContent=up?'Usar «'+up.slice(0,40)+'»':'Usar el nombre de la cuenta'}
+/* terminó el análisis y nadie contestó: sigue solo, con lo que haya escrito o con el nombre de la cuenta */
+async function whoAuto(id,meta){const w=S.who?.id===id?S.who:null,t=w&&!w.answered?$('#whoIn').value.trim():'',v=t||(meta.creator?'':String(meta.uploader||meta.channel||'').trim());if(v&&v!==meta.creator)meta.creator=v.slice(0,120);if(w&&!w.answered){w.answered=true;showWho()}}
 function showWho(){const w=S.who;$('#whoCard').classList.toggle('hidden',!w);if(!w)return;const meta=S.job?.id===w.id?S.job.meta:S.lib.find(m=>m.id===w.id);const v=meta?.creator||'';
   $('#whoAsk').classList.toggle('hidden',w.answered);$('#whoDone').classList.toggle('hidden',!w.answered);$('#whoCard').classList.toggle('ok',w.answered);
-  $('#whoDoneTxt').textContent=v?'De: '+v:'Quedó sin creador.';if(!w.answered){$('#whoIn').value=v||'';$('#whoIn').placeholder='Ej.: '+(meta?.uploader||meta?.channel||'Juan Pérez')}
-  $('#whoSkip').textContent=meta?.uploader?'Usar «'+String(meta.uploader).slice(0,40)+'»':'Dejar en blanco';
+  $('#whoDoneTxt').textContent=v?'De: '+v:'Quedó sin creador.';if(!w.answered){$('#whoIn').value=v||''}
+  whoHint();
   const cur=meta?.folder||'';$('#whoFold').innerHTML=`<option value="">Sin carpeta</option>`+[...S.folders].map(f=>({f,p:fpathStr(f.id)})).sort((a,b)=>a.p.localeCompare(b.p,'es')).map(x=>`<option value="${esc(x.f.id)}"${x.f.id===cur?' selected':''}>${esc(x.p)}</option>`).join('')}
 async function patchMeta(id,dir,patch){dir=S.lib.find(m=>m.id===id)?.dir||dir;const ap=o=>{for(const [k,v] of Object.entries(patch)){if(v==null||v==='')delete o[k];else o[k]=v}};
   if(S.job?.id===id&&S.job.meta)ap(S.job.meta);
@@ -1941,7 +1978,7 @@ function fdupHtml(id){const sub=subtree(id),fs=[...S.folders].filter(f=>!sub.inc
   return `<div class="ph mono">Duplicar “${esc(fById(id)?.name||'')}” dentro de…</div><button class="it" data-fdt="">${IC.fold}Mis videos</button>`+fs.map(x=>`<button class="it" data-fdt="${esc(x.f.id)}">${IC.fold}${esc(x.p)}</button>`).join('')+'<p class="note" style="padding:4px 12px 8px">Los videos quedan como accesos directos: es el mismo análisis, no ocupa más lugar.</p>'}
 function moveHtml(m){const cur=(popCtx?.loc!==undefined?popCtx.loc:curLocFor(m))||'';const ls=locsOf(m);const fs=[...S.folders].map(f=>({f,p:fpathStr(f.id)})).sort((a,b)=>a.p.localeCompare(b.p,'es'));
   return `<button class="it" data-pa="back">${IC.back}Volver</button><hr><button class="it ${cur?'':'on'}" data-mv="">${IC.fold}Sin carpeta${cur?'':'<span class="ch">✓</span>'}</button>`+fs.map(x=>`<button class="it ${cur===x.f.id?'on':''}" data-mv="${esc(x.f.id)}">${IC.fold}${esc(x.p)}${cur===x.f.id?'<span class="ch">✓</span>':ls.includes(x.f.id)?'<span class="ch">también acá</span>':''}</button>`).join('')+(fs.length?'':'<p class="note" style="padding:4px 12px">Todavía no creaste carpetas.</p>')}
-function whoHtml(m,back){fillWho();const v=m?.creator||'';return `${back?`<button class="it" data-pa="back">${IC.back}Volver</button><hr>`:''}<div class="ph mono">¿De quién es este contenido?</div><div class="pin"><input type="text" id="popIn" maxlength="120" placeholder="Ej.: Juan Pérez" value="${esc(v)}"><div class="row"><button class="primary" data-pa="whoOk">Guardar</button>${v?'<button data-pa="whoClr">Quitar</button>':''}</div></div>`+(S.creators.length?`<div class="ph mono">Tus creadores</div><div class="sugs" style="padding:0 4px 6px;margin:0">${S.creators.slice(0,12).map(c=>chipHtml(c,'data-pw')).join('')}</div>`:'')}
+function whoHtml(m,back){fillWho();const v=m?.creator||'';return `${back?`<button class="it" data-pa="back">${IC.back}Volver</button><hr>`:''}<div class="ph mono">¿De quién es este contenido?</div><div class="pin"><input type="text" id="popIn" maxlength="120" placeholder="Nombre del creador" value="${esc(v)}"><div class="row"><button class="primary" data-pa="whoOk">Guardar</button>${v?'<button data-pa="whoClr">Quitar</button>':''}</div></div>`+(S.creators.length?`<div class="ph mono">Tus creadores</div><div class="sugs" style="padding:0 4px 6px;margin:0">${S.creators.slice(0,12).map(c=>chipHtml(c,'data-pw')).join('')}</div>`:'')}
 function showWhoChip(m){const b=$('#vWhoBtn'),v=m?.creator||'';b.classList.toggle('empty',!v);b.innerHTML=v?`<span class="av">${initial(v)}</span><span>${esc(v)}</span><span class="mono">Cambiar</span>`:`<span class="av off">+</span><span>Agregar creador</span>`}
 async function afterEdit(id){if(S.view==='video'&&S.cur?.id===id){const m=vidOf(id);$('#vTitle').textContent=dispTitle(m);showWhoChip(m);fillMove(m);openVideoChips(m)}renderLib()}
 async function popAct(a,el){const id=popCtx?.id,m=id?(vidOf(id)||(S.job?.id===id?S.job.meta:null)):null;if(!m&&a!=='close')return closePop();
@@ -2404,7 +2441,7 @@ function seek(t){playerSeek(t);const fr=[...document.querySelectorAll('.fr')];if
   fr.forEach(f=>f.classList.remove('hl'));best.classList.add('hl');const sp=$('#strip');sp.scrollTo({left:best.offsetLeft-sp.clientWidth/2+best.clientWidth/2,behavior:'smooth'});if($('#player').classList.contains('hidden'))$('.film').scrollIntoView({behavior:'smooth',block:'start'});else $('#main').scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- eventos ---------- */
-$('#toolsBtn').onclick=()=>go('tools');$('#navLib').onclick=()=>go('home');$('#logoBtn').onclick=()=>go('home');$('#backBtn').onclick=()=>go('home');$('#backBtn2').onclick=()=>go('home');
+$('#toolsBtn').onclick=()=>go('tools');$('#navLib').onclick=()=>go('home');$('#logoBtn').onclick=()=>go('home');$('#backBtn').onclick=()=>go('home');$('#backBtn2').onclick=()=>go('home');$('#backBtn3').onclick=()=>go('home');$('#listoBtn').onclick=()=>go('home');
 $('#q').oninput=renderLib;
 $('#lib').onclick=e=>{const t=e.target;
   if(t.closest('#newCard')){if(!needTools())return;$('#main').scrollTop=0;$('#src').focus();return}
@@ -2415,6 +2452,7 @@ $('#lib').onclick=e=>{const t=e.target;
   const cv=t.closest('[data-cpv]');if(cv){const m=vidOf(cv.dataset.cpv);if(m)copyRef(m,cv);return}
   const mo=t.closest('[data-more]');if(mo){const id=mo.dataset.more;if(popCtx?.id===id&&popCtx.anchor===mo){closePop();return}const m=vidOf(id);if(m)openPop(mo,menuHtml(m),{id,loc:curLocFor(m)});return}
   const fp=t.closest('[data-fpal]');if(fp){if(popCtx?.anchor===fp){closePop();return}const f=fById(fp.dataset.fpal);if(f)openPop(fp,fcolHtml(f),{fcol:f.id});return}
+  const fx=t.closest('[data-fexp]');if(fx){exportFolder(fx.dataset.fexp);return}
   const fd=t.closest('[data-fdup]');if(fd){openPop(fd,fdupHtml(fd.dataset.fdup),{fid:fd.dataset.fdup});return}
   const vd=t.closest('[data-vdel]');if(vd){const id=vd.dataset.vdel;if(S.job?.id===id){flash('Ese video se está analizando ahora.');return}
     if(delV===id){delV=null;deleteVideo(id)}else{delV=id;vd.textContent='¿Seguro? Va a la Papelera';vd.classList.add('arm');setTimeout(()=>{if(delV===id){delV=null;renderLib()}},4000)}return}
@@ -2434,7 +2472,7 @@ $('#retryAll').onclick=()=>retryVideos(S.lib.filter(m=>m.status==='error'&&inLoc
 $('#pauseGo').onclick=resumeQ;$('#updPill').onclick=doUpdate;$('#pauseSet').onclick=()=>openCkGuide();$('#jobErrCk').onclick=()=>openCkGuide();$('#ckLoad2').onclick=()=>$('#ckIn').click();
 function openCkGuide(){go('tools');const g=$('#ckGuide');g.open=true;setTimeout(()=>g.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'}),80)}
 $('#jobErrRetry').onclick=async()=>{const id=S.lastErrId;if(!id){go('home');return}await loadLib();go('home');retryVideos([id])};
-$('#crumbs').onclick=e=>{const cp=e.target.closest('#crumbCopy');if(cp){copyTxt(['Mis videos',...fpath(S.folder).map(f=>f.name)].join(' / '),cp,'Copiar ruta');return}const c=e.target.closest('.crumb');if(c){S.folder=c.dataset.f||null;$('#q').value='';renderLib()}};
+$('#crumbs').onclick=e=>{if(e.target.closest('#crumbExp')){exportFolder(S.folder);return}const cp=e.target.closest('#crumbCopy');if(cp){copyTxt(['Mis videos',...fpath(S.folder).map(f=>f.name)].join(' / '),cp,'Copiar ruta');return}const c=e.target.closest('.crumb');if(c){S.folder=c.dataset.f||null;$('#q').value='';renderLib()}};
 $('#sortBtn').onclick=e=>{e.stopPropagation();$('#sortMenu').classList.contains('open')?closeSortMenu():openSortMenu()};
 $('#sortMenu').onclick=e=>{const o=e.target.closest('[data-sv]');if(!o)return;const k=o.dataset.sv;closeSortMenu();if(k!==getSort().k){if(k==='man'&&!S.order?.[S.folder||'root'])flash('Arrastrá un video o una carpeta al costado de otro para ubicarlo donde quieras.');setSort({k,d:k==='name'?'asc':'desc'})}};
 $('#sortMenu').addEventListener('keydown',e=>{const os=[...$('#sortMenu').querySelectorAll('.ddo')],i=os.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();os[(i+1)%os.length]?.focus()}else if(e.key==='ArrowUp'){e.preventDefault();os[(i-1+os.length)%os.length]?.focus()}else if(e.key==='Escape'){closeSortMenu();$('#sortBtn').focus()}});
@@ -2501,17 +2539,27 @@ $('#file').onchange=()=>setPicked([...$('#file').files]);
 /* arrastrar archivos (videos, audios o PDF) a la zona del link */
 const okFile=f=>/\.(pdf|mp4|mov|mkv|webm|m4v|avi|mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)||/^(video|audio)\//.test(f.type)||f.type==='application/pdf';
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
-document.addEventListener('dragover',e=>{if(!drag&&hasFiles(e)){e.preventDefault();const z=e.target.closest?.('.srcrow');e.dataTransfer.dropEffect=z||S.view==='home'?'copy':'none';document.querySelector('.srcrow')?.classList.toggle('fdrop',!!z)}});
-document.addEventListener('dragleave',e=>{if(!drag&&hasFiles(e)&&!e.relatedTarget)document.querySelector('.srcrow')?.classList.remove('fdrop')});
-document.addEventListener('drop',e=>{if(drag||!hasFiles(e))return;e.preventDefault();document.querySelector('.srcrow')?.classList.remove('fdrop');{const vz=[...e.dataTransfer.files].filter(isVz);if(vz.length&&S.view==='home'){importFiles(vz,e.target.closest?.('.fc')?.dataset.fid||S.folder||null);return}}if(!e.target.closest?.('.srcrow'))return;
-  const fs=[...e.dataTransfer.files],ok=fs.filter(okFile),bad=fs.length-ok.length;if(!ok.length){flash('Arrastrá videos, audios o PDF.');return}
+/* al arrastrar un archivo desde la PC, un recuadro dice qué va a pasar y en qué carpeta queda */
+let dzT=0;const dzOk=()=>!!S.base&&!$('#app').classList.contains('hidden')&&['home','video','tools','job'].includes(S.view);
+const dzFid=e=>S.view==='home'?(e.target.closest?.('.fc')?.dataset.fid||e.target.closest?.('.crumb')?.dataset.f||(e.target.closest?.('.crumb')?null:S.folder||null)):S.folder||null;
+function dzHide(){clearTimeout(dzT);$('#dropz').classList.remove('on');document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'))}
+document.addEventListener('dragover',e=>{if(drag||!hasFiles(e))return;e.preventDefault();if(!dzOk()){e.dataTransfer.dropEffect='none';return}e.dataTransfer.dropEffect='copy';
+  const it=[...(e.dataTransfer.items||[])].filter(i=>i.kind==='file'),av=it.length>0&&it.every(i=>/^(video|audio)\/|^application\/pdf$/.test(i.type)),va=it.length>1,fid=dzFid(e);
+  const t=av?(va?'Soltá tus archivos acá':'Soltá tu archivo acá'):(va?'Soltá tus archivos acá':'Soltá tu archivo acá'),p=av?'Queda listo para <b>analizar</b>':`Se importa en <b>${esc(fpathStr(fid))}</b>`;
+  if($('#dzT').textContent!==t)$('#dzT').textContent=t;if($('#dzP').dataset.h!==p){$('#dzP').dataset.h=p;$('#dzP').innerHTML=p}
+  $('#dropz').classList.remove('land');$('#dropz').classList.add('on');clearTimeout(dzT);dzT=setTimeout(dzHide,700)});
+document.addEventListener('dragleave',e=>{if(!drag&&hasFiles(e)&&!e.relatedTarget)dzHide()});
+document.addEventListener('drop',e=>{if(drag||!hasFiles(e))return;e.preventDefault();$('#dropz').classList.add('land');dzHide();if(!dzOk())return;const fs=[...e.dataTransfer.files],fid=dzFid(e),vz=fs.filter(isVz);
+  if(vz.length){if(S.view!=='home')go('home');if((S.folder||null)!==fid){S.folder=fid;renderLib()}if($('#q').value){$('#q').value='';renderLib()}importFiles(vz,fid);return}
+  const ok=fs.filter(okFile),bad=fs.length-ok.length;if(!ok.length){flash('Ese archivo no sirve acá. Arrastrá un archivo .vistazo, un video, un audio o un PDF.');return}
+  if(!needTools())return;if(S.view!=='home')go('home');
   setPicked([...(S.picked||[]),...ok]);flash(`${ok.length===1?ok[0].name:ok.length+' archivos'} listo${ok.length===1?'':'s'} para analizar${bad?` (dejé afuera ${bad} que no son video, audio ni PDF)`:''}. Tocá ${$('#goBtn').textContent}.`)});
 /* ---------- exportar e importar un video con todo su análisis (.vistazo = zip sin comprimir) ---------- */
 const XEXT=/\.(md|txt|srt|vtt|json|html?|css|jpe?g|png|webp|gif|mp4|webm|mkv|mov|m4v|avi|mp3|m4a|wav|ogg|opus|aac|flac|pdf)$/i,XDIRS=['frames','strips','look','pages','rea'],XMEDIA=/\.(mp4|webm|mkv|mov|m4v|avi|mp3|m4a|wav|ogg|opus|aac|flac)$/i;
 const mb=n=>n>=1073741824?(n/1073741824).toFixed(1).replace('.',',')+' GB':n>=1048576?Math.round(n/1048576)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 /* carpeta Descargas de Windows, aunque la hayan movido de disco */
 async function dlDir(){if(S.dl)return S.dl;let d='';try{const r=await run('powershell.exe',['-NoProfile','-Command',"[Console]::OutputEncoding=[Text.Encoding]::UTF8;(New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path"],{side:true});if(r.code===0)d=r.out.trim().split(/\r?\n/).pop().trim()}catch{}
-  for(const x of [d,S.home&&J(S.home,'Downloads')])if(x&&/^([a-z]:\\|\\\\)/i.test(x)&&await D.fs.exists(x).catch(()=>false))return S.dl=x;return null}
+  for(const x of [d,S.home&&J(S.home,'Downloads')])if(x&&(UNIX||/^([a-z]:\\|\\\\)/i.test(x))&&await D.fs.exists(x).catch(()=>false))return S.dl=x;return null}
 async function freeName(dir,nm){let out=J(dir,nm+'.vistazo');for(let i=2;await D.fs.exists(out);i++)out=J(dir,`${nm} (${i}).vistazo`);return out}
 const mainFile=m=>m.kind==='pdf'?(m.doc&&typeof m.doc==='string'?m.doc:'doc.pdf'):m.video;
 /* saca del texto las rutas de esta PC (carpeta del video, carpeta de Vistazo, usuario de Windows) */
@@ -2527,8 +2575,7 @@ function shareMeta(m,o,clean){const x={...m};for(const k of ['dir','folder','als
 async function walkFiles(dir,rel,out,depth=0){let es=[];try{es=await D.fs.readdir(dir)}catch{return}for(const e of es){if(e.isSymbolicLink||e.name.startsWith('_')||e.name.startsWith('.'))continue;const p=J(dir,e.name),r=rel+'/'+e.name;if(e.isDirectory){if(depth<6)await walkFiles(p,r,out,depth+1)}else if(XEXT.test(e.name))out.push(r)}}
 async function tarExe(){const p='C:\\Windows\\System32\\tar.exe';return await D.fs.exists(p).catch(()=>false)?p:'tar.exe'}
 let expBusy=false;
-async function exportVideo(m,o){if(expBusy)return;expBusy=true;const root=J(S.base,'exportados'),stage=J(root,'_tmp-'+Date.now().toString(36)),part=stage+'.part';
-  try{await D.fs.mkdir(stage,{recursive:true});const clean=noPaths(m),bin=[],put=async(rel,t)=>{const d=rel.split('/').slice(0,-1);if(d.length)await D.fs.mkdir(J(stage,...d),{recursive:true});await D.fs.writeFile(J(stage,...rel.split('/')),t,'utf8')};
+async function packVideo(m,o,stage,part){await D.fs.mkdir(stage,{recursive:true});const clean=noPaths(m),bin=[],put=async(rel,t)=>{const d=rel.split('/').slice(0,-1);if(d.length)await D.fs.mkdir(J(stage,...d),{recursive:true});await D.fs.writeFile(J(stage,...rel.split('/')),t,'utf8')};
     const top=(await D.fs.readdir(m.dir)).filter(e=>e.isFile).map(e=>e.name),mf=mainFile(m);
     for(const n of top){if(n===mf){if(o.media||m.kind==='pdf')bin.push(n);continue}
       if(/^(analysis\.md|frames\.txt|transcript\.(txt|srt)|notas\.md|ficha\.md|cap\.[\w-]+\.(srt|vtt)|oido\.json)$/i.test(n)){const t=await readText(J(m.dir,n));if(n!=='ficha.md'||o.notes)await put(n,clean(t))}
@@ -2541,11 +2588,48 @@ async function exportVideo(m,o){if(expBusy)return;expBusy=true;const root=J(S.ba
     await put('vistazo.json',JSON.stringify({app:'vistazo-ai',formato:1,id:m.id,titulo:dispTitle(m),creado:Date.now(),conArchivo:bin.includes(mf)}));
     const list=stage+'.txt';await D.fs.writeFile(list,[...bin,'-C',stage,'.'].join('\n')+'\n','utf8');
     const r=await run(await tarExe(),['--format','zip','--options','zip:compression=store','-cf',part,'-T',list],{cwd:m.dir,side:true});await D.fs.rm(list).catch(()=>{});
-    if(r.code!==0)throw new Error(tail(r.err,2)||'no se pudo crear el archivo');
+    if(r.code!==0)throw new Error(tail(r.err,2)||'no se pudo crear el archivo')}
+async function exportVideo(m,o){if(expBusy)return;expBusy=true;const root=J(S.base,'exportados'),stage=J(root,'_tmp-'+Date.now().toString(36)),part=stage+'.part';
+  try{await packVideo(m,o,stage,part);
     const nm=fsName(dispTitle(m),80),out=await freeName(root,nm);await D.fs.rename(part,out);const st=await D.fs.stat(out);let dl=null,why='';
     try{const d=await dlDir();if(d){dl=await freeName(d,nm);await D.fs.copyFile(out,dl)}else why='No encontré tu carpeta Descargas'}catch(e){if(dl)await D.fs.rm(dl).catch(()=>{});dl=null;why=/ENOSPC|space/i.test(String(e.message||e))?'No entró en Descargas porque ese disco está lleno':'No pude copiarlo a Descargas'}
     D.shell.showItemInFolder(dl||out).catch(()=>{});flash(dl?`Exportado (${mb(st.size)}). Está en Descargas.`:`Exportado (${mb(st.size)}). ${why}: quedó en la carpeta «exportados» de Vistazo.`);return out}
   finally{expBusy=false;await rmq(stage);await rmq(part)}}
+/* una carpeta completa va en un solo archivo: encabezado, cada video exportado uno atrás del otro, y al final el índice con las carpetas */
+const FMAG='VZCARPETA1\n',FEND='VZFIN1';
+async function sumar(dir,a,b){/* agrega b al final de a sin pasarlo por la memoria */const pa=J(dir,a),pb=J(dir,b),x=(await D.fs.stat(pa)).size,y=(await D.fs.stat(pb)).size;
+  try{await run('cmd.exe',['/d','/c','copy','/b','/y',a+'+'+b,a],{cwd:dir,side:true})}catch{}
+  let z=(await D.fs.stat(pa)).size;if(z===x&&y<1.2e9){await D.fs.appendFile(pa,await D.fs.readFile(pb));z=(await D.fs.stat(pa)).size}if(z!==x+y)throw new Error('no se pudo sumar un video al archivo. Fijate si queda espacio en el disco');return [x,y]}
+function expBan(t,p){const b=$('#expBan');b.classList.toggle('hidden',!t);if(t){$('#expBanT').textContent=t;$('#expBan i').style.width=Math.max(3,p)+'%'}}
+async function exportFolder(id){await libReady();const f=fById(id);if(!f)return;if(expBusy){flash('Esperá a que termine la exportación que está en curso.');return}
+  const ids=[id];for(let i=0;i<ids.length;i++)for(const x of S.folders)if(x.parent===ids[i]&&!ids.includes(x.id))ids.push(x.id);
+  const all=S.lib.filter(m=>locsOf(m).some(l=>ids.includes(l))),vs=all.filter(m=>m.status==='listo'&&S.job?.id!==m.id),off=all.length-vs.length;if(!vs.length&&ids.length===1){flash('Esa carpeta no tiene videos analizados para exportar.');return}
+  expBusy=true;S.expStop=false;const root=J(S.base,'exportados'),tmp=J(root,'_tmp-'+Date.now().toString(36)),idx={app:'vistazo-ai',tipo:'carpeta',formato:1,nombre:f.name,creado:Date.now(),carpetas:ids.map((x,i)=>{const y=fById(x);return {n:y.name,p:i?ids.indexOf(y.parent):null,color:fcolOf(y)||undefined}}),videos:[],orden:{}},bad=[];
+  try{await D.fs.mkdir(tmp,{recursive:true});await D.fs.writeFile(J(tmp,'c.part'),new TextEncoder().encode(FMAG));
+    for(const [i,m] of vs.entries()){if(S.expStop)throw new Error('cancelado');expBan(`Exportando «${f.name}»: ${i+1} de ${vs.length}`,i/vs.length*100);
+      try{await packVideo(m,{media:true,notes:true},J(tmp,'v'),J(tmp,'v.part'))}catch(e){if(/ENOSPC|space/i.test(String(e.message||e)))throw e;bad.push(dispTitle(m));await rmq(J(tmp,'v'));await rmq(J(tmp,'v.part'));continue}
+      const [at,n]=await sumar(tmp,'c.part','v.part');idx.videos.push({id:m.id,t:dispTitle(m).slice(0,200),at,n,c:locsOf(m).map(l=>ids.indexOf(l)).filter(k=>k>=0)});await rmq(J(tmp,'v'));await rmq(J(tmp,'v.part'))}
+    const inv=new Map(ids.map((x,i)=>['f:'+x,'f:'+i]));ids.forEach((x,i)=>{const o=S.order?.[x];if(Array.isArray(o))idx.orden[i]=o.map(k=>k.startsWith('f:')?inv.get(k):k).filter(Boolean)});
+    const js=new TextEncoder().encode(JSON.stringify(idx)),fin=new TextEncoder().encode(FEND+String(js.length).padStart(16,'0')),j2=new Uint8Array(js.length+fin.length);j2.set(js);j2.set(fin,js.length);await D.fs.appendFile(J(tmp,'c.part'),j2);
+    expBan('Guardando el archivo…',99);const nm=fsName(f.name,80),out=await freeName(root,nm);await D.fs.rename(J(tmp,'c.part'),out);const st=await D.fs.stat(out);let dl=null,why='';
+    if(st.size>4e9)why='Es muy grande para duplicarlo en Descargas';else try{const d=await dlDir();if(d){dl=await freeName(d,nm);await D.fs.copyFile(out,dl)}else why='No encontré tu carpeta Descargas'}catch(e){if(dl)await D.fs.rm(dl).catch(()=>{});dl=null;why=/ENOSPC|space/i.test(String(e.message||e))?'No entró en Descargas porque ese disco está lleno':'No pude copiarlo a Descargas'}
+    D.shell.showItemInFolder(dl||out).catch(()=>{});flash(`Carpeta exportada: ${idx.videos.length} video${idx.videos.length===1?'':'s'} (${mb(st.size)}). ${dl?'Está en Descargas.':why+': quedó en la carpeta «exportados» de Vistazo.'}${off?` Dejé afuera ${off} sin terminar de analizar.`:''}${bad.length?` No pude incluir: ${bad.slice(0,4).join(', ')}${bad.length>4?` y ${bad.length-4} más`:''}.`:''}`);return out}
+  catch(e){flash(e.message==='cancelado'?'Exportación cancelada.':/ENOSPC|space/i.test(String(e.message||e))?'No alcanzó el espacio en el disco para exportar la carpeta.':'No pude exportar la carpeta: '+(e.message||e))}
+  finally{expBusy=false;expBan('');await rmq(tmp)}}
+const esCarpeta=async f=>f.size>FMAG.length+22&&await f.slice(0,FMAG.length).text()===FMAG;
+async function importFolder(f,fid,g){const mal=()=>new Error('Ese archivo está dañado o incompleto: pedile que te lo mande de nuevo.');const fin=await f.slice(f.size-22).text();if(!fin.startsWith(FEND))throw mal();const n=+fin.slice(6),ini=f.size-22-n;if(!(n>0&&n<8e7&&ini>=FMAG.length))throw mal();
+  let x;try{x=JSON.parse(await f.slice(ini,ini+n).text())}catch{throw mal()}if(x?.app!=='vistazo-ai'||x.tipo!=='carpeta'||!Array.isArray(x.carpetas)||!x.carpetas.length||x.carpetas.length>5000||!Array.isArray(x.videos)||x.videos.length>50000)throw mal();if(+x.formato>1)throw new Error('Se hizo con una versión más nueva de Vistazo. Actualizá la tuya y probá de nuevo.');
+  const ent=v=>Number.isSafeInteger(v)&&v>=0;for(const v of x.videos)if(!v||!ent(v.at)||!ent(v.n)||v.at<FMAG.length||v.at+v.n>ini)throw mal();
+  await libReady();/* si ya hay una carpeta con ese nombre en el mismo lugar, se completa en vez de duplicarla */
+  const map=[],nue=new Set();for(const [i,c] of x.carpetas.entries()){const par=i===0?(fid||null):(ent(c?.p)&&c.p<i?map[c.p]:map[0]),name=String(c?.n||'Carpeta').replace(/[\x00-\x1f]/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Carpeta';
+    let y=S.folders.find(z=>(z.parent||null)===par&&z.name.trim().toLowerCase()===name.toLowerCase());if(!y){y={id:'f'+Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,6),name,parent:par};if(/^#[0-9a-f]{6}$/i.test(c?.color||''))y.color=c.color.toLowerCase();S.folders.push(y);nue.add(y.id)}map.push(y.id)}
+  if(x.orden&&typeof x.orden==='object')for(const [k,o] of Object.entries(x.orden)){const d=map[+k];if(d&&nue.has(d)&&Array.isArray(o))S.order={...(S.order||{}),[d]:o.filter(q=>typeof q==='string').map(q=>q.startsWith('f:')?(map[+q.slice(2)]?'f:'+map[+q.slice(2)]:''):/^v:[\w-]{1,40}$/.test(q)?q:'').filter(Boolean)}}
+  await saveFolders();if(g){g.folder=map[0];g.el?.remove();g.el=null;renderLib()}
+  const r={st:'folder',id:map[0],name:fById(map[0]).name,nw:0,ya:0,bad:[]},tot=x.videos.length;
+  for(const [i,v] of x.videos.entries()){if(g){g.txt=`Importando ${i+1} de ${tot}…`;g.p=i/tot*100;impGhosts()}$('#impLbl').textContent=`Importando ${i+1} de ${tot}`;
+    const ls=[...new Set((Array.isArray(v.c)?v.c:[]).map(k=>map[k]).filter(Boolean))];if(!ls.length)ls.push(map[0]);
+    try{const o=await importOne(f.slice(v.at,v.at+v.n),ls[0],null,ls.slice(1));o.st==='new'?r.nw++:r.ya++}catch(e){r.bad.push(`${String(v.t||'Un video').slice(0,60)}: ${e.message||e}`);if(/ENOSPC|space/i.test(String(e.message||e)))throw new Error('No alcanzó el espacio en el disco. Entraron '+r.nw+' videos.')}}
+  return r}
 /* lector de zip: valida nombres y tamaños antes de escribir nada */
 async function zipList(f){const u8=async(a,b)=>new Uint8Array(await f.slice(a,b).arrayBuffer()),bad=()=>new Error('Ese archivo no es de Vistazo o está dañado.');
   const n=f.size,t=await u8(Math.max(0,n-65557),n);let i=t.length-22;const v=new DataView(t.buffer);for(;i>=0;i--)if(v.getUint32(i,true)===0x06054b50)break;if(i<0)throw bad();
@@ -2575,13 +2659,14 @@ function safeMeta(x,names){const url=v=>/^https?:\/\/[^\s<>"']+$/i.test(v)?v:'',
   if(o.rhythm)o.rhythm.cuts=(Array.isArray(o.rhythm.cuts)?o.rhythm.cuts:[]).map(num);if(o.deep&&Array.isArray(o.deep.shotsList))o.deep.shotsList=o.deep.shotsList.filter(Boolean).map(s=>({...s,s:num(s.s),e:num(s.e)}));
   o.status='listo';return o}
 const CSPM='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: file: blob:; media-src data: file: blob:; style-src \'unsafe-inline\' file:; font-src data: file:; form-action \'none\'; base-uri \'none\'">';
-async function importOne(f,fid){const ents=await zipList(f),by=new Map(ents.map(e=>[e.name,e])),head=by.get('vistazo.json'),me=by.get('meta.json');if(!head||!me)throw new Error('Ese archivo no es una exportación de Vistazo.');
+async function importOne(f,fid,g,mas=[]){const ents=await zipList(f),by=new Map(ents.map(e=>[e.name,e])),head=by.get('vistazo.json'),me=by.get('meta.json');if(!head||!me)throw new Error('Ese archivo no es una exportación de Vistazo.');
   let h,raw;try{h=JSON.parse(await zipText(f,head,1e5));raw=JSON.parse(await zipText(f,me))}catch{throw new Error('Ese archivo está dañado.')}
   if(h?.app!=='vistazo-ai'||!raw||typeof raw!=='object')throw new Error('Ese archivo no es una exportación de Vistazo.');if(+h.formato>1)throw new Error('Se hizo con una versión más nueva de Vistazo. Actualizá la tuya y probá de nuevo.');
+  if(g){g.name=String(h.titulo||g.name).slice(0,160);if(g.el)g.el.querySelector('b').textContent=g.name;impThumb(g,f,ents)}
   await libReady();const id=/^[\w-]{1,40}$/.test(String(raw.id||''))?raw.id:newId(),old=S.lib.find(x=>x.id===id);
-  if(old){const ls=locsOf(old);if(!ls.includes(fid||null)){await setLocs(old,[...ls,fid||null]);return {m:old,st:'link'}}return {m:old,st:'dup'}}
-  const meta=safeMeta(raw,new Set(by.keys()));meta.id=id;if(fid)meta.folder=fid;meta.imported=Date.now();
-  const tmp=J(S.base,'_importando-'+Date.now().toString(36)),tot=ents.reduce((a,e)=>a+e.us,0)||1;let n=0,last=0;const tick=k=>{n+=k;const p=Math.floor(n/tot*100);if(p>=last+5){last=p;$('#impLbl').textContent=`Importando… ${Math.min(99,p)}%`}};
+  if(old){const ls=locsOf(old),fa=[fid||null,...mas].filter(l=>!ls.includes(l));if(fa.length){await setLocs(old,[...ls,...fa]);return {m:old,st:'link'}}return {m:old,st:'dup'}}
+  const meta=safeMeta(raw,new Set(by.keys()));meta.id=id;if(fid)meta.folder=fid;if(mas.length)meta.also=mas;meta.imported=Date.now();
+  const tmp=J(S.base,'_importando-'+Date.now().toString(36)),tot=ents.reduce((a,e)=>a+e.us,0)||1;let n=0,last=0;const tick=k=>{n+=k;const p=Math.floor(n/tot*100);if(p>=last+5){last=p;$('#impLbl').textContent=`Importando… ${Math.min(99,p)}%`;if(g?.el)g.el.querySelector('.pb i').style.width=Math.max(4,p)+'%'}};
   try{const dirs=new Set(['']);await D.fs.mkdir(tmp,{recursive:true});
     for(const e of ents){if(e===head||e===me)continue;const seg=e.name.split('/'),d=seg.slice(0,-1).join('/');if(!dirs.has(d)){await D.fs.mkdir(J(tmp,...seg.slice(0,-1)),{recursive:true});dirs.add(d)}const to=J(tmp,...seg);
       if(/\.html?$/i.test(e.name)){await D.fs.writeFile(to,CSPM+(await zipText(f,e,3e8)).replace(/<meta[^>]+http-equiv[^>]*>/gi,''),'utf8');tick(e.us)}
@@ -2591,16 +2676,21 @@ async function importOne(f,fid){const ents=await zipList(f),by=new Map(ents.map(
     await saveMeta(tmp,meta);const dir=J(VD(),id);if(await D.fs.exists(dir))throw new Error('Ya hay una carpeta con ese video.');await D.fs.mkdir(VD(),{recursive:true});await D.fs.rename(tmp,dir);return {m:{...meta,dir},st:'new'}}
   catch(e){await rmq(tmp);throw e}}
 let impBusy=false;
-async function importFiles(fs,fid){if(!fs.length)return;if(impBusy){flash('Esperá a que termine la importación que está en curso.');return}if(!S.base)return;impBusy=true;const b=$('#impBtn');b.disabled=true;$('#impLbl').textContent='Importando…';const ok=[],bad=[];
-  try{for(const f of fs)try{ok.push(await importOne(f,fid))}catch(e){bad.push(`${f.name}: ${e.message||e}`)}
-    if(ok.length){await loadLib();pushIndex()}
+/* lo que se está importando se ve al instante en su carpeta, con su miniatura y el avance */
+function impGhosts(){const el=$('#lib');if(!el)return;el.querySelectorAll('.impg').forEach(x=>x.remove());const l=(S.imps||[]).filter(x=>(x.fid||null)===(S.folder||null));if(!l.length||$('#q').value.trim())return;el.querySelector('.empty')?.remove();
+  const first=el.querySelector('.vc')||$('#newCard');for(const x of l){if(x.folder){const c=el.querySelector(`[data-k="${CSS.escape('f:'+x.folder)}"]`);if(c){const sp=c.querySelector('.fopen span');if(sp)sp.textContent=x.txt||'Importando…';let pb=c.querySelector('.fpb');if(!pb){pb=document.createElement('div');pb.className='fpb';pb.innerHTML='<i></i>';c.append(pb)}pb.firstChild.style.width=Math.max(4,x.p||0)+'%'}continue}x.el??=Object.assign(document.createElement('div'),{className:'impg',innerHTML:'<div class="im"><div class="spin"></div></div><div class="it2"><b></b><span>Importando…</span><div class="pb"><i></i></div></div>'});x.el.querySelector('b').textContent=x.name;el.insertBefore(x.el,first)}}
+async function impThumb(x,f,ents){try{const e=ents.find(z=>/^thumb\.(jpe?g|png|webp)$/i.test(z.name));if(!e||e.m!==0||e.us>8e6)return;const u=URL.createObjectURL(new Blob([await zipData(f,e)],{type:'image/'+e.name.split('.').pop().toLowerCase().replace('jpg','jpeg')})),im=new Image();im.onload=im.onerror=()=>URL.revokeObjectURL(u);im.src=u;x.el?.querySelector('.im').prepend(im)}catch{}}
+function impMark(ids){let f=null;for(const id of ids){const n=document.querySelector(`#lib [data-k="${CSS.escape(id)}"]`);if(!n)continue;f??=n;n.classList.add('recien');setTimeout(()=>n.classList.add('fin'),2200);setTimeout(()=>n.classList.remove('recien','fin'),3200)}f?.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})}
+async function importFiles(fs,fid){if(!fs.length)return;if(impBusy){flash('Esperá a que termine la importación que está en curso.');return}if(!S.base)return;impBusy=true;const b=$('#impBtn');b.disabled=true;$('#impLbl').textContent='Importando…';const ok=[],bad=[],gs=S.imps=fs.map(f=>({name:f.name.replace(/\.\w+$/,''),fid:fid||null}));impGhosts();gs[0].el?.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});
+  try{for(const [i,f] of fs.entries())try{ok.push(await esCarpeta(f)?await importFolder(f,fid,gs[i]):await importOne(f,fid,gs[i]))}catch(e){bad.push(`${f.name}: ${e.message||e}`);S.imps=S.imps.filter(x=>x!==gs[i]);impGhosts()}
+    S.imps=[];if(ok.length){await loadLib();pushIndex();impMark(ok.map(x=>x.st==='folder'?'f:'+x.id:'v:'+x.m.id))}
     const nw=ok.filter(x=>x.st==='new'),T=x=>`“${dispTitle(x.m).slice(0,60)}”`;
-    flash([nw.length===1?`Importado: ${T(nw[0])}`:nw.length?`${nw.length} videos importados.`:'',...ok.filter(x=>x.st==='link').map(x=>`${T(x)} ya lo tenías: lo sumé a esta carpeta.`),...ok.filter(x=>x.st==='dup').map(x=>`${T(x)} ya está en esta carpeta.`),...bad].filter(Boolean).join(' '))}
-  finally{impBusy=false;b.disabled=false;$('#impLbl').textContent='Importar'}}
+    flash([...ok.filter(x=>x.st==='folder').map(x=>`Carpeta «${x.name}» importada: ${x.nw} video${x.nw===1?' nuevo':'s nuevos'}${x.ya?` y ${x.ya} que ya tenías`:''}.${x.bad.length?` No entraron ${x.bad.length}: ${x.bad.slice(0,2).join(' · ')}`:''}`),nw.length===1?`Importado: ${T(nw[0])}`:nw.length?`${nw.length} videos importados.`:'',...ok.filter(x=>x.st==='link').map(x=>`${T(x)} ya lo tenías: lo sumé a esta carpeta.`),...ok.filter(x=>x.st==='dup').map(x=>`${T(x)} ya está en esta carpeta.`),...bad].filter(Boolean).join(' '))}
+  finally{impBusy=false;S.imps=[];impGhosts();b.disabled=false;$('#impLbl').textContent='Importar'}}
 $('#expBtn').onclick=async()=>{const m=S.cur;if(!m||expBusy)return;if(m.status!=='listo'||S.job?.id===m.id){flash('Se puede exportar cuando termine el análisis.');return}
   const B=$('#expBtn');B.disabled=true;$('#expLbl').textContent='Exportando…';
   try{await exportVideo(m,{media:true,notes:true})}catch(e){flash('No pude exportarlo: '+(e.message||e))}finally{B.disabled=false;$('#expLbl').textContent='Exportar'}};
-$('#impBtn').onclick=()=>$('#impIn').click();$('#impIn').onchange=()=>{const fs=[...$('#impIn').files];$('#impIn').value='';importFiles(fs,S.folder||null)};
+$('#expBanX').onclick=()=>{S.expStop=true;$('#expBanT').textContent='Cancelando…'};$('#impBtn').onclick=()=>$('#impIn').click();$('#impIn').onchange=()=>{const fs=[...$('#impIn').files];$('#impIn').value='';importFiles(fs,S.folder||null)};
 const isVz=f=>/\.(vistazo|zip)$/i.test(f.name);
 $('#src').oninput=()=>autoGrowSrc();
 $('#src').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enqueue()}};
@@ -2657,7 +2747,10 @@ async function boot(){$('#gate').classList.add('hidden');$('#app').classList.rem
   S.home=await D.os.homedir().catch(()=>'');await loadKeys();await loadFolders();
   if(await loadLibCache()){go('home');renderLib()}
   await loadLQ();S.libP=loadLib();await checkTools();await S.libP;ytAutoUpdate();setTimeout(runLocalQ,800);setInterval(pollQueue,4000);putGuia();startDbQueue();
-  go(ready()?'home':'tools');const cs=ccState().catch(()=>{});if(LOCAL){cs.then(()=>{const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)});checkNew();setInterval(checkNew,6*36e5)}}
+  go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
+    /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */
+    if(LOCAL){const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)}});
+  if(LOCAL){checkNew();setInterval(checkNew,6*36e5);addEventListener('focus',()=>{if(S.ccBad&&!S.ccBusy&&!allBusy){S.ccBusy=true;ccState().catch(()=>{}).finally(()=>{S.ccBusy=false})}})}}
 /* versión nueva en el repositorio: avisa y se instala solo si la persona lo pide */
 async function checkNew(){if(!LOCAL||!__VZ.repo)return;try{const n=await __VZ.pide('nueva');S.newV=n.hay?n:null;$('#updPill').classList.toggle('hidden',!n.hay);if(n.hay){$('#updPill').textContent=`Actualizar a la versión ${n.version}`;$('#updPill').title=n.notas||''}}catch{}}
 async function doUpdate(){if(S.job||S.starting||toolBusy){flash('Esperá a que termine lo que está en curso y volvé a tocar Actualizar.');return}const b=$('#updPill');b.disabled=true;b.textContent='Actualizando…';

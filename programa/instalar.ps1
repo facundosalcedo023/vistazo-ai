@@ -37,6 +37,8 @@ try {
   Copy-Item -Recurse -Force (Join-Path $origen 'app\*') (Join-Path $raiz 'app')
   Copy-Item -Recurse -Force (Join-Path $origen 'programa\*') $prog
   Copy-Item -Recurse -Force (Join-Path $origen 'licencias') $raiz
+  # saca lo que quedo de la version anterior del programa. Videos y Analisis no se tocan
+  foreach($x in 'app','programa'){ $v=Join-Path $raiz $x; Get-ChildItem -Recurse -File -Force $v | Where-Object { $_.Name -notin 'motor.log','.reinicio' -and -not (Test-Path -LiteralPath (Join-Path (Join-Path $origen $x) $_.FullName.Substring($v.Length+1))) } | Remove-Item -Force -ErrorAction SilentlyContinue }
   # las reglas y el indice de fichas son de cada persona: nunca se pisan
   foreach($f in @(@('CLAUDE.md','CLAUDE.md'),@('INDICE.md','Aprendizajes\INDICE.md'))){ $to=Join-Path $ana $f[1]; if(-not (Test-Path $to)){ $t=[IO.File]::ReadAllText((Join-Path $origen ('plantilla\analisis\' + $f[0]))); [IO.File]::WriteAllText($to,$t.Replace('{{RAIZ/}}',$raiz.Replace('\','/')).Replace('{{RAIZ}}',$raiz),$utf8) } }
   New-Item -ItemType Directory -Force -Path (Join-Path $ana 'herramientas') | Out-Null; Copy-Item -Force (Join-Path $origen 'plantilla\analisis\herramientas\vistazo.mjs') (Join-Path $ana 'herramientas')
@@ -60,7 +62,7 @@ try {
 
   Paso '5 de 5 · Creando los accesos directos'
   $ws=New-Object -ComObject WScript.Shell
-  foreach($dir in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ if($dir){ $l=$ws.CreateShortcut((Join-Path $dir 'Vistazo AI.lnk')); $l.TargetPath=Join-Path $env:SystemRoot 'System32\wscript.exe'; $l.Arguments='"' + (Join-Path $prog 'abrir.vbs') + '"'; $l.WorkingDirectory=$prog; $l.IconLocation=(Join-Path $prog 'vistazo.ico') + ',0'; $l.Description='Vistazo AI'; $l.Save() } }
+  foreach($dir in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ if($dir){ $l=$ws.CreateShortcut((Join-Path $dir 'Vistazo AI.lnk')); $l.TargetPath=Join-Path $env:SystemRoot 'System32\wscript.exe'; $l.Arguments='"' + (Join-Path $prog 'abrir.vbs') + '"'; $l.WorkingDirectory=$prog; $l.IconLocation=(Join-Path $prog 'icono-vistazo.ico') + ',0'; $l.Description='Vistazo AI'; $l.Save() } }
   New-Item -ItemType Directory -Force -Path $marcaDir | Out-Null; [IO.File]::WriteAllText($marca,(@{raiz=$raiz}|ConvertTo-Json),$utf8)
 
   Write-Host ''; Write-Host '  LISTO. Vistazo AI quedó en tu Escritorio y en el menú Inicio.' -ForegroundColor Green

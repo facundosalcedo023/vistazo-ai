@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.5
+- La guía explica cómo instalar Vistazo por separado en Windows, Mac y Linux.
+
 ## 1.3.4
 - Un video se puede exportar sin entrar: al pasar el mouse aparece el ícono de exportar arriba a la izquierda.
 

@@ -26,7 +26,7 @@ Windows 10 u 11:
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.ps1 | iex"
 ```
 
-Mac o Linux (en prueba):
+Mac y Linux (en prueba; con el usuario de siempre, sin `sudo`). En Linux hacen falta `curl` y `unzip`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
@@ -37,7 +37,10 @@ El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala:
 **Si no es su computadora** (un proyecto, la web, el celular, o una terminal que es una máquina virtual de Linux dentro de su PC con Windows): no lo instales ahí. Decile que desde esa conversación no podés instalar programas en su PC y dale a elegir:
 
 1. Abrir la pestaña **Code** de la app de Claude, empezar una sesión **local** y pedirle: «Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai».
-2. Abrir **PowerShell** desde el menú Inicio, pegar la línea de Windows de arriba y apretar Enter.
+2. Instalarlo a mano. Preguntale qué sistema usa y dale solo sus pasos:
+   - **Windows:** abrir **PowerShell** desde el menú Inicio, pegar la línea de Windows de arriba y apretar Enter.
+   - **Mac:** Cmd + Espacio, escribir `Terminal`, Enter, y pegar la línea de Mac y Linux.
+   - **Linux:** abrir la Terminal y pegar la línea de Mac y Linux.
 
 ## Después de instalar
 

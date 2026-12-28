@@ -62,7 +62,9 @@ Los análisis los hace Claude. Pero todo queda en carpetas comunes de tu PC: con
 
 ## Cómo instalarlo
 
-### En Windows 10 u 11
+Elegí tu sistema: **[Windows 10 u 11](#windows-10-u-11)** · **[Mac](#mac-en-prueba)** · **[Linux](#linux-en-prueba)**. También podés [pedírselo a Claude](#con-claude-en-cualquier-sistema).
+
+### Windows 10 u 11
 
 1. **Bajalo:** [tocá acá para descargar Vistazo](https://github.com/facundosalcedo023/vistazo-ai/archive/refs/heads/main.zip). También podés tocar el botón verde **Code** y después **Download ZIP**.
 2. **Descomprimilo:** andá a Descargas, clic derecho sobre el archivo > **Extraer todo** > **Extraer**.
@@ -71,33 +73,60 @@ Los análisis los hace Claude. Pero todo queda en carpetas comunes de tu PC: con
 5. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
 6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
 7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
+8. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
 
-### Con Claude, sin bajar el ZIP
-
-En la app de Claude, abrí la pestaña **Code**, empezá una sesión **local** y escribí:
-
-> Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai
-
-Claude te pide permiso, lo instala y te guía. Si preferís hacerlo vos, abrí **PowerShell** desde el menú Inicio y pegá esta línea:
+**Sin bajar el ZIP:** abrí **PowerShell** desde el menú Inicio, pegá esta línea y apretá Enter. Después seguí desde el paso 5.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.ps1 | iex"
 ```
 
-Después seguí desde el paso 5 de arriba. En un proyecto de Claude, primero instalalo así y después [conectá tu carpeta](#primeros-pasos).
+### Mac (en prueba)
 
-### En Mac y Linux (en prueba)
+Para macOS 12 o más nuevo, con chip Apple o Intel.
 
-1. Abrí la **Terminal**. En Mac: Cmd + Espacio, escribí `Terminal` y Enter.
-2. Copiá esta línea, pegala y apretá Enter:
+1. **Abrí la Terminal:** apretá Cmd + Espacio, escribí `Terminal` y apretá Enter.
+2. **Pegá esta línea** y apretá Enter. No uses `sudo`:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
-```
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
+   ```
 
-3. Vistazo se abre solo. Seguí desde el paso 5 de arriba.
+3. **Esperá** a que diga **LISTO** y no cierres la Terminal antes.
+4. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
+5. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
+6. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda en el Escritorio y en la carpeta Aplicaciones de tu usuario.
+7. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
 
 Conviene tener Chrome, Edge o Brave: así se abre en su propia ventana. Si no, se abre en tu navegador.
+
+### Linux (en prueba)
+
+Para Ubuntu, Fedora, Debian, Mint y otros de escritorio con glibc. Alpine no es compatible.
+
+1. **Abrí la Terminal:** en Ubuntu y Mint, Ctrl + Alt + T. En otros, buscala en el menú de aplicaciones.
+2. **Pegá esta línea** y apretá Enter. No uses `sudo`:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
+   ```
+
+   Si dice que no encuentra `curl` o `unzip`, instalalos y repetí este paso. En Ubuntu, Debian y Mint: `sudo apt install curl unzip`. En Fedora: `sudo dnf install curl unzip`.
+3. **Esperá** a que diga **LISTO** y no cierres la Terminal antes.
+4. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
+5. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
+6. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda en el menú de aplicaciones.
+7. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
+
+Conviene tener Chrome, Edge o Brave: así se abre en su propia ventana. Si no, se abre en tu navegador.
+
+### Con Claude, en cualquier sistema
+
+En la app de Claude, abrí la pestaña **Code** y empezá una sesión **local**. También sirve Claude Code en la Terminal. Escribí:
+
+> Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai
+
+Claude te pide permiso, lo instala y te guía. En un proyecto de Claude, primero instalalo así y después [conectá tu carpeta](#primeros-pasos).
 
 ## Qué necesitás
 

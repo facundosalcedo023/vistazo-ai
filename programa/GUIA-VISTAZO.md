@@ -170,6 +170,29 @@ Para que valga en todas las conversaciones, la persona puede pegar esto en las i
 
 > Para todo lo que sea videos o Vistazo AI, leé primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y seguila. No abras las carpetas `config` ni `cuenta`.
 
+### Cómo se instala, según el sistema
+
+Para cuando la persona quiere instalarlo en otra computadora o pasárselo a alguien. Preguntar qué sistema usa y dar **solo** los pasos de ese. La dirección es la del `repo` que figura en `version.json`: acá, `REPO`.
+
+Necesita unos 6 GB libres y un plan de Claude que incluya Claude Code. No hace falta ser administrador.
+
+**Windows 10 u 11**
+1. Entrar a `https://github.com/REPO` > botón verde **Code** > **Download ZIP**.
+2. En Descargas, clic derecho sobre el archivo > **Extraer todo** > **Extraer**.
+3. Doble clic en **Instalar Vistazo**. Si sale «Windows protegió su PC»: **Más información** > **Ejecutar de todas formas**.
+
+**Mac** (en prueba; macOS 12 o más nuevo, chip Apple o Intel)
+1. Cmd + Espacio, escribir `Terminal` y Enter.
+2. Pegar la línea, sin `sudo`: `curl -fsSL https://raw.githubusercontent.com/REPO/main/instalar.sh | bash`
+3. Esperar a que diga **LISTO**. Queda en el Escritorio y en las Aplicaciones del usuario.
+
+**Linux** (en prueba; Ubuntu, Fedora, Debian, Mint u otro con glibc)
+1. Abrir la Terminal (Ctrl + Alt + T en Ubuntu y Mint).
+2. Pegar la misma línea que en Mac, sin `sudo`. Si faltan `curl` o `unzip`: `sudo apt install curl unzip`, o `sudo dnf install curl unzip` en Fedora, y repetir.
+3. Esperar a que diga **LISTO**. Queda en el menú de aplicaciones.
+
+**En los tres, después:** Vistazo se abre solo y baja unos 2 GB. Se abre el navegador para entrar con la cuenta de Claude y tocar **Autorizar**. Cuando diga **¡Ya está todo listo!**, tocar **Entrar a la aplicación**. Para usar `/watch`, abrir una sesión nueva en Claude Code.
+
 ## 7. Problemas y soluciones
 
 Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app entera, las últimas líneas de `RAIZ/programa/motor.log`.
@@ -184,6 +207,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
 | «Falta iniciar sesión» | Ajustes > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana |
 | «La ventana ya está abierta» | Seguir en esa ventana, o cerrarla y volver a tocar el botón |
+| En Mac o Linux dice «No se pudo instalar» | El motivo está en la misma línea. Si es por `sudo`, abrir una Terminal común y repetir sin `sudo`. Si falta un programa, instalarlo y repetir. No se borró nada |
 | La app no abre | Esperar un minuto y volver a abrirla. Si sigue igual, abrir el instalador de nuevo: no borra nada |
 | `/watch` no aparece en Claude | Cerrar Claude por completo y abrirlo. Solo anda en Claude Code de esa computadora. Si ya había otro `/watch`, el de Vistazo se llama `/vistazo` |
 

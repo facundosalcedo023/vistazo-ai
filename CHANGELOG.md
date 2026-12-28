@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.1
+- Al eliminar una carpeta se quitan los accesos directos que tenía adentro, en vez de pasar a la carpeta de arriba. Si un video está solo ahí, pregunta qué hacer, con la opción «No volver a preguntar». Se cambia en ⚙.
+- Al importar una carpeta sobre otra con el mismo nombre y sin color propio, también toma el color.
+
 ## 1.1.0
 - Exportar e importar carpetas completas, con subcarpetas, colores y orden.
 - Arrastrar un archivo a la ventana: un recuadro muestra en qué carpeta va a quedar y el video aparece al instante.

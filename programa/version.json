@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Carpetas completas para exportar e importar, arrastrar archivos, y versión de prueba para Mac y Linux."
+  "notas": "Eliminar una carpeta ahora quita sus accesos directos."
 }

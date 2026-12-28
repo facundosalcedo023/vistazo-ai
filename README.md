@@ -125,7 +125,7 @@ Más formas de usarlo:
 
 Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nueva, aparece el botón **Actualizar** arriba a la derecha.
 
-También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar.
+También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar. En Mac y Linux, pegá en la Terminal la misma línea con la que lo instalaste.
 
 De las dos formas se reemplaza el programa viejo y **se conserva todo lo tuyo**: videos, análisis, carpetas, claves, ajustes y fichas.
 

@@ -63,15 +63,19 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Dentro de un video:** informe, chat para preguntar, cuadros, estadísticas, **Renombrar**, cambiar carpeta y creador, **Ver archivos**, **Volver a analizar**, **Copiar para Claude** (copia nombre, id y ruta para pegarlos en Claude Code) y **Exportar**.
 
-**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y exportar. Los videos y las carpetas se ordenan y se mueven arrastrando. Lo eliminado va a la Papelera del sistema.
+**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y exportar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema.
+
+**Accesos directos:** un mismo video puede estar en varias carpetas sin ocupar más lugar. El ícono de cadena con un número dice en cuántas está. Quitarlo de una carpeta no lo borra de las otras.
+
+**Eliminar una carpeta:** se elimina con sus subcarpetas y se quitan los accesos directos que tenía adentro. Si algún video estaba solo ahí, la app pregunta si conservarlo en la carpeta de arriba o mandarlo a la Papelera. Con **No volver a preguntar** tildado, hace siempre lo mismo. Para que vuelva a preguntar: ⚙ > **Al eliminar una carpeta** > tildar **Preguntarme qué hacer**.
 
 **Exportar e importar**
 - Un video: abrirlo y tocar **Exportar**. Una carpeta con todo lo que tiene adentro: el ícono de la flecha en la carpeta, o **Exportar carpeta** si se está adentro.
 - El archivo `.vistazo` queda en `exportados` y se copia a Descargas. Una carpeta de más de 4 GB queda solo en `exportados`. Un video solo no puede pasar los 4 GB.
-- Importar: entrar a la carpeta de destino y tocar **Importar**, o arrastrar el archivo a la ventana. Si el video ya existe, no se duplica.
+- Importar: entrar a la carpeta de destino y tocar **Importar**, o arrastrar el archivo a la ventana. Si el video ya existe, no se duplica: se agrega un acceso directo en esa carpeta. Las carpetas vuelven con su color, sus subcarpetas y su orden.
 - No viajan las claves, las cookies ni las rutas de la computadora.
 
-**Actualizar:** al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** arriba a la derecha. También se puede bajar el instalador de nuevo y abrirlo. Se conservan videos, carpetas, claves, ajustes y fichas.
+**Actualizar:** al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** arriba a la derecha. También se puede bajar el instalador de nuevo y abrirlo. En Mac y Linux, sin el botón, se actualiza pegando en la Terminal la misma línea con la que se instaló. Se conservan videos, carpetas, claves, ajustes y fichas.
 
 ## 5. Ajustes (⚙)
 
@@ -85,9 +89,10 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 | Ficha de cada video | Automática o desactivada |
 | Desarme toma por toma | Automático hasta 10 minutos, siempre, o solo a pedido |
 | Segundos entre videos de YouTube | Pausa para que YouTube no bloquee. Conviene no bajarla |
+| Al eliminar una carpeta | Preguntar cada vez, o hacer siempre lo mismo con los videos que están solo ahí. Se guarda al tocarlo |
 | Cuenta si el sitio la pide | Ninguna, `cookies.txt` (recomendado) o un navegador |
 
-Después de cambiar algo hay que tocar **Guardar ajustes**.
+Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
 Para gastar menos del plan: detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 

@@ -145,6 +145,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | «Windows protegió su PC» | **Más información** > **Ejecutar de todas formas**. El instalador no tiene firma paga |
 | «Primero descomprimí el ZIP» | Clic derecho en el ZIP > **Extraer todo**, y abrir el instalador desde la carpeta extraída |
 | Un programa dice «no se pudo» | Revisar internet y que haya al menos 3 GB libres, y tocar **Reintentar lo que falta**. El motivo está en el recuadro de texto de Herramientas, y se borra con cada intento |
+| El antivirus avisa por `modelscope.cn` y `python.exe` | Pasaba hasta la versión 1.1.4: era el archivo que lee los textos en pantalla. Desde la 1.1.5 se baja de GitHub. Actualizar Vistazo |
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
 | «Falta iniciar sesión» | ⚙ > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana |
 | «La ventana ya está abierta» | Seguir en esa ventana, o cerrarla y volver a tocar el botón |

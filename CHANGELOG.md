@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.5
+- El lector de textos en pantalla se baja de GitHub: Malwarebytes bloqueaba su sitio original (modelscope.cn).
+- El desarme toma por toma ya no manda datos de uso a Microsoft.
+
 ## 1.1.4
 - Seguridad: al escribir una ficha, Claude solo puede ver la carpeta de ese video y la de fichas. No llega a las claves, la cuenta ni el resto de la PC.
 - Seguridad: los datos de ritmo y de tomas de un video se limpian antes de mostrarse.

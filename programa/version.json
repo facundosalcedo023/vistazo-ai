@@ -1,6 +1,6 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Mejoras de seguridad. Conviene actualizar."
+  "notas": "Arregla un aviso del antivirus al analizar videos."
 }

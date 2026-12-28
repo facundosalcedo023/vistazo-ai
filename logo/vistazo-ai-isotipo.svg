@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<linearGradient id="vzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8392C"/><stop offset="1" stop-color="#8E0E18"/></linearGradient>
+<mask id="vzm"><polygon points="192,170 192,342 352,256" fill="#fff" stroke="#fff" stroke-width="60" stroke-linejoin="round"/></mask></defs>
+<polygon points="128,80 128,432 448,256" fill="none" stroke="#E0322B" stroke-width="24" stroke-linejoin="round"/>
+<g mask="url(#vzm)">
+<rect x="100" y="100" width="320" height="320" fill="url(#vzg)"/>
+<path d="M110 200 C170 160 200 240 260 215 S350 160 420 190 L420 120 L110 120 Z" fill="#B3121F" opacity=".75"/>
+<path d="M110 300 C160 250 215 330 270 290 S360 230 420 260 L420 430 L110 430 Z" fill="#F0473A"/>
+<path d="M110 360 C170 320 220 390 280 350 S370 310 420 330 L420 430 L110 430 Z" fill="#FF7A6B"/>
+<path d="M150 250 C175 232 195 262 218 250" fill="none" stroke="#FFB3AA" stroke-width="20" stroke-linecap="round"/>
+</g>
+<circle cx="420" cy="128" r="30" fill="#FF8A80"/>
+</svg>

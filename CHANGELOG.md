@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.3.1
+- Las listas desplegables tienen el diseño de la app en lugar del de Windows.
+- Arreglado: una carpeta quedaba marcada después de tocar su paleta de color, aunque el mouse estuviera en otra.
+
 ## 1.3.0
 - El diseño nuevo llega a todas las pantallas: Ajustes, link del curso, análisis en curso, métricas, informe, chat, cola, menús y avisos.
 - La app abre sin esperar a que se revise todo el disco. Con muchos videos guardados podía quedarse trabada en la animación de inicio.

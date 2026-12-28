@@ -1,0 +1,11 @@
+# nunca subir datos de una persona
+Videos/
+Análisis/
+programa-ventana/
+Programa-ventana/
+*.vistazo
+*cookies*.txt
+keys.json
+*.log
+.reinicio
+.actualizacion-*

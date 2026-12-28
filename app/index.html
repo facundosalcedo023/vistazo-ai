@@ -2051,7 +2051,7 @@ async function pollQueue(){if(!ready()){warnDb();return}if(qBusy||S.job||S.start
 await D.fs.mkdir(QD(),{recursive:true});const es=(await D.fs.readdir(QD())).filter(e=>e.isFile).map(e=>e.name);
     for(const n of es.filter(n=>/\.json$/i.test(n)&&!/\.status\.json$/i.test(n)).sort()){const qid=n.replace(/\.json$/i,'');if(es.includes(qid+'.status.json'))continue;
       let q;try{q=JSON.parse(await D.fs.readFile(J(QD(),n),'utf8'))}catch{await D.fs.writeFile(J(QD(),qid+'.status.json'),JSON.stringify({state:'error',error:'Pedido ilegible'}),'utf8');continue}
-      if(!(q.videos||q.videoId))void 0;q.qid=qid;await qstat(q,'recibido');qBusy=false;if(q.look)lookJob(q);else if(q.get)getJob(q);else if(q.videos||q.videoId)consult(q);else startJob(q);return}
+      if(!(q.videos||q.videoId))void 0;q.qid=qid;await qstat(q,'recibido');qBusy=false;if(q.look)lookJob(q);else if(q.get)getJob(q);else if(q.actualizar)updJob(q);else if(q.videos||q.videoId)consult(q);else startJob(q);return}
     if(S.lib.some(m=>m.status==='esperando-claude'))await loadLib();
   }catch{}finally{qBusy=false}}
 
@@ -2768,12 +2768,20 @@ async function boot(){$('#gate').classList.add('hidden');$('#app').classList.rem
   go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
     /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */
     if(LOCAL){const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)}});
-  if(LOCAL){checkNew();setInterval(checkNew,6*36e5);addEventListener('focus',()=>{if(S.ccBad&&!S.ccBusy&&!allBusy){S.ccBusy=true;ccState().catch(()=>{}).finally(()=>{S.ccBusy=false})}})}}
+  if(LOCAL){updFin().catch(()=>{});checkNew();setInterval(checkNew,6*36e5);addEventListener('focus',()=>{if(S.ccBad&&!S.ccBusy&&!allBusy){S.ccBusy=true;ccState().catch(()=>{}).finally(()=>{S.ccBusy=false})}})}}
 /* versión nueva en el repositorio: avisa y se instala solo si la persona lo pide */
 async function checkNew(){if(!LOCAL||!__VZ.repo)return;try{const n=await __VZ.pide('nueva');S.newV=n.hay?n:null;$('#updPill').classList.toggle('hidden',!n.hay);if(n.hay){$('#updPill').textContent=`Actualizar a la versión ${n.version}`;$('#updPill').title=n.notas||''}}catch{}}
-async function doUpdate(){if(S.job||S.starting||toolBusy){flash('Esperá a que termine lo que está en curso y volvé a tocar Actualizar.');return}const b=$('#updPill');b.disabled=true;b.textContent='Actualizando…';
+/* Claude también puede pedir la actualización, dejando {"actualizar":true} en la carpeta queue. Siempre sale del repositorio de Vistazo */
+async function updJob(q){const de=__VZ.version;try{const n=await __VZ.pide('nueva');if(!n.hay){await qstat(q,'listo',{actualizada:false,version:de,mensaje:'Ya tenés la última versión.'});return}
+    if(q.actualizar==='ver'){await qstat(q,'listo',{actualizada:false,version:de,disponible:n.version,novedades:n.notas||''});return}
+    await qstat(q,'actualizando',{de,a:n.version});ls.set('updQ',{qid:q.qid,de,a:n.version});flash(`Claude pidió actualizar Vistazo a la versión ${n.version}. Se reinicia solo.`);await sleep(900);
+    const e=await doUpdate();if(e){ls.set('updQ',null);await qstat(q,'error',{version:de,error:'No se pudo actualizar: '+e})}}
+  catch(e){await qstat(q,'error',{version:de,error:'No pude consultar la versión nueva: '+(e.message||e)})}}
+/* al volver a abrir, avisa cómo terminó */
+async function updFin(){const u=ls.get('updQ',null);if(!u?.qid)return;ls.set('updQ',null);const ok=__VZ.version!==u.de;await qstat({qid:u.qid},ok?'listo':'error',ok?{actualizada:true,de:u.de,version:__VZ.version}:{version:__VZ.version,error:'La actualización no se completó. Se puede tocar Actualizar en la app o abrir el instalador de nuevo.'})}
+async function doUpdate(){if(S.job||S.starting||toolBusy){flash('Esperá a que termine lo que está en curso y volvé a tocar Actualizar.');return 'hay algo en curso'}const b=$('#updPill');b.disabled=true;b.textContent='Actualizando…';
   try{await __VZ.pide('actualizar');for(let i=0;i<60;i++){await sleep(1000);try{const r=await fetch('/api/ping');if(r.ok&&i>1){location.reload();return}}catch{}}throw new Error('Cerrá la ventana y volvé a abrir Vistazo.')}
-  catch(e){b.disabled=false;b.textContent='Reintentar la actualización';flash('No se pudo actualizar: '+(e.message||e))}}
+  catch(e){b.disabled=false;b.textContent='Reintentar la actualización';flash('No se pudo actualizar: '+(e.message||e));return String(e.message||e)}}
 
 /* ---------- ventana flotante, intro con rebote y sonido ---------- */
 const BASEWIN={width:1280,height:820,minWidth:900,minHeight:600};

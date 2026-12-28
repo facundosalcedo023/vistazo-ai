@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.2
+- Se le puede pedir a Claude que actualice Vistazo.
+- La guía explica cómo usarlo dentro de un proyecto de Claude.
+
 ## 1.1.1
 - Al eliminar una carpeta se quitan los accesos directos que tenía adentro, en vez de pasar a la carpeta de arriba. Si un video está solo ahí, pregunta qué hacer, con la opción «No volver a preguntar». Se cambia en ⚙.
 - Al importar una carpeta sobre otra con el mismo nombre y sin color propio, también toma el color.

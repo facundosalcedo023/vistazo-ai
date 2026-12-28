@@ -115,6 +115,7 @@ Las reglas de las fichas están en `Análisis\CLAUDE.md`. Podés cambiarlas: Vis
 Más formas de usarlo:
 
 - **Desde Claude Code:** `/watch <link>`, o «mirate tal video» con el nombre de uno guardado. Vistazo tiene que estar abierto. La primera vez en cada sesión, Claude lee la [guía completa de la app](programa/GUIA-VISTAZO.md), así que también podés preguntarle cómo se hace algo o qué significa un error.
+- **Desde un proyecto de Claude (en prueba):** en la configuración del proyecto agregá tu carpeta `Vistazo AI` y pegá esto en las instrucciones, con tu ruta: «Para todo lo que sea videos o Vistazo AI, leé primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y seguila. No abras las carpetas `config` ni `cuenta`».
 - **Compartir un análisis:** botón **Exportar** dentro del video. La otra persona usa **Importar** o arrastra el archivo a la carpeta donde lo quiere.
 - **Compartir una carpeta completa:** entrá a la carpeta y tocá **Exportar carpeta**. Van todos sus videos y subcarpetas en un solo archivo.
 - **Cursos de Skool, Whop o Vimeo:** botón **Conseguir el link de un curso**. Usalo con cursos a los que tenés acceso.
@@ -127,7 +128,9 @@ Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nu
 
 También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar. En Mac y Linux, pegá en la Terminal la misma línea con la que lo instalaste.
 
-De las dos formas se reemplaza el programa viejo y **se conserva todo lo tuyo**: videos, análisis, carpetas, claves, ajustes y fichas.
+**También se lo podés pedir a Claude:** con Vistazo abierto, escribí `/watch actualizá Vistazo` en Claude Code. Lo actualiza y te avisa a qué versión pasó. No hace falta conectar GitHub.
+
+De todas las formas se reemplaza el programa viejo y **se conserva todo lo tuyo**: videos, análisis, carpetas, claves, ajustes y fichas.
 
 ## Desinstalar
 

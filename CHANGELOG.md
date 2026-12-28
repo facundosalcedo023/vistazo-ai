@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.2
+- Al exportar una carpeta, el archivo se llama «Carpeta - Nombre», para distinguirlo del de un video.
+
 ## 1.3.1
 - Las listas desplegables tienen el diseño de la app en lugar del de Windows.
 - Arreglado: una carpeta quedaba marcada después de tocar su paleta de color, aunque el mouse estuviera en otra.

@@ -71,6 +71,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Exportar e importar**
 - Un video: abrirlo y tocar **Exportar**. Una carpeta con todo lo que tiene adentro: el ícono de la flecha en la carpeta, o **Exportar carpeta** si se está adentro.
+- El de una carpeta se llama `Carpeta - Nombre.vistazo`; el de un video lleva solo el título. Al importar, la carpeta se crea con su nombre original.
 - El archivo `.vistazo` queda en `exportados` y se copia a Descargas. Una carpeta de más de 4 GB queda solo en `exportados`. Un video solo no puede pasar los 4 GB.
 - Importar: entrar a la carpeta de destino y tocar **Importar**, o arrastrar el archivo a la ventana. Si el video ya existe, no se duplica: se agrega un acceso directo en esa carpeta. Las carpetas vuelven con su color, sus subcarpetas y su orden.
 - No viajan las claves, las cookies ni las rutas de la computadora.

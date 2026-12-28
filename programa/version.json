@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Listas desplegables con el diseño de la app y carpetas que ya no quedan marcadas."
+  "notas": "Las carpetas exportadas se distinguen de los videos por el nombre del archivo."
 }

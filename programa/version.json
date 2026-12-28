@@ -1,6 +1,6 @@
 {
-  "version": "1.1.5",
+  "version": "1.2.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Arregla un aviso del antivirus al analizar videos."
+  "notas": "Diseño nuevo en toda la app."
 }

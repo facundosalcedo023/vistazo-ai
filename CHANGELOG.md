@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.2.0
+- Diseño nuevo en toda la app: barra lateral, portada, carpetas y videos.
+- La pantalla de cada video tiene el reproductor a la izquierda y sus datos a la derecha.
+- «Conseguir el link del curso» se abre con una animación y es más compacto.
+- Los ajustes están en la barra de la izquierda.
+
 ## 1.1.5
 - El lector de textos en pantalla se baja de GitHub: Malwarebytes bloqueaba su sitio original (modelscope.cn).
 - El desarme toma por toma ya no manda datos de uso a Microsoft.

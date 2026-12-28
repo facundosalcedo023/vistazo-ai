@@ -56,7 +56,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - **En una carpeta:** entrar a la carpeta antes de pegar el link.
 - **Un tramo, momentos puntuales o una pregunta:** abrir **Opciones de este video**.
 - **PDF:** pegar la ruta o el link, o arrastrarlo. Se citan páginas en vez de minutos.
-- **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link de un curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
+- **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
 - **Ver el progreso:** tocar el video que se está analizando. **Seguir usando la app** no lo interrumpe.
 
 **Creador:** durante el análisis aparece en gris el nombre de la cuenta. Si no se escribe otro, se guarda ese.
@@ -67,7 +67,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Accesos directos:** un mismo video puede estar en varias carpetas sin ocupar más lugar. El ícono de cadena con un número dice en cuántas está. Quitarlo de una carpeta no lo borra de las otras.
 
-**Eliminar una carpeta:** se elimina con sus subcarpetas y se quitan los accesos directos que tenía adentro. Si algún video estaba solo ahí, la app pregunta si conservarlo en la carpeta de arriba o mandarlo a la Papelera. Con **No volver a preguntar** tildado, hace siempre lo mismo. Para que vuelva a preguntar: ⚙ > **Al eliminar una carpeta** > tildar **Preguntarme qué hacer**.
+**Eliminar una carpeta:** se elimina con sus subcarpetas y se quitan los accesos directos que tenía adentro. Si algún video estaba solo ahí, la app pregunta si conservarlo en la carpeta de arriba o mandarlo a la Papelera. Con **No volver a preguntar** tildado, hace siempre lo mismo. Para que vuelva a preguntar: Ajustes > **Al eliminar una carpeta** > tildar **Preguntarme qué hacer**.
 
 **Exportar e importar**
 - Un video: abrirlo y tocar **Exportar**. Una carpeta con todo lo que tiene adentro: el ícono de la flecha en la carpeta, o **Exportar carpeta** si se está adentro.
@@ -75,9 +75,9 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - Importar: entrar a la carpeta de destino y tocar **Importar**, o arrastrar el archivo a la ventana. Si el video ya existe, no se duplica: se agrega un acceso directo en esa carpeta. Las carpetas vuelven con su color, sus subcarpetas y su orden.
 - No viajan las claves, las cookies ni las rutas de la computadora.
 
-**Actualizar:** se le puede pedir a Claude (sección 6). Si no, al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** arriba a la derecha. También se puede bajar el instalador de nuevo y abrirlo. En Mac y Linux, sin el botón, se actualiza pegando en la Terminal la misma línea con la que se instaló. Se conservan videos, carpetas, claves, ajustes y fichas.
+**Actualizar:** se le puede pedir a Claude (sección 6). Si no, al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha). También se puede bajar el instalador de nuevo y abrirlo. En Mac y Linux, sin el botón, se actualiza pegando en la Terminal la misma línea con la que se instaló. Se conservan videos, carpetas, claves, ajustes y fichas.
 
-## 5. Ajustes (⚙)
+## 5. Ajustes 
 
 | Ajuste | Para qué |
 |---|---|
@@ -147,7 +147,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Un programa dice «no se pudo» | Revisar internet y que haya al menos 3 GB libres, y tocar **Reintentar lo que falta**. El motivo está en el recuadro de texto de Herramientas, y se borra con cada intento |
 | El antivirus avisa por `modelscope.cn` y `python.exe` | Pasaba hasta la versión 1.1.4: era el archivo que lee los textos en pantalla. Desde la 1.1.5 se baja de GitHub. Actualizar Vistazo |
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
-| «Falta iniciar sesión» | ⚙ > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana |
+| «Falta iniciar sesión» | Ajustes > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana |
 | «La ventana ya está abierta» | Seguir en esa ventana, o cerrarla y volver a tocar el botón |
 | La app no abre | Esperar un minuto y volver a abrirla. Si sigue igual, abrir el instalador de nuevo: no borra nada |
 | `/watch` no aparece en Claude | Cerrar Claude por completo y abrirlo. Solo anda en Claude Code de esa computadora. Si ya había otro `/watch`, el de Vistazo se llama `/vistazo` |
@@ -156,24 +156,24 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Qué pasa | Qué hacer |
 |---|---|
 | Aparece una cuenta regresiva | Es normal: pausa entre videos de YouTube. Después de un video largo puede pasar los dos minutos |
-| YouTube pide confirmar que no es un robot | La cola queda en pausa. Esperar unas horas, o seguir la guía de `cookies.txt` en ⚙ y tocar **Reanudar** |
+| YouTube pide confirmar que no es un robot | La cola queda en pausa. Esperar unas horas, o seguir la guía de `cookies.txt` en Ajustes y tocar **Reanudar** |
 | Ya usa `cookies.txt` y vuelve a pasar | El archivo venció: exportarlo de nuevo. También ayuda subir los segundos entre videos |
 | No puede leer la cuenta del navegador | Chrome y Edge cifran sus cookies. Usar el archivo `cookies.txt` |
-| Error 403 | ⚙ > **Actualizar yt-dlp** y reintentar una vez |
+| Error 403 | Ajustes > **Actualizar yt-dlp** y reintentar una vez |
 | Error 429 | El sitio está limitando pedidos: esperar |
 | «Link protegido vencido» (cursos) | El link dura poco. Volver a la lección, darle play y capturarlo de nuevo |
 | Vimeo no abre con el Clip ID | Es privado: usar el marcador **Capturar video**, que copia su clave |
 | Instagram pide iniciar sesión | Usar Firefox con la sesión iniciada, o `cookies.txt`. Las cuentas privadas solo andan si las sigue |
 | «No tiene un video para bajar» | Es una foto o un carrusel |
-| Falta o falla Deno | ⚙ > **Instalar base** y **Actualizar yt-dlp** |
+| Falta o falla Deno | Ajustes > **Instalar base** y **Actualizar yt-dlp** |
 | Problema de certificados | Suele ser el antivirus revisando conexiones seguras |
 
 ### Análisis
 | Qué pasa | Qué hacer |
 |---|---|
 | «Llegaste a un límite de uso de Claude» | Esperar a que se renueve el plan y tocar **Reintentar** |
-| «Claude Code no tiene la sesión iniciada» | ⚙ > **Iniciar sesión en Claude Code** |
-| «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en ⚙ si dice que no arranca |
+| «Claude Code no tiene la sesión iniciada» | Ajustes > **Iniciar sesión en Claude Code** |
+| «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en Ajustes si dice que no arranca |
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |
 | El informe no habla del movimiento | Si `log.txt` dice «Una parte del movimiento no se pudo mirar», actualizar Vistazo y tocar **Volver a analizar** |
 | Tarda mucho | Es normal en videos largos: van de a uno. La primera vez, el desarme baja sus modelos |

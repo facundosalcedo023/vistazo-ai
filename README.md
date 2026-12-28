@@ -132,13 +132,13 @@ Más formas de usarlo:
 - **Desde un proyecto de Claude (en prueba):** en la configuración del proyecto agregá tu carpeta `Vistazo AI` y pegá esto en las instrucciones, con tu ruta: «Para todo lo que sea videos o Vistazo AI, leé primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y seguila. No abras las carpetas `config` ni `cuenta`».
 - **Compartir un análisis:** botón **Exportar** dentro del video. La otra persona usa **Importar** o arrastra el archivo a la carpeta donde lo quiere.
 - **Compartir una carpeta completa:** entrá a la carpeta y tocá **Exportar carpeta**. Van todos sus videos y subcarpetas en un solo archivo.
-- **Cursos de Skool, Whop o Vimeo:** botón **Conseguir el link de un curso**. Usalo con cursos a los que tenés acceso.
-- **Aparece una cuenta regresiva:** es normal. Vistazo deja una pausa entre un video de YouTube y el siguiente para que no te bloquee. Se cambia en ⚙.
-- **YouTube dice que confirmes que no sos un robot:** en ⚙ está la solución paso a paso.
+- **Cursos de Skool, Whop o Vimeo:** botón **Conseguir el link del curso**. Usalo con cursos a los que tenés acceso.
+- **Aparece una cuenta regresiva:** es normal. Vistazo deja una pausa entre un video de YouTube y el siguiente para que no te bloquee. Se cambia en Ajustes.
+- **YouTube dice que confirmes que no sos un robot:** en Ajustes está la solución paso a paso.
 
 ## Actualizar
 
-Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nueva, aparece el botón **Actualizar** arriba a la derecha.
+Vistazo se fija en este repositorio cada vez que se abre. Si hay una versión nueva, aparece el botón **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha).
 
 También podés bajarlo de nuevo y abrir el instalador: encuentra tu Vistazo y lo actualiza en el mismo lugar. En Mac y Linux, pegá en la Terminal la misma línea con la que lo instalaste.
 

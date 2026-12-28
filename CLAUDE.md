@@ -62,7 +62,7 @@ La computadora tiene que estar prendida y Vistazo abierto. Está en prueba: si a
 
 - **Con acceso a la carpeta de Vistazo:** seguir «Actualizar la app a pedido» de `programa/GUIA-VISTAZO.md`.
 - **En una sesión local, si la app no abre o no responde:** correr de nuevo la línea de instalación. Encuentra lo instalado y conserva videos, carpetas, claves y ajustes.
-- **Sin acceso a su computadora:** decirle que toque **Actualizar** arriba a la derecha en la app, o que use las opciones de «Instalar».
+- **Sin acceso a su computadora:** decirle que toque **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha) en la app, o que use las opciones de «Instalar».
 
 ## Reglas
 

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.9.0
+- **Repaso automático:** al terminar cada informe, Opus lo compara con todo lo que se vio y se dijo, y suma lo que faltaba en «Detalles que completan el informe». Las contradicciones quedan en «Para confirmar». Nunca cambia lo ya escrito.
+- **El modelo se decide dos veces:** con la mirada rápida y otra vez con todos los cuadros. Si aparece código o texto chico, sigue el más capaz y se miran más momentos de cerca (hasta 20).
+- La ficha se controla contra el informe y la transcripción antes de guardarse. Un video que enseña sin hablar ya no recibe la ficha más básica.
+- `/watch` y «mirá en Vistazo tal video» hacen lo mismo, y Claude no responde hasta abrir todas las imágenes.
+
 ## 1.8.1
 - La mirada rápida que elige el modelo ve hasta 16 cuadros (antes 4), evita las placas vacías y decide por el momento más exigente. Así no se le escapa un video con código o tablas en un solo tramo.
 - Si hay código, planillas o texto chico, el análisis usa Opus con esfuerzo alto.

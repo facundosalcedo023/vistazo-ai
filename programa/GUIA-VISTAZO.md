@@ -98,7 +98,9 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
-**Automático:** antes de analizar, un modelo que gasta poco (Haiku, Terra o Helium) mira hasta 16 cuadros de todo el video y un poco de lo que se dice, y Vistazo elige según el momento más exigente. Solo decide el modelo: el análisis mira después todos los cuadros. El modelo y el motivo se ven durante el análisis y en `log.txt`. Va el modelo y después el esfuerzo.
+**Automático:** antes de analizar, un modelo que gasta poco (Haiku, Terra o Helium) mira hasta 16 cuadros de todo el video y un poco de lo que se dice, y Vistazo elige según el momento más exigente. Solo decide el modelo: el análisis mira después todos los cuadros y, si ahí aparece código o texto chico que esa mirada no vio, sigue con el modelo más capaz.
+
+**Repaso:** al terminar el informe, Opus con esfuerzo medio lo compara con toda la evidencia (lo que se ve, se mueve, suena y se dice). Lo que faltaba se suma en «Detalles que completan el informe» y las contradicciones quedan en «Para confirmar». Nunca cambia lo ya escrito. Si el repaso no se puede hacer, el informe queda igual y se anota en `log.txt`. La ficha se escribe después, con el informe ya completo, y se controla antes de guardarla. El modelo y el motivo se ven durante el análisis y en `log.txt`. Va el modelo y después el esfuerzo.
 
 | Análisis: cómo es el video | Claude | ChatGPT | Gemini |
 |---|---|---|---|
@@ -110,7 +112,7 @@ Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que
 | Ficha: cuánto enseña | Claude | ChatGPT | Gemini |
 |---|---|---|---|
 | Enseña algo, o es un PDF | Opus, medio | Sol, alto | Neon, alto |
-| Entretenimiento, o se dice muy poco | Sonnet, bajo | Luna, alto | Helium, bajo |
+| Entretenimiento, o se dice muy poco y no enseña | Sonnet, bajo | Luna, alto | Helium, bajo |
 
 Si la cuenta no tiene ese modelo, usa el más parecido, con más esfuerzo si es más chico (por ejemplo, Helium muy alto en lugar de Neon).
 
@@ -144,7 +146,7 @@ Vistazo abre el programa oficial de cada empresa en la computadora, con la sesi�
 
 ### Formas de usar `/watch` y para qué sirve cada una
 
-La persona no necesita recordar comandos: puede escribir `/watch` y lo que quiere con sus palabras, o pedirlo sin `/watch`. Esta tabla sirve para elegir qué hacer y para explicárselo cuando pregunta.
+La persona no necesita recordar comandos: puede escribir `/watch` y lo que quiere con sus palabras, o pedirlo sin `/watch`: «mirá en Vistazo el video X», «mirate el que está en la carpeta Y». Es el mismo pedido y se hace igual de completo. Esta tabla sirve para elegir qué hacer y para explicárselo cuando pregunta.
 
 | Qué escribe | Qué hace Claude | Para qué sirve |
 |---|---|---|
@@ -176,7 +178,7 @@ La persona no necesita recordar comandos: puede escribir `/watch` y lo que quier
 
 ### Qué mira Claude con `/watch`
 
-Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las notas, los datos medidos (cortes, ritmo, sonido, métricas y toma por toma) y la ficha, y abre todas las imágenes (las tiras, los momentos de cerca y los cuadros sueltos). En un video de 15 minutos pueden ser unas 170 imágenes: tarda más y gasta bastante más que leer solo el informe. Para algo rápido, la persona puede pedir «contame solo el informe» o «mirá solo de 0:00 a 0:30». Al final dice cuántas imágenes miró de cuántas.
+Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las notas, los datos medidos (cortes, ritmo, sonido, métricas y toma por toma) y la ficha, y abre todas las imágenes (las tiras, los momentos de cerca y los cuadros sueltos). En un video de 15 minutos pueden ser unas 170 imágenes: tarda más y gasta bastante más que leer solo el informe. Para algo rápido, la persona puede pedir «contame solo el informe» o «mirá solo de 0:00 a 0:30». Antes de responder cuenta las imágenes, tacha cada tanda y no contesta hasta abrirlas todas. Al final dice cuántas miró de cuántas.
 
 ### Desde Codex o Antigravity
 

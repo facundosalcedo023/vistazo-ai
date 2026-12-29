@@ -1,12 +1,16 @@
 ---
 name: watch
-description: Mirar de verdad un video con Vistazo AI. Usar siempre que la persona pida ver, mirar o analizar un video, con o sin /watch; un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Skool, Whop), un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
+description: Mirar de verdad un video con Vistazo AI. Usar SIEMPRE que la persona pida ver, mirar o analizar un video o nombre Vistazo, con o sin /watch («mirá en Vistazo el video X», «mirate el que está en la carpeta Y»); con un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Skool, Whop), un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
 ---
 
 <!-- vistazo-instalable -->
 # /watch: Vistazo AI prepara el video y Claude lo mira
 
 Vistazo AI es un programa instalado en esta PC. Baja el video, saca cuadros, transcribe, reconoce sonidos y escribe un informe. Su carpeta es `{{RAIZ}}\Videos` (acá, `BASE`).
+
+**Es el mismo pedido** con o sin `/watch`: «mirá en Vistazo el video X» o «mirate el que está en la carpeta Y» se hacen igual, completos.
+
+**La meta:** terminar sabiendo del video lo mismo que alguien que lo vio entero con atención, y poder contestar cualquier detalle sin adivinar.
 
 **La regla:** mirar un video es abrir sus imágenes con Read y seguir lo que pasa, no contar el informe. Antes de empezar, leer `BASE\COMO-MIRAR-UN-VIDEO.md` y seguirlo.
 
@@ -68,7 +72,8 @@ Vistazo ya bajó, transcribió y midió: eso no se repite. Lo que sigue es recor
    - Varios videos: de a uno, completos. Un PDF: todas las imágenes de sus páginas.
    - En una pregunta de seguimiento sobre un video ya mirado entero en esta sesión, abrir solo lo que haga falta.
 3. Comparar cuadro con cuadro y cruzarlo con lo que se dice y lo que suena.
-4. Para mirar algo de cerca, o si no hay tiras, escribir en `queue` otro pedido y esperar su `.status.json`:
+4. **Control, antes de responder.** Al empezar, contar las imágenes (tiras + look + frames) y armar una lista de tareas con una por tanda. Tachar cada una recién cuando sus imágenes se abrieron y quedaron anotadas. No responder mientras falten. Al terminar, recorrer las notas propias y compararlas con la respuesta: lo que más se pierde es lo que se vio y no se escribió.
+5. Para mirar algo de cerca, o si no hay tiras, escribir en `queue` otro pedido y esperar su `.status.json`:
 
 ```json
 {"look": "<id>", "options": {"start": "0:12", "end": "0:15", "fps": 24}}

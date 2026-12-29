@@ -1,6 +1,6 @@
 {
-  "version": "1.8.1",
+  "version": "1.9.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El Automático mira mejor cada video antes de elegir el modelo, también con ChatGPT y Gemini."
+  "notas": "Cada informe se repasa solo para que no falte nada, y /watch mira el video completo siempre."
 }

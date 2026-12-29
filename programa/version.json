@@ -1,6 +1,6 @@
 {
-  "version": "1.9.2",
+  "version": "1.9.3",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Vistazo detecta solo cuando iniciás sesión: ya no hace falta reiniciar."
+  "notas": "El análisis ya no se queda trabado en 40 %: ese paso es más rápido y tiene un límite de tiempo."
 }

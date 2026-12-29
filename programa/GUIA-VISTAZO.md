@@ -91,7 +91,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 | Si no hay subtítulos | Whisper en la computadora. Groq y OpenAI necesitan clave |
 | Visión y oído | Completos, o Básicos para gastar menos |
 | Ficha de cada video | Automática o desactivada |
-| Desarme toma por toma | Automático hasta 10 minutos, siempre, o solo a pedido |
+| Desarme toma por toma | Automático hasta 10 minutos, siempre, o solo a pedido. En videos de más de 90 segundos no separa voz, música y efectos, porque tarda mucho; con el botón del video sí lo hace |
 | Segundos entre videos de YouTube | Pausa para que YouTube no bloquee. Conviene no bajarla |
 | Al eliminar una carpeta | Preguntar cada vez, o hacer siempre lo mismo con los videos que están solo ahí. Se guarda al tocarlo |
 | Cuenta si el sitio la pide | Ninguna, `cookies.txt` (recomendado) o un navegador |
@@ -299,6 +299,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |
 | El informe no habla del movimiento | Si `log.txt` dice «Una parte del movimiento no se pudo mirar», actualizar Vistazo y tocar **Volver a analizar** |
 | Tarda mucho | Es normal en videos largos: van de a uno. La primera vez, el desarme baja sus modelos |
+| Parece trabado en 40 %, en «Desarmando el video toma por toma» | Ese paso muestra cuánto lleva y cuánto puede tardar como mucho (hasta 15 minutos). Si se pasa, se corta solo y el análisis sigue. Se puede tocar **Saltear este paso**: es un dato extra. Hasta la versión 1.9.2 podía tardar media hora sin avisar: conviene actualizar |
 | PDF protegido con contraseña | No se puede leer: hace falta una copia sin contraseña |
 | Quedó en `error` | Leer el motivo y tocar **Reintentar** |
 

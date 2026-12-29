@@ -774,7 +774,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
           <div class="who-done hidden" id="whoDone"><span id="whoDoneTxt"></span><button class="ghost" id="whoEdit">Cambiar</button></div>
           <div class="who-fold"><span class="mono">Carpeta</span><select id="whoFold" aria-label="Carpeta del video"></select></div>
           <div class="who-src hidden" id="whoSrc"></div></div>
-        <div class="tools-row" style="justify-content:center;margin-top:18px"><button id="cancelBtn">Cancelar</button><button id="jobHome" class="ghost">Seguir usando la app</button></div>
+        <div class="tools-row" style="justify-content:center;margin-top:18px"><button id="skipDeep" class="hidden" title="Es un dato extra: el análisis mira el video igual">Saltear este paso</button><button id="cancelBtn">Cancelar</button><button id="jobHome" class="ghost">Seguir usando la app</button></div>
         <div class="card jerr hidden" id="jobErr"><h3>No se pudo analizar</h3><p id="jobErrTxt"></p><div class="tools-row"><button class="primary" id="jobErrRetry">Reintentar</button><button class="hidden" id="jobErrCk">Ver la solución</button><button id="jobErrBack">Volver a mis videos</button></div></div>
         <pre class="log hidden" id="log"></pre><div class="hidden" id="liveCard"><div id="live"></div></div>
       </div>
@@ -2833,7 +2833,7 @@ function renderStats(m){const el=$('#statsCard');const s=m.stats,b=m.baseline,ca
 function ago(d){d=+d;if(d<1)return 'hoy';if(d<2)return '1 día';if(d<30)return Math.round(d)+' días';if(d<60)return '1 mes';if(d<365)return Math.round(d/30)+' meses';const y=d/365;return y<2?'1 año':Math.round(y)+' años'}
 
 /* ---------- ritmo, sonido y desarme toma por toma ---------- */
-const REA_RUN=String.raw`param([string]$T,[string]$Video,[string]$Out)
+const REA_RUN=String.raw`param([string]$T,[string]$Video,[string]$Out,[string]$Rapido='')
 $env:PATH=(Join-Path $T 'ffmpeg')+';'+$env:PATH
 $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'
 $env:REA_VIDEO_MODELS=(Join-Path $T 'rea-models'); $env:HF_HOME=(Join-Path $T 'rea-models\hf'); $env:ORT_DISABLE_TELEMETRY='1'
@@ -2845,7 +2845,8 @@ if((Huella $m) -ne $h){
   & curl.exe -L --fail --retry 2 --connect-timeout 20 -sS -o $p 'https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/modelos/en_PP-OCRv4_rec_mobile.onnx' 2>&1 | ForEach-Object { "$_" }
   if((Huella $p) -eq $h){ Move-Item -Force -LiteralPath $p -Destination $m } else { Remove-Item -Force -LiteralPath $p -ErrorAction SilentlyContinue; $env:REA_OCR_REC_MODEL=$m; Write-Output 'warning: no pude bajar el lector de textos; sigo sin esa parte' }
 }
-& (Join-Path $T 'rea\Scripts\rea-video.exe') decompose $Video -o $Out --lang en --ocr-lang en --no-asr --no-moments --no-vlm 2>&1 | ForEach-Object { "$_" }
+$a=@('decompose',$Video,'-o',$Out,'--lang','en','--ocr-lang','en','--no-asr','--no-moments','--no-vlm'); if($Rapido){ $a+='--no-stems' }
+& (Join-Path $T 'rea\Scripts\rea-video.exe') @a 2>&1 | ForEach-Object { "$_" }
 exit $LASTEXITCODE`;
 async function measureRhythm(media,meta,dir){if(!media||!S.tools.ff)return null;const R={at:Date.now()},dur=meta.duration||0;if(!dur)return null;
   try{if(meta.hasVideo&&dur<=3600){log('Midiendo los cortes y el ritmo de edición…');
@@ -2877,9 +2878,15 @@ function deepFrom(b){const s=b.summary||{},a=b.audio||{},pk=b.packaging||{},ss=b
     counts:pk.counts||{},stems:!!b.stems?.ok,production:String(s.production||'').slice(0,200),at:Date.now()}}
 async function runDeep(media,dir,meta,force){if(!S.tools.rea||!media||!meta.hasVideo)return null;const pol=cfg('deep'),dur=meta.duration||0;
   if(!force){if(pol==='off')return null;if(pol==='auto'&&dur>600){log('Desarme toma por toma: el video dura más de 10 minutos, lo salteo (lo podés hacer después con el botón).');return null}}
-  const out=J(dir,'rea');await rmq(out);log('Desarme toma por toma con rea-video (tarda unos minutos; la primera vez baja sus modelos)…');
-  const ps=J(T(),'rea-run.ps1');await D.fs.writeFile(ps,REA_RUN,'utf8');let n=0;
-  const r=await run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',ps,'-T',T(),'-Video',media,'-Out',out],{onLine:l=>{if(/shot_\d+/.test(l)){n++;if(S.job?.full)$('#jobNow').textContent=`Desarmando el video toma por toma (${n})…`}else if(/done in|error|traceback|warning/i.test(l))log('rea-video: '+l.slice(0,220))}});checkCancel();
+  /* separar voz, música y efectos tarda mucho más que lo que dura el video: solo vale la pena en los cortos (o si se pide con el botón). El sonido de los largos lo cubre el oído */
+  const rapido=!force&&dur>90,tope=force?Math.max(20*60,dur*4):Math.min(15*60,Math.max(10*60,dur*1.5));
+  const out=J(dir,'rea');await rmq(out);log(`Desarme toma por toma con rea-video${rapido?', sin separar voz, música y efectos':''} (como mucho ${Math.round(tope/60)} minutos; la primera vez baja sus modelos)…`);
+  const ps=J(T(),'rea-run.ps1');await D.fs.writeFile(ps,REA_RUN,'utf8');let n=0,corte='';const job=S.job,t0=Date.now(),pinta=()=>{const s=Math.floor((Date.now()-t0)/1000);if(job?.full&&S.job===job)$('#jobNow').textContent=`Desarmando el video toma por toma${n?` · ${n} toma${n===1?'':'s'}`:''} · lleva ${fmt(s)} (como mucho ${Math.round(tope/60)} min)`},corta=q=>{if(corte)return;corte=q;try{Promise.resolve(job?.proc?.kill()).catch(()=>{})}catch{}};
+  const reloj=setInterval(()=>{pinta();if(Date.now()-t0>tope*1000)corta('tiempo')},1000);if(job){job.saltear=()=>corta('persona');if(job.full)$('#skipDeep').classList.remove('hidden')}
+  /* si el programa no termina de cerrarse, se sigue igual */
+  const espera=new Promise(ok=>{const iv=setInterval(()=>{if(corte){clearInterval(iv);setTimeout(()=>ok({code:1,out:'',err:''}),8000)}else if(fin){clearInterval(iv)}},500)});let fin=false;
+  let r;try{r=await Promise.race([run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',ps,'-T',T(),'-Video',media,'-Out',out,...(rapido?['-Rapido','1']:[])],{onLine:l=>{if(/shot_\d+/.test(l)){n++;pinta()}else if(/done in|error|traceback|warning/i.test(l))log('rea-video: '+l.slice(0,220))}}),espera])}finally{fin=true;clearInterval(reloj);if(job)job.saltear=null;$('#skipDeep').classList.add('hidden')}checkCancel();
+  if(corte){log(corte==='persona'?'Desarme toma por toma: lo salteaste. Sigo con el análisis.':'Desarme toma por toma: tardaba demasiado y lo corté. Sigo con el análisis, que mira el video igual. Lo podés hacer después con el botón.');return null}
   const bj=await readText(J(out,'breakdown.json'));if(!bj){log('rea-video no terminó: '+tail((r.err||'')+'\n'+(r.out||''),4));return null}
   try{meta.deep=deepFrom(JSON.parse(bj))}catch(e){log('No pude leer el desarme de rea-video.');return null}
   log(`Desarme listo: ${meta.deep.shots} tomas.`);return meta.deep}
@@ -3270,7 +3277,7 @@ $('#expBanX').onclick=()=>{S.expStop=true;$('#expBanT').textContent='Cancelando�
 const isVz=f=>/\.(vistazo|zip)$/i.test(f.name);
 $('#src').oninput=()=>autoGrowSrc();
 $('#src').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enqueue()}};
-$('#goBtn').onclick=()=>enqueue();$('#cancelBtn').onclick=cancelJob;
+$('#goBtn').onclick=()=>enqueue();$('#cancelBtn').onclick=cancelJob;$('#skipDeep').onclick=()=>S.job?.saltear?.();
 $('#ovBtn').onclick=async()=>{try{await D.permissions.request(['overlay','menu-bar'])}catch(e){flash(e.message||String(e))}if(await D.permissions.state('overlay').catch(()=>'')==='granted'){$('#ovAsk').classList.add('hidden');if(!await setupWindow())location.reload()}else flash('Sin ese permiso la app sigue con la ventana normal.')};
 $('#descIn').oninput=e=>{autoGrow(e.target);const same=updDescBtn();descDirty=!same;$('#descSt').textContent=same?'':'Sin guardar';$('#descSt').classList.remove('ok')};
 $('#descIn').onblur=()=>{if(descDirty)saveDesc()};$('#descIn').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveDesc()}};

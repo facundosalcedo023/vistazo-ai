@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.9.3
+- Arreglado: el análisis podía quedarse en 40 % media hora o más, sin avisar, mientras separaba los efectos de sonido. Ahora eso se hace solo en videos cortos o a pedido, el paso muestra cuánto lleva y se corta solo si tarda demasiado (15 minutos como mucho).
+- Botón nuevo: **Saltear este paso**.
+
 ## 1.9.2
 - Arreglado: después de iniciar sesión en Claude, el cartel seguía pidiéndola hasta reiniciar la app. Ahora Vistazo lo detecta solo en segundos, desde cualquier pantalla, y muestra que está esperando. Vale también para ChatGPT y Gemini.
 

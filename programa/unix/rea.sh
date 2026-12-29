@@ -8,4 +8,4 @@ if [ "$(huella "$m")" != "$h" ]; then
   mkdir -p "$1/rea-models"; curl -L --fail --retry 2 --connect-timeout 20 -sS -o "$m.bajando" https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/modelos/en_PP-OCRv4_rec_mobile.onnx 2>&1
   if [ "$(huella "$m.bajando")" = "$h" ]; then mv -f "$m.bajando" "$m"; else rm -f "$m.bajando"; export REA_OCR_REC_MODEL="$m"; echo 'warning: no pude bajar el lector de textos; sigo sin esa parte'; fi
 fi
-exec "$1/rea/bin/rea-video" decompose "$2" -o "$3" --lang en --ocr-lang en --no-asr --no-moments --no-vlm 2>&1
+exec "$1/rea/bin/rea-video" decompose "$2" -o "$3" --lang en --ocr-lang en --no-asr --no-moments --no-vlm ${4:+--no-stems} 2>&1

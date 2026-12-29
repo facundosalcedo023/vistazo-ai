@@ -1,6 +1,6 @@
 {
-  "version": "1.9.4",
+  "version": "1.9.5",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Podés ver un video mientras se analiza otro. Además, el análisis ya no se queda trabado en 40 %."
+  "notas": "Los videos se ven directo en el reproductor, también mientras se analiza otro. Además, el análisis ya no se queda trabado en 40 %."
 }

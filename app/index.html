@@ -795,7 +795,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
         <div class="head">
           <div><div class="tline"><h2 id="vTitle"></h2><button class="ren" id="vRen" title="Cambiar el nombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Renombrar</span></button><button class="ren cpy" id="vCopy" title="Copiar nombre, carpeta y ruta para pegarle a Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copiar para Claude</span></button></div><div class="chips" id="vChips"></div><div class="who-src hidden" id="vSrc"></div><div class="who-src hidden" id="vLink"></div></div>
           <div class="tools-row">
-            <button class="primary" id="openVid">▶ Abrir video</button>
+            <button class="primary hidden" id="openVid">Abrir PDF</button>
             <button id="openDir">Ver archivos</button>
             <button id="reBtn">Volver a analizar</button>
             <button id="delBtn">Eliminar</button>
@@ -2711,7 +2711,7 @@ async function loadPlayer(m){unloadPlayer();const tok=plTok,box=$('#player');
   if(direct){plParts=[{path:src,off:0,dur:m.duration||0}];await setPart(0);if(tok!==plTok)return;const v=$('#vPlayer');if(!v.error&&(!m.hasVideo||v.videoWidth>0))return;unloadPlayer()}
   return loadPreview(m)}
 async function loadPreview(m){const tok=plTok;
-  if(!S.tools.ff||!S.tools.fp){plMsg('Para verlo acá hace falta ffmpeg (Ajustes → Instalar base). Mientras, usá «Abrir video».');return}
+  if(!S.tools.ff||!S.tools.fp){plMsg('Para verlo acá hace falta ffmpeg (Ajustes → Instalar base).');return}
   const pd=J(m.dir,'preview'),pj=J(pd,'preview.json');let parts=null;
   try{parts=JSON.parse(await readText(pj)||'null')?.parts}catch{}
   if(!parts?.length){if(await cortarRapido(m,tok))return;if(tok!==plTok)return;parts=await makePreview(m,pd,tok);if(!parts)return;await D.fs.writeFile(pj,JSON.stringify({parts}),'utf8').catch(()=>{})}
@@ -2728,15 +2728,15 @@ async function cortarRapido(m,tok){const src=J(m.dir,m.video),dir=J(REPRO(),Date
     if(!v.error&&v.readyState>0&&(!m.hasVideo||v.videoWidth>0)){plTmp=dir;sirve=true;return true}
     for(const u of plUrls)URL.revokeObjectURL(u);plUrls=[];plParts=[];plIdx=0;v.removeAttribute('src');try{v.load()}catch{}return false}
   catch(e){return false}finally{if(!sirve)rmq(dir)}}
-async function makePreview(m,pd,tok){if(S.job||pvBusy){plMsg('Preparo el reproductor cuando termine lo que está en curso. Mientras, usá «Abrir video».');return null}
+async function makePreview(m,pd,tok){while(pvBusy){plMsg('Preparando el video para verlo acá…',true);await sleep(700);if(tok!==plTok)return null}
   pvBusy=m.id;try{await rmq(pd);await D.fs.mkdir(pd,{recursive:true});const SEG=600,dur=m.duration||0;
     plMsg('Preparando el video para verlo acá… 0%',true);
     const vf="scale='if(gt(iw,ih),min(854,iw),-2)':'if(gt(iw,ih),-2,min(854,ih))'";
     const args=['-hide_banner','-y','-i',J(m.dir,m.video),...(m.hasVideo?['-vf',vf,'-c:v','libx264','-preset','veryfast','-crf','28','-pix_fmt','yuv420p','-force_key_frames',`expr:gte(t,n_forced*${SEG})`]:['-vn']),'-c:a','aac','-b:a','96k','-f','segment','-segment_time',String(SEG),'-reset_timestamps','1','-segment_format','mp4','-segment_format_options','movflags=+faststart',J(pd,'p_%03d.mp4')];
-    const r=await run(P.ff(),args,{onLine:l=>{const mm=l.match(/time=(\d+):(\d+):([\d.]+)/);if(mm&&dur&&tok===plTok)plMsg('Preparando el video para verlo acá… '+Math.min(99,Math.round((+mm[1]*3600+ +mm[2]*60+ +mm[3])/dur*100))+'%',true)}});
+    const r=await run(P.ff(),args,{onLine:l=>{const mm=l.match(/time=(\d+):(\d+):([\d.]+)/);if(mm&&dur&&tok===plTok)plMsg('Preparando el video para verlo acá… '+Math.min(99,Math.round((+mm[1]*3600+ +mm[2]*60+ +mm[3])/dur*100))+'%',true)},side:'solo'});
     const fs_=(await D.fs.readdir(pd)).filter(e=>e.isFile&&/^p_\d{3}\.mp4$/.test(e.name)).map(e=>e.name).sort();
     if(!fs_.length)throw new Error(tail(r.err,3)||'ffmpeg no devolvió nada');
-    const parts=[];let off=0;for(const f of fs_){let d=0;try{d=(await probe(J(pd,f))).duration}catch{}parts.push({file:f,off,dur:d});off+=d}
+    const parts=[];let off=0;for(const f of fs_){let d=0;try{d=(await probe(J(pd,f),'solo')).duration}catch{}parts.push({file:f,off,dur:d});off+=d}
     return parts}
   catch(e){if(tok===plTok)plMsg('No pude preparar el video: '+String(e.message||e).split('\n')[0]);return null}finally{pvBusy=null}}
 function playerSeek(t){if(!plParts.length||$('#player').classList.contains('hidden'))return;let i=plParts.length-1;while(i>0&&plParts[i].off>t)i--;const v=$('#vPlayer');
@@ -2970,7 +2970,7 @@ function openVideoChips(m){const o=m.opts||{};const chips=[m.duration&&fmt(m.dur
 async function openVideo(id){if(!S.libFresh)await libReady();const m=S.lib.find(x=>x.id===id);if(!m)return;S.curLoc=curLocFor(m);$('#vVideo').querySelectorAll('.tin').forEach(x=>x.remove());$('#vTitle').classList.remove('hidden');$('#vRen').classList.remove('hidden');closePop();go('video');S.cur=m;fillMove(m);fillWho();showWhoChip(m);showSrc('#vSrc',m);fillLink(m);fillDesc(m);loadPlayer(m);renderStats(m);renderDeep(m);statsFromSaved(m);if(m.kind==='url'&&!m.channelUrl&&!m.srcChecked)(async()=>{try{const i=JSON.parse(await readText(J(m.dir,'video.info.json'))||'null');m.srcChecked=true;if(i){const cu=i.channel_url||i.uploader_url||'';m.channel=i.channel||i.uploader||m.uploader||'';m.channelUrl=/^https:\/\//i.test(cu)?cu:'';m.site=i.extractor_key||'';await saveMeta(m.dir,m);if(S.cur?.id===m.id)showSrc('#vSrc',m)}}catch{}})();
   $('#vTitle').textContent=dispTitle(m);const o=m.opts||{};
   openVideoChips(m);
-  $('#vVideo').classList.toggle('isdoc',m.kind==='pdf');$('#chatH').textContent=m.kind==='pdf'?'Preguntale al documento':'Preguntale al video';$('#descIn').placeholder=m.kind==='pdf'?'Escribí acá tus notas sobre este documento.':'Este video no trae descripción. Escribí acá tus notas, prompts o recursos.';$('#openVid').textContent=m.kind==='pdf'?'Abrir PDF':'▶ Abrir video';
+  $('#vVideo').classList.toggle('isdoc',m.kind==='pdf');$('#chatH').textContent=m.kind==='pdf'?'Preguntale al documento':'Preguntale al video';$('#descIn').placeholder=m.kind==='pdf'?'Escribí acá tus notas sobre este documento.':'Este video no trae descripción. Escribí acá tus notas, prompts o recursos.';$('#openVid').classList.toggle('hidden',m.kind!=='pdf');
   $('#openVid').disabled=!(m.video||m.doc);$('#cueBtn').disabled=!m.video||!m.hasVideo;$('#cueTs').disabled=!m.video||!m.hasVideo;
   const strip=$('#strip');strip.innerHTML=(m.frames||[]).map((f,i)=>`<button class="fr" data-i="${i}" data-t="${f.t}"><img alt="Fotograma ${fmt(f.t)}"><span class="mono">${fmt(f.t)} · ${esc(f.r||'')}</span></button>`).join('')||'<p class="note" style="color:#aaa;padding:0 24px">Sin fotogramas.</p>';
   (m.frames||[]).forEach(async(f,i)=>{try{const b=await D.fs.readFile(J(m.dir,'frames',f.file),'base64');if(S.cur?.id!==id)return;const im=strip.querySelector(`[data-i="${i}"] img`);if(im)im.src='data:image/jpeg;base64,'+b}catch{}});

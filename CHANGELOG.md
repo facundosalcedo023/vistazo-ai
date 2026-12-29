@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.9.5
+- Los videos se ven siempre en el reproductor de la app, también mientras se analiza otro. Se quitó el botón «Abrir video»; el archivo está en «Ver archivos».
+
 ## 1.9.4
 - El reproductor ya funciona mientras se analiza otro video, y los videos pesados se preparan en segundos en vez de minutos.
 

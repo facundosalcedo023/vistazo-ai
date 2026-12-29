@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.9.4
+- El reproductor ya funciona mientras se analiza otro video, y los videos pesados se preparan en segundos en vez de minutos.
+
 ## 1.9.3
 - Arreglado: el análisis podía quedarse en 40 % media hora o más, sin avisar, mientras separaba los efectos de sonido. Ahora eso se hace solo en videos cortos o a pedido, el paso muestra cuánto lleva y se corta solo si tarda demasiado (15 minutos como mucho).
 - Botón nuevo: **Saltear este paso**.

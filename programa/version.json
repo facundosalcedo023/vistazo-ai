@@ -1,6 +1,6 @@
 {
-  "version": "1.9.3",
+  "version": "1.9.4",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El análisis ya no se queda trabado en 40 %: ese paso es más rápido y tiene un límite de tiempo."
+  "notas": "Podés ver un video mientras se analiza otro. Además, el análisis ya no se queda trabado en 40 %."
 }

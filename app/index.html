@@ -1200,7 +1200,7 @@ $('#gateIcon').src=ICON;$('#brandIcon').src=ICON;
 function run(cmd,args,{cwd,onLine,side,entrada}={}){return new Promise((res,rej)=>{let out='',err='',done=false;
   let p;try{p=D.childProcess.spawn(cmd,args,{...(cwd?{cwd}:{}),...(INST&&entrada!=null?{entrada}:{})})}catch(e){rej(e);return}
   if(entrada!=null&&!INST)(async()=>{try{await p.stdin.write(entrada);await p.stdin.end()}catch(e){console.warn('stdin',e)}})();
-  if(S.job&&!side)S.job.proc=p;else if(side)S.sideProc=p;
+  if(S.job&&!side)S.job.proc=p;else if(side&&side!=='solo')S.sideProc=p;
   const feed=(s,w)=>{if(w==='o'){out+=s;if(out.length>60e6)out=out.slice(-30e6)}else{err+=s;if(err.length>8e6)err=err.slice(-4e6)}if(onLine)for(const l of s.split(/[\r\n]+/))if(l.trim())onLine(l,w)};
   p.stdout.on('data',s=>feed(s,'o'));p.stderr.on('data',s=>feed(s,'e'));
   p.on('error',e=>{if(!done){done=true;rej(e)}});
@@ -1843,7 +1843,7 @@ async function downloadMedia(url,dir,audioOnly){log(audioOnly?'Bajando solo el a
     if(vid&&r.code===0){if(yt){S.lastYtAt=Date.now();S.lastYtDur=S.job?.meta?.duration||0}if(i)log('Listo: bajó con el intento '+(i+1)+'.');return J(dir,vid)}}
   const vid=await findVid();if(vid&&r?.code===0)return J(dir,vid);
   throw new Error('yt-dlp no pudo bajar el video.\n'+tail(errs)+'\n'+ytHint(errs,url))}
-async function probe(v){const r=await run(P.fp(),['-v','error','-show_entries','format=duration:stream=codec_type,width,height','-of','json',v]);
+async function probe(v,side){const r=await run(P.fp(),['-v','error','-show_entries','format=duration:stream=codec_type,width,height','-of','json',v],{side});
   let j={};try{j=JSON.parse(r.out)}catch{}const st=j.streams||[];const vs=st.find(s=>s.codec_type==='video');
   const duration=parseFloat(j.format?.duration)||0;if(!duration)throw new Error('No pude leer el archivo (¿es un video válido?).\n'+tail(r.err));
   return {duration,hasAudio:st.some(s=>s.codec_type==='audio'),hasVideo:!!vs,res:vs?`${vs.width}×${vs.height}`:''}}
@@ -2691,10 +2691,10 @@ $('#lq').onclick=async e=>{const t=e.target;if(t.closest('#lqToggle')){S.qPaused
   const b=t.closest('[data-lq]');if(b){S.localQ.splice(+b.dataset.lq,1);saveLQ();renderLQ();updBan()}};
 
 /* ---------- reproductor del video (arriba a la derecha) ---------- */
-const PLAY_MAX=200*1048576;let plTok=0,plUrls=[],plParts=[],plIdx=0,pvBusy=null;
+const PLAY_MAX=200*1048576;let plTok=0,plUrls=[],plParts=[],plIdx=0,pvBusy=null,plTmp='';const REPRO=()=>J(T(),'repro');
 const vMime=n=>/\.webm$/i.test(n)?'video/webm':/\.(m4a|aac)$/i.test(n)?'audio/mp4':/\.mp3$/i.test(n)?'audio/mpeg':/\.(ogg|opus)$/i.test(n)?'audio/ogg':/\.wav$/i.test(n)?'audio/wav':'video/mp4';
 function plMsg(t,spin){$('#plMsg').innerHTML=t?(spin?'<span class="spin sm" style="margin:0 auto"></span>':'')+'<span>'+esc(t)+'</span>':''}
-function unloadPlayer(){plTok++;const v=$('#vPlayer');try{v.pause()}catch{}v.removeAttribute('src');try{v.load()}catch{}for(const u of plUrls)URL.revokeObjectURL(u);plUrls=[];plParts=[];plIdx=0;$('#plParts').classList.add('hidden');plMsg('')}
+function unloadPlayer(){plTok++;if(plTmp){rmq(plTmp);plTmp=''}const v=$('#vPlayer');try{v.pause()}catch{}v.removeAttribute('src');try{v.load()}catch{}for(const u of plUrls)URL.revokeObjectURL(u);plUrls=[];plParts=[];plIdx=0;$('#plParts').classList.add('hidden');plMsg('')}
 async function setPart(i,t=0,play=false){const p=plParts[i];if(!p)return;const tok=plTok,v=$('#vPlayer');
   if(!p.url){plMsg(plParts.length>1?'Cargando la parte '+(i+1)+'…':'Cargando el video…',true);let data;try{data=await D.fs.readFile(p.path)}catch(e){if(tok===plTok)plMsg('No pude cargar el video: '+(e.message||e).split('\n')[0]);return}
     if(tok!==plTok)return;p.url=URL.createObjectURL(new Blob([data],{type:vMime(p.path)}));plUrls.push(p.url)}
@@ -2714,8 +2714,20 @@ async function loadPreview(m){const tok=plTok;
   if(!S.tools.ff||!S.tools.fp){plMsg('Para verlo acá hace falta ffmpeg (Ajustes → Instalar base). Mientras, usá «Abrir video».');return}
   const pd=J(m.dir,'preview'),pj=J(pd,'preview.json');let parts=null;
   try{parts=JSON.parse(await readText(pj)||'null')?.parts}catch{}
-  if(!parts?.length){parts=await makePreview(m,pd,tok);if(!parts)return;await D.fs.writeFile(pj,JSON.stringify({parts}),'utf8').catch(()=>{})}
+  if(!parts?.length){if(await cortarRapido(m,tok))return;if(tok!==plTok)return;parts=await makePreview(m,pd,tok);if(!parts)return;await D.fs.writeFile(pj,JSON.stringify({parts}),'utf8').catch(()=>{})}
   if(tok!==plTok)return;plParts=parts.map(p=>({...p,path:J(pd,p.file)}));await setPart(0)}
+/* los videos pesados se parten sin convertirlos: tarda segundos y se puede hacer con otro análisis en curso. Las partes son temporales: se borran al salir del video */
+async function cortarRapido(m,tok){const src=J(m.dir,m.video),dir=J(REPRO(),Date.now().toString(36));let sirve=false;
+  try{const st=await D.fs.stat(src),dur=m.duration||0;if(!dur)return false;const seg=Math.max(30,Math.floor(dur*150*1048576/st.size));
+    await D.fs.mkdir(dir,{recursive:true});plMsg('Preparando el video para verlo acá…',true);
+    const r=await run(P.ff(),['-hide_banner','-y','-i',src,...(m.hasVideo?['-map','0:v:0']:[]),'-map','0:a:0?','-c','copy','-strict','-2','-f','segment','-segment_time',String(seg),'-reset_timestamps','1','-segment_format','mp4',J(dir,'p_%03d.mp4')],{side:'solo'});
+    if(tok!==plTok)return false;if(r.code)return false;
+    const parts=[];let off=0;for(const f of (await D.fs.readdir(dir)).filter(e=>e.isFile&&/^p_\d{3}\.mp4$/.test(e.name)).map(e=>e.name).sort()){const d=(await probe(J(dir,f),'solo')).duration||0;if(!d)continue;parts.push({path:J(dir,f),off,dur:d});off+=d}
+    if(tok!==plTok||!parts.length)return false;
+    plParts=parts;await setPart(0);if(tok!==plTok)return false;const v=$('#vPlayer');
+    if(!v.error&&v.readyState>0&&(!m.hasVideo||v.videoWidth>0)){plTmp=dir;sirve=true;return true}
+    for(const u of plUrls)URL.revokeObjectURL(u);plUrls=[];plParts=[];plIdx=0;v.removeAttribute('src');try{v.load()}catch{}return false}
+  catch(e){return false}finally{if(!sirve)rmq(dir)}}
 async function makePreview(m,pd,tok){if(S.job||pvBusy){plMsg('Preparo el reproductor cuando termine lo que está en curso. Mientras, usá «Abrir video».');return null}
   pvBusy=m.id;try{await rmq(pd);await D.fs.mkdir(pd,{recursive:true});const SEG=600,dur=m.duration||0;
     plMsg('Preparando el video para verlo acá… 0%',true);
@@ -3337,7 +3349,7 @@ async function boot(){$('#gate').classList.add('hidden');$('#app').classList.rem
   S.base=base;try{await D.fs.mkdir(J(base,'videos'),{recursive:true})}catch(e){flash('No pude crear '+base+': '+(e.message||e))}
   S.home=await D.os.homedir().catch(()=>'');await loadKeys();await loadFolders();
   const cache=await loadLibCache();await loadLQ();
-  if(cache){await checkTools();go(ready()?'home':'tools');await endIntro()}/* ya se puede usar; lo del disco se revisa después, sin frenar nada */
+  if(S.base)rmq(REPRO());if(cache){await checkTools();go(ready()?'home':'tools');await endIntro()}/* ya se puede usar; lo del disco se revisa después, sin frenar nada */
   S.libP=loadLib();if(!cache)await checkTools();await S.libP;ytAutoUpdate();for(const k of ls.get('skills',[]))if(SK_DIR[k])ponerSkill(k).catch(()=>{});setTimeout(runLocalQ,800);setInterval(pollQueue,4000);putGuia();startDbQueue();
   if(!cache)go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
     /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */

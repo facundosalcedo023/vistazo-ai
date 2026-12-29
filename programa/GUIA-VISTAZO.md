@@ -82,8 +82,8 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 | Ajuste | Para qué |
 |---|---|
-| Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Sonnet |
-| Modelo de las fichas | Quién resume lo que enseña cada video. Por defecto, Opus |
+| Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Automático |
+| Modelo de las fichas | Quién resume lo que enseña cada video. Por defecto, Automático |
 | Esfuerzo (uno para cada modelo) | Cuánto piensa antes de responder: Recomendado, Bajo, Medio, Alto, Muy alto o Máximo. Más esfuerzo tarda y gasta más. Cada modelo muestra solo los niveles que acepta |
 | Motor | Claude mira los cuadros. Gemini es opcional y necesita una clave de la persona |
 | Detalle | Solo transcripción · Eficiente (hasta 50 cuadros) · Equilibrado (hasta 100) · Máximo (sin tope, gasta mucho) |
@@ -98,7 +98,24 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
-**Qué modelo conviene:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
+**Automático:** antes de analizar, Haiku mira 4 cuadros y un poco de lo que se dice (gasta muy poco) y Vistazo elige. El modelo y el motivo se ven durante el análisis y en `log.txt`.
+
+| Cómo es el video | Análisis |
+|---|---|
+| Código, planillas o texto chico, hasta 40 minutos | Opus, esfuerzo medio |
+| Lo mismo, pero más largo | Sonnet, alto |
+| Programas o páginas en pantalla, o edición rápida | Sonnet, alto |
+| Alguien hablando, con pocos cortes, desde 8 minutos | Sonnet, bajo |
+| El resto y los PDF | Sonnet, medio |
+
+| Cuánto enseña | Ficha |
+|---|---|
+| Curso o tutorial desde 25 minutos, charla útil desde 45, o PDF muy largo | Opus, medio |
+| Tutorial más corto | Sonnet, alto |
+| Contenido común | Sonnet, medio |
+| Entretenimiento, o se dice muy poco | Sonnet, bajo |
+
+**Si lo elige la persona:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
 
 Para gastar menos del plan: modelo Sonnet o Haiku, detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 
@@ -148,7 +165,7 @@ La app tiene que estar abierta y con todos los programas instalados. Se escribe 
 | Actualizar Vistazo | `{"actualizar":true}` |
 | Un tramo de cerca | `{"look":"<id>","options":{"start":"0:12","end":"0:15","fps":24}}` |
 
-Opciones de un análisis, solo si la persona las pide: `model` (`sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
+Opciones de un análisis, solo si la persona las pide: `model` (`auto`, `sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
 
 `state` pasa por `recibido`, `descargando`, `fotogramas`, `transcribiendo` y `analizando`, y termina en `listo` (con `videoId`) o `error`. Para mandar un video y elegir su carpeta, seguir `RAIZ/Análisis/CLAUDE.md`.
 

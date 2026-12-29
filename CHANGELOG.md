@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.5.0
+- Modo Automático, activado por defecto: Vistazo mira de qué se trata cada video y elige el modelo y el esfuerzo para el análisis y para la ficha. Muestra cuál eligió y por qué.
+
 ## 1.4.0
 - Se puede elegir el modelo de Claude y su esfuerzo: uno para los análisis y otro para las fichas, en Ajustes. También para un solo video, en «Opciones de este video».
 - Los análisis usan Sonnet por defecto (antes, el modelo que tuviera Claude Code, que suele ser Opus): gastan menos del plan. Las fichas usan Opus.

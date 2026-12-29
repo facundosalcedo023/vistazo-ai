@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Elegí el modelo de Claude y su esfuerzo para los análisis y las fichas."
+  "notas": "Vistazo elige solo el mejor modelo y esfuerzo para cada video."
 }

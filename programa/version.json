@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.11.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Cada video muestra su posición en el canal, y la sección Canales compara los videos de antes y de ahora. Además, los análisis ya no se cortan si Vistazo se abre dos veces."

@@ -196,7 +196,7 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .crumbs .cpy{align-self:center;margin-left:6px}.cpy.done{color:var(--ok,#22c55e)}
 .tin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;max-width:900px}.jobwrap .tin{justify-content:center;margin:0 auto}.tin input{flex:1;min-width:240px;font-size:22px;font-weight:700;min-height:54px}
 .sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sugs:empty{display:none}
-.who-fold{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.who-fold .mono{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;flex:none}.who-fold select{flex:1;min-width:0;max-width:420px}
+.who-fold{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.who-fold .mono{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;flex:none}.who-fold{flex-wrap:wrap}.fw{position:relative;flex:0 1 auto;width:420px;min-width:180px;max-width:calc(100% - 78px);padding-right:18px}.fw select{width:100%;text-overflow:ellipsis}#foldRs{position:absolute;top:0;right:0;bottom:0;width:18px;cursor:ew-resize;touch-action:none;border-radius:6px}#foldRs::before{content:'';position:absolute;top:50%;left:8px;width:4px;height:24px;margin-top:-12px;border-radius:4px;background:#5d5f67;transition:background .15s,height .15s,margin .15s}#foldRs:hover::before,#foldRs.on::before,#foldRs:focus-visible::before{height:34px;margin-top:-17px;background:var(--ink)}#foldFull{flex:1 1 100%;margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
 .sug{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px 0 6px;border-radius:999px;font-size:14px;background:var(--panel2)}.sug:hover{border-color:var(--red);color:var(--red)}
 .av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;flex:none}.av.off{background:var(--panel2);color:var(--muted);border:1px dashed var(--muted)}
 .whochip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--panel)}.whochip .mono{color:var(--muted);font-size:11px}.whochip.empty{border-style:dashed;color:var(--muted)}.whochip:hover{border-color:var(--red)}
@@ -262,7 +262,7 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .lq .lqi span.spin{flex:0 0 20px;width:20px;height:20px;max-width:20px;overflow:visible;white-space:normal}
 .lq .lqi.now{background:color-mix(in srgb,var(--red) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
 .lq .lqi span em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}.lq .lqi.now span b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lq .lqi button[data-lqgo]{width:auto;padding:0 14px}.lq .lqnote{margin:0;padding:4px 6px;color:var(--muted);font-size:14px}
+.lq .lqi.now{cursor:pointer;min-height:58px}.lq .lqi.now:hover{background:rgba(239,78,69,.2)!important}.lq .lqi span.lqv{flex:none;padding:0 12px;font-size:14.5px;font-weight:600;color:#ff8d86}.lq .lqnote{margin:0;padding:4px 6px;color:var(--muted);font-size:14px}
 .lq{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
 .lq .lqi{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;border-radius:12px;background:var(--panel2)}
 .lq .lqi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
@@ -796,7 +796,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
           <div class="who-ask" id="whoAsk"><input id="whoIn" type="text" placeholder="Nombre del creador" autocomplete="off" aria-label="Creador o sección"><button class="primary" id="whoOk">Guardar</button><button id="whoSkip">Usar el nombre de la cuenta</button></div>
           <div class="sugs" id="whoSug"></div>
           <div class="who-done hidden" id="whoDone"><span id="whoDoneTxt"></span><button class="ghost" id="whoEdit">Cambiar</button></div>
-          <div class="who-fold"><span class="mono">Carpeta</span><select id="whoFold" aria-label="Carpeta del video"></select></div>
+          <div class="who-fold"><span class="mono">Carpeta</span><div class="fw" id="foldW"><select id="whoFold" aria-label="Carpeta del video"></select><i id="foldRs" role="separator" aria-orientation="vertical" aria-label="Estirar para ver la dirección completa" tabindex="0" title="Arrastrá para estirar. Doble clic: todo el ancho"></i></div><p id="foldFull" class="hidden"></p></div>
           <div class="who-src hidden" id="whoSrc"></div></div>
         <div class="tools-row" style="justify-content:center;margin-top:18px"><button id="skipDeep" class="hidden" title="Es un dato extra: el análisis mira el video igual">Saltear este paso</button><button id="cancelBtn">Cancelar</button><button id="jobHome" class="ghost">Seguir usando la app</button></div>
         <div class="card jerr hidden" id="jobErr"><h3>No se pudo analizar</h3><p id="jobErrTxt"></p><div class="tools-row"><button class="primary" id="jobErrRetry">Reintentar</button><button class="hidden" id="jobErrCk">Ver la solución</button><button id="jobErrBack">Volver a mis videos</button></div></div>
@@ -976,7 +976,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.11.0';
+const VERSION='1.11.1';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -2527,7 +2527,7 @@ function showWho(){const w=S.who;$('#whoCard').classList.toggle('hidden',!w);if(
   $('#whoAsk').classList.toggle('hidden',w.answered);$('#whoDone').classList.toggle('hidden',!w.answered);$('#whoCard').classList.toggle('ok',w.answered);
   $('#whoDoneTxt').textContent=v?'De: '+v:'Quedó sin creador.';if(!w.answered){$('#whoIn').value=v||''}
   whoHint();
-  const cur=meta?.folder||'';$('#whoFold').innerHTML=`<option value="">Sin carpeta</option>`+[...S.folders].map(f=>({f,p:fpathStr(f.id)})).sort((a,b)=>a.p.localeCompare(b.p,'es')).map(x=>`<option value="${esc(x.f.id)}"${x.f.id===cur?' selected':''}>${esc(x.p)}</option>`).join('')}
+  const cur=meta?.folder||'';$('#whoFold').innerHTML=`<option value="">Sin carpeta</option>`+[...S.folders].map(f=>({f,p:fpathStr(f.id)})).sort((a,b)=>a.p.localeCompare(b.p,'es')).map(x=>`<option value="${esc(x.f.id)}"${x.f.id===cur?' selected':''}>${esc(x.p)}</option>`).join('');foldFit()}
 async function patchMeta(id,dir,patch){dir=S.lib.find(m=>m.id===id)?.dir||dir;const ap=o=>{for(const [k,v] of Object.entries(patch)){if(v==null||v==='')delete o[k];else o[k]=v}};
   if(S.job?.id===id&&S.job.meta)ap(S.job.meta);
   try{const p=J(dir,'meta.json');const m=JSON.parse(await readText(p)||'{}');if(m.id){ap(m);await D.fs.writeFile(p,JSON.stringify(m,null,1),'utf8')}}catch{}
@@ -2724,14 +2724,17 @@ function lqName(it){if(it.file)return it.file.name;if(it.title)return String(it.
 function renderLQ(){const el=$('#lq');if(!el)return;const dbq=dbQueued(),run=S.job?.full&&!S.job.consult?S.job:null,n=S.localQ.length+dbq.length;
   if(!n&&!run&&!S.qPaused){el.classList.add('hidden');el.innerHTML='';return}el.classList.remove('hidden');
   const pausing=!!run?.pausing;let k=0;
-  el.innerHTML=`<div class="lqh"><b>Cola de análisis</b><span class="mono">${S.qPaused?(S.pauseWhy==='bot'?'en pausa · YouTube frenó las descargas':'en pausa'):run?'procesando':'esperando'}${n?` · ${n} en espera`:''}</span>
+  /* si no cambió nada no se redibuja: redibujar en medio de un clic hacía que el clic se perdiera */
+  const h=`<div class="lqh"><b>Cola de análisis</b><span class="mono">${S.qPaused?(S.pauseWhy==='bot'?'en pausa · YouTube frenó las descargas':'en pausa'):run?'procesando':'esperando'}${n?` · ${n} en espera`:''}</span>
       <button id="lqToggle" class="${S.qPaused?'primary':''}" ${pausing?'disabled':''}>${pausing?'Pausando…':S.qPaused?'▶ Reanudar':'⏸ Pausar'}</button></div>`+
-    (run?`<div class="lqi now"><span class="spin sm${pausing?' stop':''}"></span><span><b>${esc(String(run.meta?.title||'').slice(0,120))}</b><em class="mono">${esc(pausing?'pausando…':$('#jobNow').textContent||'')}</em></span><button data-lqgo title="Ver el progreso">Ver</button></div>`:'')+
+    (run?`<div class="lqi now" data-lqgo role="button" tabindex="0" title="Ver el progreso"><span class="spin sm${pausing?' stop':''}"></span><span><b>${esc(String(run.meta?.title||'').slice(0,120))}</b><em class="mono">${esc(pausing?'pausando…':$('#jobNow').textContent||'')}</em></span><span class="lqv" aria-hidden="true">Ver progreso →</span></div>`:'')+
     (S.qPaused&&!run&&n?`<p class="lqnote">Nada se procesa mientras está en pausa. Podés recargar o cerrar la app: la cola queda guardada y sigue cuando toques Reanudar.</p>`:'')+
     S.localQ.map((it,i)=>`<div class="lqi"><b class="mono">${++k}</b><span>${esc(lqName(it))}</span>${i>0?`<button data-lqup="${i}" title="Subir al primer lugar">↑</button>`:''}<button data-lq="${i}" aria-label="Quitar de la cola" title="Quitar de la cola">✕</button></div>`).join('')+
-    dbq.map(x=>`<div class="lqi"><b class="mono">${++k}</b><span>${esc(String(x.q.title||'').trim().slice(0,140)||lqName({input:String(x.q.input)}))}<em class="mono">desde Claude${x.q.title?' · '+esc(lqName({input:String(x.q.input)}).slice(0,60)):''}</em></span><button data-lqdb="${esc(x.id)}" aria-label="Quitar de la cola" title="Quitar de la cola">✕</button></div>`).join('')}
+    dbq.map(x=>`<div class="lqi"><b class="mono">${++k}</b><span>${esc(String(x.q.title||'').trim().slice(0,140)||lqName({input:String(x.q.input)}))}<em class="mono">desde Claude${x.q.title?' · '+esc(lqName({input:String(x.q.input)}).slice(0,60)):''}</em></span><button data-lqdb="${esc(x.id)}" aria-label="Quitar de la cola" title="Quitar de la cola">✕</button></div>`).join('');
+  if(el._h===h&&el.firstChild)return;const a=el.querySelector('.lqi.now'),t=document.createElement('template');t.innerHTML=h;const b=t.content.querySelector('.lqi.now');el._h=h;if(a&&b){a.innerHTML=b.innerHTML;const f=[...t.content.childNodes];for(const x of [...el.childNodes])if(x!==a)x.remove();let ya=false;for(const x of f){if(x===b){ya=true;continue}ya?el.append(x):el.insertBefore(x,a)}}else el.replaceChildren(...t.content.childNodes)}
 function runLocalQ(){if(!ready()||S.job||S.starting||toolBusy||!S.localQ.length||S.qPaused)return;const it=S.localQ.shift();saveLQ();renderLQ();startJob(null,it).finally(()=>setTimeout(runLocalQ,300))}
 function autoGrowSrc(){const el=$('#src');el.style.height='auto';el.style.height=Math.min(200,Math.max(60,el.scrollHeight+2))+'px'}
+$('#lq').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lqi.now')){e.preventDefault();go('job')}};
 $('#lq').onclick=async e=>{const t=e.target;if(t.closest('#lqToggle')){S.qPaused?resumeQ():pauseQ();return}
   if(t.closest('[data-lqgo]')){go('job');return}
   const up=t.closest('[data-lqup]');if(up){const i=+up.dataset.lqup;S.localQ.unshift(...S.localQ.splice(i,1));saveLQ();renderLQ();return}
@@ -3326,6 +3329,11 @@ $('#vWhoBtn').onclick=()=>{const m=S.cur;if(!m)return;openPop($('#vWhoBtn'),whoH
 $('#vRen').onclick=()=>{const m=S.cur;if(!m)return;inlineRename($('#vTitle'),$('#vRen'),dispTitle(m),async v=>{await renameVideo(m.id,m.dir,v);flash('Nombre cambiado.');afterEdit(m.id)})};
 $('#jobRen').onclick=()=>{const j=S.job,w=S.who;const id=j?.id||w?.id;if(!id)return;const dir=j?.dir||w?.dir;const cur=j?.meta?.title||w?.title||'';
   inlineRename($('#jobTitle'),$('#jobRen'),dispTitle({title:cur}),async v=>{await renameVideo(id,dir,v);$('#jobTitle').textContent=v;flash('Nombre cambiado.')})};
+/* el cuadro de la carpeta se estira hasta el borde de la tarjeta; si ni así entra, la dirección completa va abajo */
+function foldFit(){const el=$('#whoFold'),w=$('#foldW'),t=el.selectedOptions[0]?.textContent||'';el.title=t;if(!w.offsetWidth)return;const c=foldFit.c||(foldFit.c=document.createElement('canvas').getContext('2d')),cs=getComputedStyle(el);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const falta=c.measureText(t).width+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+4>el.clientWidth,tope=w.offsetWidth>=w.parentElement.clientWidth-78-2;const f=$('#foldFull');f.textContent=t;f.classList.toggle('hidden',!(falta&&tope))}
+{const w=$('#foldW'),r=$('#foldRs'),pon=(x,g)=>{const m=w.parentElement.clientWidth-78;x=Math.max(180,Math.min(m,x));w.style.width=x>=m-1?'100%':Math.round(x)+'px';if(g)ls.set('foldW',w.style.width);foldFit()};w.style.width=/^(100%|\d+px)$/.test(ls.get('foldW',''))?ls.get('foldW',''):'';
+  r.onpointerdown=e=>{e.preventDefault();const x0=e.clientX,w0=w.offsetWidth;r.setPointerCapture(e.pointerId);r.classList.add('on');r.onpointermove=v=>pon(w0+v.clientX-x0);r.onpointerup=r.onpointercancel=()=>{r.onpointermove=r.onpointerup=r.onpointercancel=null;r.classList.remove('on');pon(w.offsetWidth,true)}};
+  r.ondblclick=()=>pon(w.offsetWidth>=w.parentElement.clientWidth-80?420:9999,true);r.onkeydown=e=>{const d={ArrowRight:40,ArrowLeft:-40}[e.key];if(d){e.preventDefault();pon(w.offsetWidth+d,true)}};new ResizeObserver(foldFit).observe(w);$('#whoFold').addEventListener('change',foldFit)}
 $('#whoFold').onchange=async()=>{const w=S.who;if(!w)return;const fid=$('#whoFold').value||null;await patchMeta(w.id,w.dir,{folder:fid});if(S.job?.id!==w.id){await placeAll();renderLib()}flash('Va a quedar en '+fpathStr(fid)+'.')};
 $('#whoSug').onclick=e=>{const c=e.target.closest('[data-who]');if(c){$('#whoIn').value=c.dataset.who;answerWho(false)}};$('#whoOk').onclick=()=>answerWho(false);$('#whoSkip').onclick=()=>answerWho(true);$('#whoIn').onkeydown=e=>{if(e.key==='Enter')answerWho(false)};$('#whoEdit').onclick=()=>{if(!S.who)return;S.who.answered=false;showWho();$('#whoIn').focus();updBan()};
 $('#jobHome').onclick=()=>go('home');$('#jobErrBack').onclick=()=>go('home');

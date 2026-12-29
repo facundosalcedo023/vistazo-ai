@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.11.1
+- En la cola, un clic en el video que se está analizando abre su progreso.
+- La dirección de la carpeta se puede estirar hasta el borde del recuadro para leerla completa.
+
 ## 1.11.0
 - Al abrir un video, «Métricas del video» muestra su posición en el canal: en qué puesto está, cuántas veces supera a un video normal y si es de la etapa de antes o de ahora. En los videos ya analizados, se pide con un botón.
 

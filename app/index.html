@@ -1087,7 +1087,7 @@ Write-Host 'Si dice que la sesion quedo iniciada, ya podes cerrar esta ventana y
 async function openCli(k){try{await D.fs.mkdir(T(),{recursive:true});const ps=J(T(),k+'.ps1'),go2=J(T(),k+'-abrir.ps1');await D.fs.writeFile(ps,CLI_PS(k),'utf8');
     await D.fs.writeFile(go2,`$f=Join-Path $PSScriptRoot '${k}.ps1'\n$m=Join-Path $PSScriptRoot 'claude-code.pid'\ntry { $v=(Get-Content $m -ErrorAction Stop) -split ' '; $p=Get-Process -Id ([int]$v[0]) -ErrorAction Stop; if([math]::Abs($p.StartTime.Ticks-[long]$v[1]) -lt 50000000){ Write-Output 'YA-ABIERTA'; exit 0 } } catch {}\n$p=Start-Process powershell.exe -PassThru -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$f+'"')\ntry { [IO.File]::WriteAllText($m,([string]$p.Id+' '+$p.StartTime.Ticks)) } catch {}\n`,'utf8');
     const r=await run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',go2],{side:true});if(r.code!==0)throw new Error(tail(r.err,2)||'código '+r.code);flash(`Se abrió otra ventana: iniciá sesión en ${CLI[k].p} ahí. Vistazo lo detecta solo.`);
-    clearInterval(S.ccT);let n=0;S.ccT=setInterval(async()=>{if(++n>60||S.view!=='tools'){clearInterval(S.ccT);return}if(S.ccBusy)return;S.ccBusy=true;try{const c=await cliState(k);if(c.exe&&c.ok){clearInterval(S.ccT);await ccState();flash(`${CLI[k].p} listo.`)}}finally{S.ccBusy=false}},10000)}
+    esperaLogin()}
   catch(e){flash('No pude abrir la ventana: '+(e.message||e))}}
 /* la ficha con otro motor: él la redacta y Vistazo la guarda, así no necesita permiso para tocar archivos */
 async function writeFichaCli(m,k){const dir=m.dir,ver=()=>{if(S.cur?.id===m.id)showFicha(vidOf(m.id))};if((await scanFichas(true))[m.id]){await patchMeta(m.id,dir,{ficha:'lista',fichaErr:null}).catch(()=>{});return ver()}
@@ -1305,8 +1305,8 @@ const ready=()=>!missing().length;
 function needTools(){if(ready())return true;go('tools');flash('Antes de analizar hay que instalar todos los programas. Tocá «Instalar todo».');return false}
 let allBusy=false,allFail=[];
 function renderReq(){const L=missing(),lock=L.length>0;$('#vHome').classList.toggle('locked',lock);
-  const only=L.length===1&&L[0][0]==='cc',lbl=allBusy?'Instalando…':allFail.length?'Reintentar lo que falta':only?(cliCfg()?(S.cli[cliCfg()]?.exe?'Iniciar sesión en ':'Instalar ')+CLI[cliCfg()].p:S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code'):'Instalar todo',otros=L.some(x=>x[0]==='cc')&&!allBusy?`<p class="otros">${cliCfg()?'<button type="button" data-mot="claude">Usar Claude</button>':'¿No tenés Claude? <button type="button" data-mot="codex">Usar ChatGPT</button> <button type="button" data-mot="agy">Usar Gemini</button>'}</p>`:'';
-  for(const el of document.querySelectorAll('.req')){el.classList.toggle('hidden',!lock&&!allBusy);el.innerHTML=`<div><h3>${lock?`Falta${L.length===1?'':'n'} ${L.length} programa${L.length===1?'':'s'} para poder analizar`:'Terminando…'}</h3><p>Son obligatorios: sin ellos el análisis sale incompleto. Se instalan una sola vez, en ${esc(T())}.</p><ul>${L.map(x=>`<li class="${S.instNow===x[0]?'now':allFail.includes(x[0])?'bad':''}">${esc(x[1])}${S.instNow===x[0]?' · instalando…':allFail.includes(x[0])?' · no se pudo':''}</li>`).join('')}</ul>${otros}</div><button class="primary" data-all ${allBusy||toolBusy?'disabled':''}>${lbl}</button>`}
+  const only=L.length===1&&L[0][0]==='cc',lbl=allBusy?'Instalando…':only&&S.ccHasta?'Abrir la ventana de nuevo':allFail.length?'Reintentar lo que falta':only?(cliCfg()?(S.cli[cliCfg()]?.exe?'Iniciar sesión en ':'Instalar ')+CLI[cliCfg()].p:S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code'):'Instalar todo',otros=L.some(x=>x[0]==='cc')&&!allBusy?`<p class="otros">${cliCfg()?'<button type="button" data-mot="claude">Usar Claude</button>':'¿No tenés Claude? <button type="button" data-mot="codex">Usar ChatGPT</button> <button type="button" data-mot="agy">Usar Gemini</button>'}</p>`:'';
+  for(const el of document.querySelectorAll('.req')){el.classList.toggle('hidden',!lock&&!allBusy);el.innerHTML=`<div><h3>${lock?`Falta${L.length===1?'':'n'} ${L.length} programa${L.length===1?'':'s'} para poder analizar`:'Terminando…'}</h3><p>Son obligatorios: sin ellos el análisis sale incompleto. Se instalan una sola vez, en ${esc(T())}.</p><ul>${L.map(x=>`<li class="${S.instNow===x[0]?'now':allFail.includes(x[0])?'bad':''}">${esc(x[1])}${S.instNow===x[0]?' · instalando…':allFail.includes(x[0])?' · no se pudo':''}</li>`).join('')}</ul>${S.ccHasta&&only&&!allBusy?'<p class="espera" role="status">Esperando que entres en la ventana que se abrió. Vistazo lo detecta solo, no hace falta reiniciar.</p>':''}${otros}</div><button class="primary" data-all ${allBusy||toolBusy?'disabled':''}>${lbl}</button>`}
   const fin=!lock&&!allBusy&&!!S.primera;if(fin&&$('#listoBox').classList.contains('hidden')&&S.view==='tools')$('#main').scrollTop=0;$('#listoBox').classList.toggle('hidden',!fin);
   if(!lock&&S.wasLocked){S.wasLocked=false;flash('Está todo instalado. Ya podés analizar.');updBan();setTimeout(()=>{runLocalQ();pollQueue()},500)}else if(lock)S.wasLocked=true}
 async function installAll(){if(allBusy||toolBusy)return;if(S.job){flash('Esperá a que termine el análisis en curso.');return}allBusy=true;allFail=[];go('tools');
@@ -1418,7 +1418,17 @@ async function scanFichas(force){if(S.fichaMap&&!force)return S.fichaMap;const m
     if(e.isDirectory){if(depth<10)await walk(p,depth+1);return}if(!/\.md$/i.test(e.name)||/^INDICE\.md$/i.test(e.name))return;
     try{const t=(await D.fs.readFile(p,'utf8')).slice(0,3000);const m=t.match(/Vistazo:\*\*\s*`([^`]+)`/)||t.match(/`(\d{8}-\d{6}-[a-z0-9]{3,6})`/);if(m)map[m[1].trim()]=p}catch{}}))};
   if(await D.fs.exists(FAP()).catch(()=>false))await walk(FAP(),0);return S.fichaMap=map}
-async function ccState(){S.ccChecked=false;const cc=await findClaudeCode();S.ccLogin=null;if(cc){try{const [c,a]=/\.(cmd|bat)$/i.test(cc)?['cmd.exe',['/d','/c',cc,'auth','status']]:[cc,['auth','status']];const r=await Promise.race([run(c,a,{side:true}),sleep(20000).then(()=>null)]);if(r){const o=r.out+r.err;S.ccLogin=/"loggedIn"\s*:\s*true/.test(o)?true:/"loggedIn"\s*:\s*false|not logged in/i.test(o)?false:null}}catch{}}
+/* ¿la sesión de Claude Code está iniciada? true, false o null si no se pudo saber */
+async function ccSesion(cc){try{const [c,a]=/\.(cmd|bat)$/i.test(cc)?['cmd.exe',['/d','/c',cc,'auth','status']]:[cc,['auth','status']];const r=await Promise.race([run(c,a,{side:true}),sleep(20000).then(()=>null)]);if(r){const o=r.out+r.err;return /"loggedIn"\s*:\s*true/.test(o)?true:/"loggedIn"\s*:\s*false|not logged in/i.test(o)?false:null}}catch{}return null}
+/* mientras falte la sesión se revisa sola, esté la persona en la pantalla que esté: cada 3 segundos si está entrando, cada 15 si no, y apenas vuelve a la ventana */
+const faltaLogin=()=>(S.ccBad||S.cliBad)&&!allBusy;
+async function mirarLogin(){if(S.ccBusy||!faltaLogin())return;S.ccBusy=true;try{const k=cliCfg();let ok=false;if(k){const c=await cliState(k);ok=!!c.exe&&c.ok===true}else{S.ccChecked=false;const cc=await findClaudeCode();ok=!!cc&&await ccSesion(cc)===true}
+    if(ok){S.ccHasta=0;await ccState();if(!S.ccBad&&!S.cliBad)flash(ready()?'Sesión iniciada. Ya podés analizar.':'Sesión iniciada.')}else if(S.ccHasta&&Date.now()>S.ccHasta){S.ccHasta=0;renderReq()}}
+  catch(e){console.warn('sesión',e)}finally{S.ccBusy=false}}
+function esperaLogin(){S.ccHasta=Date.now()+20*6e4;renderReq()}
+let ccVuelta=0;setInterval(()=>{if(faltaLogin()&&(S.ccHasta||++ccVuelta%5===0))mirarLogin()},3000);
+addEventListener('focus',()=>{mirarLogin()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)mirarLogin()});
+async function ccState(){S.ccChecked=false;const cc=await findClaudeCode();S.ccLogin=null;if(cc)S.ccLogin=await ccSesion(cc);
   const ck=cliCfg();S.needCC=!ck&&(INST||await fichaOn().catch(()=>false));S.ccBad=S.needCC&&(!cc||S.ccLogin===false);S.cliBad=ck?(x=>!x.exe||x.ok===false)(await cliState(ck)):false;renderTools();if(cc&&S.ccLogin&&!S.ccWas){S.ccWas=true;if(await fichaOn())for(const m of S.lib)if(m.status==='listo'&&m.ficha==='error'&&/No encontré Claude Code|log ?in|auth|credential/i.test(m.fichaErr||''))queueFicha(m.id)}return cc}
 const CC_PS=String.raw`$ErrorActionPreference='Continue'
 $Host.UI.RawUI.WindowTitle='Claude Code para Vistazo AI'
@@ -1438,7 +1448,7 @@ async function openCC(){if(cliCfg())return openCli(cliCfg());if(ccAbriendo)retur
     await D.fs.writeFile(go2,`$f=Join-Path $PSScriptRoot 'claude-code.ps1'\n$m=Join-Path $PSScriptRoot 'claude-code.pid'\ntry { $v=(Get-Content $m -ErrorAction Stop) -split ' '; $p=Get-Process -Id ([int]$v[0]) -ErrorAction Stop; if([math]::Abs($p.StartTime.Ticks-[long]$v[1]) -lt 50000000){ Write-Output 'YA-ABIERTA'; exit 0 } } catch {}\n$p=Start-Process powershell.exe -PassThru -ArgumentList '-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$f+'"')\ntry { [IO.File]::WriteAllText($m,([string]$p.Id+' '+$p.StartTime.Ticks)) } catch {}\n`,'utf8');
     const r=await run('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',go2],{side:true});if(r.code!==0)throw new Error(tail(r.err,2)||'código '+r.code);
     flash(/YA-ABIERTA/.test(r.out||'')?'La ventana para iniciar sesión ya está abierta: seguí ahí. Si querés empezar de nuevo, cerrala y volvé a tocar el botón.':'Se abrió otra ventana: seguí los pasos ahí. Cuando inicies sesión, Vistazo lo detecta solo.');
-    clearInterval(S.ccT);let n=0;S.ccT=setInterval(async()=>{if(++n>60||S.view!=='tools'){clearInterval(S.ccT);return}if(S.ccBusy)return;S.ccBusy=true;try{await ccState();if(S.cc&&S.ccLogin){clearInterval(S.ccT);flash('Claude Code listo: desde ahora escribe las fichas de los videos nuevos.')}}finally{S.ccBusy=false}},10000)}
+    esperaLogin()}
   catch(e){flash('No pude abrir la ventana: '+(e.message||e))}finally{ccAbriendo=false}}
 async function findClaudeCode(){if(S.ccChecked)return S.cc;S.ccChecked=true;S.cc=null;
   const home=S.home||await D.os.homedir().catch(()=>'');const cands=[];
@@ -3325,7 +3335,7 @@ async function boot(){$('#gate').classList.add('hidden');$('#app').classList.rem
   if(!cache)go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
     /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */
     if(LOCAL){const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)}});
-  if(LOCAL){updFin().catch(()=>{});checkNew();setInterval(checkNew,6*36e5);addEventListener('focus',()=>{if(S.ccBad&&!S.ccBusy&&!allBusy){S.ccBusy=true;ccState().catch(()=>{}).finally(()=>{S.ccBusy=false})}})}}
+  if(LOCAL){updFin().catch(()=>{});checkNew();setInterval(checkNew,6*36e5)}}
 /* versión nueva en el repositorio: avisa y se instala solo si la persona lo pide */
 async function checkNew(){if(!LOCAL||!__VZ.repo)return;try{const n=await __VZ.pide('nueva');S.newV=n.hay?n:null;$('#updPill').classList.toggle('hidden',!n.hay);if(n.hay){$('#updPill').textContent=`Actualizar a la versión ${n.version}`;$('#updPill').title=n.notas||''}}catch{}}
 /* Claude también puede pedir la actualización, dejando {"actualizar":true} en la carpeta queue. Siempre sale del repositorio de Vistazo */

@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.9.2
+- Arreglado: después de iniciar sesión en Claude, el cartel seguía pidiéndola hasta reiniciar la app. Ahora Vistazo lo detecta solo en segundos, desde cualquier pantalla, y muestra que está esperando. Vale también para ChatGPT y Gemini.
+
 ## 1.9.1
 - Gasta menos plan: los videos con código o texto chico se analizan con Sonnet en esfuerzo alto en lugar de Opus, y Opus queda para el repaso y las fichas. En la comparación, Sonnet con repaso encontró más que Opus sin repaso.
 

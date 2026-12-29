@@ -264,7 +264,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Un programa dice «no se pudo» | Revisar internet y que haya al menos 3 GB libres, y tocar **Reintentar lo que falta**. El motivo está en el recuadro de texto de Herramientas, y se borra con cada intento |
 | El antivirus avisa por `modelscope.cn` y `python.exe` | Pasaba hasta la versión 1.1.4: era el archivo que lee los textos en pantalla. Desde la 1.1.5 se baja de GitHub. Actualizar Vistazo |
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
-| «Falta iniciar sesión» | Ajustes > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana |
+| «Falta iniciar sesión» | Ajustes > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana. Vistazo lo detecta solo en segundos: no hace falta reiniciar (hasta la versión 1.9.1, tocar ↻ arriba a la derecha) |
 | «La ventana ya está abierta» | Seguir en esa ventana, o cerrarla y volver a tocar el botón |
 | En Mac o Linux dice «No se pudo instalar» | El motivo está en la misma línea. Si es por `sudo`, abrir una Terminal común y repetir sin `sudo`. Si falta un programa, instalarlo y repetir. No se borró nada |
 | La app no abre | Esperar un minuto y volver a abrirla. Si sigue igual, abrir el instalador de nuevo: no borra nada |

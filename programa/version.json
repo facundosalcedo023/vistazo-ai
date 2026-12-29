@@ -1,6 +1,6 @@
 {
-  "version": "1.9.1",
+  "version": "1.9.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Gasta menos de tu plan y mantiene el repaso automático de cada informe."
+  "notas": "Vistazo detecta solo cuando iniciás sesión: ya no hace falta reiniciar."
 }

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.8.1
+- La mirada rápida que elige el modelo ve hasta 16 cuadros (antes 4), evita las placas vacías y decide por el momento más exigente. Así no se le escapa un video con código o tablas en un solo tramo.
+- Si hay código, planillas o texto chico, el análisis usa Opus con esfuerzo alto.
+- Equivalencias nuevas para ChatGPT (Astra, Sol, Terra, Luna) y Gemini (Neon, Helium). Si la cuenta no tiene un modelo, usa el siguiente con más esfuerzo.
+
 ## 1.8.0
 - El modo Automático elige mejor. Las reglas de Claude salen de comparar modelos con los mismos videos: el análisis usa Sonnet con esfuerzo alto (medio si es corto y simple) y la ficha usa Opus con esfuerzo medio cuando el video enseña algo. ChatGPT y Gemini usan el equivalente de cada familia.
 - Lo que cada persona eligió a mano no cambia.

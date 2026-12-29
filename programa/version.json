@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
+  "version": "1.8.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El modo Automático elige mejor el modelo: análisis más completos y mejores fichas."
+  "notas": "El Automático mira mejor cada video antes de elegir el modelo, también con ChatGPT y Gemini."
 }

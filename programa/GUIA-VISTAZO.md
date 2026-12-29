@@ -175,7 +175,7 @@ La persona no necesita recordar comandos: puede escribir `/watch` y lo que quier
 
 ### Qué mira Claude con `/watch`
 
-Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las notas y la ficha, y abre todas las imágenes (las tiras, los momentos de cerca y los cuadros sueltos). En un video de 15 minutos pueden ser unas 170 imágenes: tarda más y gasta bastante más que leer solo el informe. Para algo rápido, la persona puede pedir «contame solo el informe» o «mirá solo de 0:00 a 0:30». Al final dice cuántas imágenes miró de cuántas.
+Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las notas, los datos medidos (cortes, ritmo, sonido, métricas y toma por toma) y la ficha, y abre todas las imágenes (las tiras, los momentos de cerca y los cuadros sueltos). En un video de 15 minutos pueden ser unas 170 imágenes: tarda más y gasta bastante más que leer solo el informe. Para algo rápido, la persona puede pedir «contame solo el informe» o «mirá solo de 0:00 a 0:30». Al final dice cuántas imágenes miró de cuántas.
 
 ### Desde Codex o Antigravity
 

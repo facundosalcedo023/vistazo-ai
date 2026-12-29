@@ -59,8 +59,10 @@ En la carpeta del video:
 | `look\*.jpg` y `look\cerca.json` | Momentos vistos de cerca |
 | `frames\*.jpg` | Fotogramas sueltos (sus tiempos, en `meta.json`) |
 
-1. Leer enteros `analysis.md`, `transcript.txt`, `frames.txt` y la ficha del video, si tiene (buscar su id con Grep en `{{RAIZ}}\Análisis\Aprendizajes`).
-2. **Abrir con Read TODAS las imágenes que vio Vistazo, sin saltear ninguna**, en este orden: las tiras `g_` (el comienzo), las de `look`, todas las `m_` y todos los cuadros de `frames`.
+Vistazo ya bajó, transcribió y midió: eso no se repite. Lo que sigue es recorrer todo ese material, igual que lo hizo el modelo que escribió el informe.
+
+1. Leer enteros `analysis.md`, `transcript.txt`, `frames.txt`, los datos medidos de `meta.json` (métricas, `rhythm` y `deep`) y la ficha del video, si tiene (buscar su id con Grep en `{{RAIZ}}\Análisis\Aprendizajes`).
+2. **Abrir con Read TODAS las imágenes que vio Vistazo, sin saltear ninguna**, en este orden: las tiras `g_` (el comienzo), las de `look`, todas las `m_`, todos los cuadros de `frames`, la miniatura y, si existe, `rea\storyboard.jpg`.
    - De a tandas de 8 a 10, en paralelo, anotando lo que se ve con sus tiempos antes de seguir con la próxima.
    - Con más de 150 cuadros sueltos (detalle Máximo): todas las tiras y 150 cuadros repartidos, y avisarlo.
    - Varios videos: de a uno, completos. Un PDF: todas las imágenes de sus páginas.

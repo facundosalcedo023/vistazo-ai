@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.7.2
+- Con `/watch`, Claude también revisa los datos medidos: cortes, ritmo, sonido, métricas, miniatura y desarme toma por toma.
+
 ## 1.7.1
 - Con `/watch`, Claude abre todas las imágenes que vio Vistazo (tiras, momentos de cerca y cuadros sueltos) y lee la ficha. Antes abría una parte. También vale para Codex y Antigravity.
 

@@ -1,6 +1,6 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Con /watch, Claude abre todas las imágenes que vio Vistazo, no solo una parte."
+  "notas": "Con /watch, Claude recorre todo lo que preparó Vistazo: imágenes, textos y datos medidos."
 }

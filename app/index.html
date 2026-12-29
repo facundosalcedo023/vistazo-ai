@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vistazo AI</title>
-<script>try{if(localStorage.getItem('watch.ov')==='true')document.documentElement.classList.add('ov')}catch(e){}</script>
-<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications", "overlay", "menu-bar"]}</script>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Inter:wght@400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -45,17 +44,9 @@ button.wkb{display:inline-flex;flex-direction:column;align-items:center;justify-
 .vc:hover .fact,.vc:has(:focus-visible) .fact,.vc.menu .fact{opacity:1}
 .hidden{display:none!important}
 /* ---------- ventana flotante transparente + intro ---------- */
-html.ov{color-scheme:normal!important;background:linear-gradient(transparent,transparent)!important;overflow:hidden;height:100%}
-html.ov body{color-scheme:light dark;position:fixed;inset:0;border-radius:16px;clip-path:inset(0 round 16px);background:transparent}
-html.ov body.ready{background:var(--bg);transition:background .35s}
-html.ov body:not(.ready)>*:not(#splash){visibility:hidden}
-html:not(.ov) .wctl{display:none}
 .ovask{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 12px 12px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--red);margin-bottom:18px}
-html.ov .top{app-region:drag;-webkit-app-region:drag}
-html.ov .top button,html.ov .top .pill,html.ov .top input{app-region:no-drag;-webkit-app-region:no-drag}
-.wctl{display:flex;gap:6px;margin-left:6px}.wctl button{width:40px;min-height:40px;padding:0;border-radius:10px;background:transparent;border-color:transparent;font-size:17px;color:var(--muted)}.wctl button:hover{background:var(--panel2);color:var(--ink)}.wctl button.x:hover{background:var(--red);color:#fff}
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}
-html:not(.ov) .splash{background:var(--bg)}
+.splash{background:var(--bg)}
 .appicon{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .halo{position:relative;width:min(34vmin,190px);aspect-ratio:1;display:grid;place-items:center;animation:boing 1.25s linear .75s infinite}
 .halo::before{content:'';position:absolute;inset:-28%;border-radius:50%;background:conic-gradient(from 0deg,#ff8a80,#e0322b,#ffb3aa,#ff5a47,#fff,#ff8a80);filter:blur(28px);opacity:0;animation:haloIn 1.5s ease-out forwards,spin 3s linear infinite}
@@ -415,7 +406,6 @@ input[type=number]{color:var(--ink);font-family:inherit;appearance:textfield;-mo
 @media(max-width:560px){.ogrid,.ogrid.two{grid-template-columns:minmax(0,1fr)}}
 /* ================= REDISEÑO: barra lateral, portada de vidrio acanalado, biblioteca sin marcos ================= */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c0e;--panel:#141519;--panel2:#1f2025;--ink:#f0eeea;--muted:#9b9ca3;--line:#2a2b30;--red:#ef4e45;--lime:#ef4e45;--soft:#2b1415;--fback:#56201d;--spring:linear(0,.055 3%,.21 7%,.62 15%,.87 21%,1.04 28%,1.105 35%,1.1 41%,1.04 52%,1.004 62%,.988 71%,.992 82%,1)}
-html.ov body{color-scheme:dark}
 body{font-size:15px;letter-spacing:-.005em}
 h1,h2,h3,.crumb,.fopen b,.pb b,.st b,.tool b,details.tx summary{font-family:Inter,system-ui,sans-serif;font-stretch:100%;text-transform:none;font-weight:700;letter-spacing:-.025em;line-height:1.15}
 button{border-radius:12px;font-weight:600}
@@ -427,7 +417,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* barra lateral */
 .app{grid-template-rows:none;grid-template-columns:228px minmax(0,1fr)}
 .side{position:relative;z-index:3;display:flex;flex-direction:column;gap:4px;padding:18px 12px 20px;min-height:0;background:radial-gradient(120% 34% at 100% 0,#26272c 0,transparent 100%),linear-gradient(#202125,#17181c 34%,#151619);border-right:1px solid #2a2b2f}
-html.ov .side{app-region:drag;-webkit-app-region:drag}html.ov .side button,html.ov .wctl button{app-region:no-drag;-webkit-app-region:no-drag}
 .side .logo{gap:11px;height:44px;padding:0 10px;font-size:16.5px;letter-spacing:-.02em}.side .logo img{width:30px;height:30px}
 .side hr{width:calc(100% - 20px);height:1px;margin:11px 10px;border:0;background:#33343a}
 .nav{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid transparent;font-size:15px;font-weight:550;letter-spacing:-.01em;text-align:left;transition:background .18s,color .18s}
@@ -436,8 +425,6 @@ html.ov .side{app-region:drag;-webkit-app-region:drag}html.ov .side button,html.
 .side .sp{flex:1}
 .side .pill{height:auto;min-height:32px;padding:0 12px;border:0;background:none;font:500 13px/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);gap:9px}.side .pill.warn{color:var(--ink)}
 .side #updPill{width:100%;height:auto;min-height:44px;padding:9px 14px;margin-bottom:8px;font-size:13.5px;line-height:1.25}
-.wctl{position:fixed;top:10px;right:12px;z-index:40;gap:2px;margin:0;padding:3px;border-radius:12px;background:rgba(16,17,20,.55);backdrop-filter:blur(14px)}.wctl button{width:34px;min-height:30px;height:30px;border-radius:9px;font-size:14px;color:#c9c8c6}
-html.ov #vVideo>.band:first-child,html.ov #vTools,html.ov #vJob,html.ov #vSetup{padding-top:58px}
 main{position:relative;background:var(--bg)}
 .band{padding-inline:32px}
 
@@ -699,7 +686,6 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
     <button class="primary hidden" id="updPill"></button>
     <div class="pill mono" id="statusPill"><i></i><span id="statusTxt">Revisando…</span></div>
   </aside>
-  <div class="wctl"><button id="wReload" title="Recargar" aria-label="Recargar">↻</button><button id="wMax" title="Pantalla completa" aria-label="Pantalla completa">▢</button><button id="wClose" class="x" title="Cerrar (sigue en la bandeja)" aria-label="Cerrar">✕</button></div>
   <main id="main">
     <!-- INICIO -->
     <section id="vHome" class="band">
@@ -711,7 +697,6 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
         <button id="pickBtn">Elegir archivo</button>
         <button class="primary" id="goBtn">Analizar</button>
       </div></div>
-      <div class="ovask hidden" id="ovAsk"><span><b>Nuevo:</b> ventana flotante con intro animada al abrir.</span><button class="primary" id="ovBtn">Activar</button></div>
 <div class="works"><span class="mono">Funciona con</span><span class="wk" title="MP4, MOV, MKV, WEBM y audio, desde tu PC con «Elegir archivo» o pegando la ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg>Archivos MP4 de tu PC</span><span class="wk" title="Videos, Shorts y transmisiones guardadas"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF0033"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>YouTube</span><span class="wk" title="Pegá el link completo del video, con ?token=… (vence en pocas horas)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path d="M13.4 2.6A9.5 9.5 0 0 1 21.4 10.6" fill="none" stroke="#D3513E" stroke-width="3" stroke-linecap="round"/><path d="M21.4 13.4A9.5 9.5 0 0 1 13.4 21.4" fill="none" stroke="#E0B467" stroke-width="3" stroke-linecap="round"/><path d="M10.6 21.4A9.5 9.5 0 0 1 2.6 13.4" fill="none" stroke="#6BB7EE" stroke-width="3" stroke-linecap="round"/><path d="M2.6 10.6A9.5 9.5 0 0 1 10.6 2.6" fill="none" stroke="#263397" stroke-width="3" stroke-linecap="round"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" fill="#263397" font-family="Archivo,Inter,sans-serif">S</text></svg>Skool</span><span class="wk" title="Pegá el link completo del video, con su token si lo tiene"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FA4616"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,Inter,sans-serif">W</text></svg>Whop</span><span class="wk" title="Videos y links cortos (vm.tiktok.com). Las publicaciones de fotos no tienen video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#111"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#25F4EE" stroke-width="2" stroke-linecap="round" transform="translate(-.7 -.5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#FE2C55" stroke-width="2" stroke-linecap="round" transform="translate(.7 .5)"/><path d="M13.2 5.5v8.9a2.6 2.6 0 1 1-2.2-2.6M13.2 5.5c.4 2 1.8 3.3 3.8 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>TikTok</span><span class="wk" title="Reels y videos. Muchos piden iniciar sesión: en Ajustes elegí Firefox en «Cuenta si el sitio la pide»"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.6" cy="8.4" r="1" fill="#fff"/></svg>Instagram</span><span class="wk" title="Pines con video, también links cortos pin.it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E60023"/><path d="M12.3 5.6c-3.6 0-5.4 2.5-5.4 4.6 0 1.3.5 2.4 1.5 2.8.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.5-.3-.4-.5-.8-.5-1.5 0-1.9 1.4-3.6 3.7-3.6 2 0 3.1 1.2 3.1 2.9 0 2.2-1 4-2.4 4-.8 0-1.4-.6-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.3 1.2 0 2.7 0 2.9 0 .1.1.1.2 0 .1-.1 1-1.3 1.3-2.4l.5-2c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.8-4.3z" fill="#fff"/></svg>Pinterest</span><span class="wk soft">y otros sitios (Loom, Vimeo…)</span><button class="wkb" id="capBtn" type="button" aria-expanded="false" aria-controls="capCard"><span>Conseguir el link del curso</span><span class="wks"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path d="M13.4 2.6A9.5 9.5 0 0 1 21.4 10.6" fill="none" stroke="#D3513E" stroke-width="3" stroke-linecap="round"/><path d="M21.4 13.4A9.5 9.5 0 0 1 13.4 21.4" fill="none" stroke="#E0B467" stroke-width="3" stroke-linecap="round"/><path d="M10.6 21.4A9.5 9.5 0 0 1 2.6 13.4" fill="none" stroke="#6BB7EE" stroke-width="3" stroke-linecap="round"/><path d="M2.6 10.6A9.5 9.5 0 0 1 10.6 2.6" fill="none" stroke="#263397" stroke-width="3" stroke-linecap="round"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="800" fill="#263397" font-family="Archivo,Inter,sans-serif">S</text></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FA4616"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,Inter,sans-serif">W</text></svg></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="optb" id="optsBtn" type="button" aria-expanded="false" aria-controls="opts"><span>Opciones de este video</span> <span class="note" id="optsSum"></span></button></div>
       <div class="cap hidden" id="capCard"><div class="capin">
         <b>Bajar un video de Skool, Whop o Vimeo</b>
@@ -907,6 +892,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
             <label class="field"><span>Idioma de subtítulos</span><input type="text" id="setSub" placeholder="auto"></label>
             <label class="field wide"><span>Segundos entre videos de YouTube</span><div class="stepr"><button type="button" data-gap="-5" aria-label="Menos segundos">−</button><input type="number" id="setYtGap" min="0" max="300" step="5"><button type="button" data-gap="5" aria-label="Más segundos">+</button></div></label>
             <div class="field wide dfb"><span>Al eliminar una carpeta</span><label class="dbk"><input type="checkbox" id="dfAsk"><span>Preguntarme qué hacer<small>Solo por los videos que no están en otra carpeta. Se guarda al tocarlo.</small></span></label><div class="hidden" id="dfQue"><select id="dfSel" aria-label="Qué hacer con los videos que están solo en esa carpeta"><option value="subir">Conservarlos en la carpeta de arriba</option><option value="borrar">Mandarlos a la Papelera</option></select></div></div>
+            <div class="field wide dfb"><span>Al abrir Vistazo</span><label class="dbk"><input type="checkbox" id="setSound"><span>Reproducir el sonido de inicio<small>Se guarda al tocarlo.</small></span></label></div>
             <label class="field"><span>Cuenta si el sitio la pide</span><select id="setCookies"><option value="">Ninguna (nunca usar una cuenta)</option><option value="file">Archivo cookies.txt (recomendado, cualquier navegador)</option><option value="firefox">Firefox</option><option value="opera-gx">Opera GX</option><option value="opera">Opera</option><option value="brave">Brave</option><option value="chrome">Chrome (suele fallar)</option><option value="edge">Edge (suele fallar)</option></select></label>
             <label class="field"><span>Cuándo usar la cuenta</span><select id="setCookieMode"><option value="error">Solo si el sitio lo pide (recomendado)</option><option value="always">Siempre</option></select></label>
             <p class="note wide" style="margin:-4px 0 14px">Por defecto la app no usa ninguna cuenta. Esto es por si YouTube o Instagram piden iniciar sesión. Cada persona pone la suya: no viaja si compartís la app.</p>
@@ -976,7 +962,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.11.2';
+const VERSION='1.11.3';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -3529,14 +3515,12 @@ const isVz=f=>/\.(vistazo|zip)$/i.test(f.name);
 $('#src').oninput=()=>autoGrowSrc();
 $('#src').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enqueue()}};
 $('#goBtn').onclick=()=>enqueue();$('#cancelBtn').onclick=cancelJob;$('#skipDeep').onclick=()=>S.job?.saltear?.();
-$('#ovBtn').onclick=async()=>{try{await D.permissions.request(['overlay','menu-bar'])}catch(e){flash(e.message||String(e))}if(await D.permissions.state('overlay').catch(()=>'')==='granted'){$('#ovAsk').classList.add('hidden');if(!await setupWindow())location.reload()}else flash('Sin ese permiso la app sigue con la ventana normal.')};
 $('#descIn').oninput=e=>{autoGrow(e.target);const same=updDescBtn();descDirty=!same;$('#descSt').textContent=same?'':'Sin guardar';$('#descSt').classList.remove('ok')};
 $('#descIn').onblur=()=>{if(descDirty)saveDesc()};$('#descIn').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveDesc()}};
 $('#descSave').onclick=()=>saveDesc();
 $('#descReset').onclick=async()=>{const m=S.cur;if(!m)return;await patchMeta(m.id,m.dir,{desc:null});fillDesc(vidOf(m.id)||m);flash('Volvió la descripción original.')};
 $('#descCopy').onclick=()=>{navigator.clipboard.writeText($('#descIn').value).then(()=>flash('Descripción copiada.')).catch(()=>{})};
-$('#wReload').onclick=()=>location.reload();$('#wMax').onclick=()=>toggleMax();$('#wClose').onclick=()=>D?.window?.hide().catch(()=>{});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ls.get('max',false)&&!popCtx&&document.documentElement.classList.contains('ov')&&!document.querySelector('.tin,#fname'))toggleMax()});
+$('#setSound').checked=!!ls.get('sound',true);$('#setSound').onchange=e=>{ls.set('sound',e.target.checked);if(e.target.checked)sfx('open')};
 $('#instBase').onclick=()=>install('base');$('#instWhisper').onclick=()=>install('whisper');$('#instRea').onclick=()=>install('rea');$('#instPdf').onclick=()=>install('pdf');$('#instOido').onclick=()=>install('oido');$('#updYt').onclick=updYt;$('#instCC').onclick=openCC;document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>ponerSkill(b.dataset.skill,true));$('#setEngine').addEventListener('change',pintaMotor);document.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>{const i=$('#setYtGap');i.value=Math.max(0,Math.min(300,(+i.value||0)+ +b.dataset.gap));S.setDirty=true});
 let capAn=null,capOn=false;const CAPSP='linear(0,.05 4%,.19 9%,.55 19%,.8 26%,.97 33%,1.05 41%,1.062 48%,1.035 58%,1.008 69%,.996 80%,1)';
 function capTog(o){const c=$('#capCard'),n=c.firstElementChild,v=o??!capOn;if(v===capOn)return;const h0=c.classList.contains('hidden')?0:c.getBoundingClientRect().height,op=h0?+getComputedStyle(n).opacity:0;capOn=v;$('#capBtn').setAttribute('aria-expanded',v);capAn?.forEach(a=>a.cancel());capAn=null;c.classList.remove('hidden');
@@ -3618,8 +3602,7 @@ async function doUpdate(){if(S.job||S.starting||toolBusy){flash('Esperá a que t
   catch(e){b.disabled=false;b.textContent='Reintentar la actualización';flash('No se pudo actualizar: '+(e.message||e));return String(e.message||e)}}
 
 /* ---------- ventana flotante, intro con rebote y sonido ---------- */
-const BASEWIN={width:1280,height:820,minWidth:900,minHeight:600};
-const OVWIN={frame:false,transparent:true,hasShadow:false,dragHeight:0,width:1280,height:820,minWidth:900,minHeight:600};
+const BASEWIN={width:1280,height:820,minWidth:900,minHeight:600,backgroundColor:'#0b0c0e'};
 let AC=null;
 function sfx(kind,vol=1){try{if(!ls.get('sound',true))return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const a=AC,t=a.currentTime,out=a.createGain();out.gain.value=vol;out.connect(a.destination);
   const tone=(f,st,dur,g,type='sine')=>{const o=a.createOscillator(),gg=a.createGain();o.type=type;o.frequency.value=f;gg.gain.setValueAtTime(0,t+st);gg.gain.linearRampToValueAtTime(g,t+st+.01);gg.gain.exponentialRampToValueAtTime(.0001,t+st+dur);o.connect(gg).connect(out);o.start(t+st);o.stop(t+st+dur+.05)};
@@ -3631,33 +3614,17 @@ function sfx(kind,vol=1){try{if(!ls.get('sound',true))return;AC=AC||new (window.
     [784,1046,1318,1568].forEach((f,i)=>tone(f,.12+i*.05,1,.06))}
   else if(kind==='boing')boing(.12);
   else if(kind==='open')[659,988,1318].forEach((f,i)=>tone(f,i*.03,.5,.07))}catch{}}
-async function pickDisplay(){try{const ds=await D.screen.getAllDisplays();let b=null;try{b=await D.window.getBounds()}catch{}
-  if(b){const cx=b.x+b.width/2,cy=b.y+b.height/2;const d=ds.find(d=>cx>=d.bounds.x&&cx<d.bounds.x+d.bounds.width&&cy>=d.bounds.y&&cy<d.bounds.y+d.bounds.height);if(d)return d}return ds[0]}catch{return null}}
-async function winOpts(){const o={...OVWIN};if(ls.get('max',false)){const d=await pickDisplay();if(d){o.width=d.workArea.width;o.height=d.workArea.height}}return o}
-async function setupWindow(){/* devuelve true si la ventana se va a recargar */
-  const fa=await D.permissions.state('full-access').catch(()=>''),ov=await D.permissions.state('overlay').catch(()=>'');
-  const useOv=fa==='granted'&&ov==='granted';
-  if(useOv!==!!ls.get('ov',false))ls.set('ov',useOv);
-  document.documentElement.classList.toggle('ov',useOv);
-  try{const r=await D.window.setOptions(useOv?await winOpts():BASEWIN);if(r?.reloading)return true}catch{}
-  if(useOv&&ls.get('max',false))D.window.place({anchor:'top_left',margin:0}).catch(()=>{});
-  S.ovAsk=fa==='granted'&&ov==='prompt';
-  if(useOv&&!ls.get('centered',false)){ls.set('centered',true);D.window.place({anchor:'center'}).catch(()=>{})}
-  return false}
-async function toggleMax(){ls.set('max',!ls.get('max',false));ls.set('skipIntro',true);try{const r=await D.window.setOptions(await winOpts());if(r?.reloading)return}catch{}location.reload()}
+async function setupWindow(){/* ventana normal de Windows: minimizar, agrandar y cerrar los pone el sistema. Devuelve true si la ventana se va a recargar */
+  ls.set('ov',false);try{const r=await D.window.setOptions(BASEWIN);if(r?.reloading)return true}catch{}return false}
 let introT0=0,introOn=false;
 function startIntro(){if(ls.get('skipIntro',false)){ls.set('skipIntro',false);document.body.classList.add('ready');return}
   introOn=true;introT0=Date.now();$('#halo').innerHTML=ICON_SVG;$('#splash').classList.remove('hidden');sfx('intro');
   $('#halo').addEventListener('animationiteration',()=>{if(introOn)sfx('boing')});
-  if(document.documentElement.classList.contains('ov'))D?.window?.setIgnoreMouseEvents(true,{forward:true}).catch(()=>{});
   setTimeout(()=>endIntro(true),6000)}
 async function endIntro(force){if(!introOn){document.body.classList.add('ready');return}
   const wait=Math.max(0,2600-(Date.now()-introT0));if(!force&&wait)await new Promise(r=>setTimeout(r,wait));if(!introOn)return;introOn=false;
   $('#splash').classList.add('out');sfx('open');setTimeout(()=>{$('#splash').classList.add('hidden');$('#splash').classList.remove('out')},450);
-  document.body.classList.add('ready');D?.window?.setIgnoreMouseEvents(false).catch(()=>{})}
-async function setupTray(){try{if(await D.permissions.state('menu-bar')!=='granted')return;const png=await iconPng();
-  const set=()=>D.tray.set({icon:png,iconIsTemplate:false,toolTip:'Vistazo AI',menu:[{label:'Abrir Vistazo AI',click:()=>D.window.show()},{type:'separator'},{label:'Sonido al abrir',type:'checkbox',checked:!!ls.get('sound',true),click:()=>{ls.set('sound',!ls.get('sound',true));set()}}]}).catch(()=>{});
-  await set()}catch{}}
+  document.body.classList.add('ready')}
 (async()=>{
   try{D=await claude.use('desktop')}catch{D=null}
   try{const raw=await claude.use('sample');sample=raw?conModelo(raw):null}catch{sample=null}
@@ -3669,12 +3636,12 @@ async function setupTray(){try{if(await D.permissions.state('menu-bar')!=='grant
   if(await setupWindow())return;
   startIntro();
   const st=await D.permissions.state('full-access').catch(()=>'unavailable');
-  if(st==='granted'){setupTray();boot().finally(()=>{endIntro();if(S.ovAsk)$('#ovAsk').classList.remove('hidden')});return}
+  if(st==='granted'){boot().finally(()=>endIntro());return}
   endIntro(true);
   gt.textContent=st==='denied'?'La app necesita acceso a tu PC para bajar videos y guardar el historial. Lo desactivaste: tocá el botón para volver a darlo.':'La app necesita acceso a tu PC para ejecutar yt-dlp y ffmpeg y guardar todo en tu carpeta. Tocá el botón para darlo.';
   gb.textContent=st==='denied'?'Abrir permisos':'Dar acceso a la PC';gb.classList.remove('hidden');
-  gb.onclick=async()=>{try{if(st==='denied'){await D.permissions.manage()}else await D.permissions.request(['full-access','notifications','overlay','menu-bar'])}catch(e){flash(e.message||String(e))}
-    const s2=await D.permissions.state('full-access').catch(()=>'');if(s2==='granted'){if(await setupWindow())return;setupTray();boot()}else gt.textContent='Sin ese acceso la app no puede trabajar. Podés darlo cuando quieras con el botón.'};
+  gb.onclick=async()=>{try{if(st==='denied'){await D.permissions.manage()}else await D.permissions.request(['full-access','notifications'])}catch(e){flash(e.message||String(e))}
+    const s2=await D.permissions.state('full-access').catch(()=>'');if(s2==='granted'){if(await setupWindow())return;boot()}else gt.textContent='Sin ese acceso la app no puede trabajar. Podés darlo cuando quieras con el botón.'};
 })();
 }
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.11.2",
+  "version": "1.11.3",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Los videos pedidos desde Claude ya no se pierden al pausar o cerrar Vistazo, y cuando algo va a la Papelera, te avisa."

@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.11.3
+- El sonido de inicio se puede apagar en Ajustes.
+
 ## 1.11.2
 - Arreglado: un video pedido desde Claude se perdía si se pausaba la cola o se cerraba Vistazo a mitad del análisis. Ahora vuelve solo a la cola, y ningún pedido queda sin respuesta.
 - Si el informe ya estaba escrito al pausar o cerrar, se guarda en vez de empezar de nuevo.

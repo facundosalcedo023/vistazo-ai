@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Vistazo elige solo el mejor modelo y esfuerzo para cada video."
+  "notas": "Ahora también podés analizar con ChatGPT o Gemini, con el plan que ya tenés."
 }

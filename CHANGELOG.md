@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.6.0
+- Se puede analizar con ChatGPT (con Codex) o con Gemini (con Antigravity, en prueba), usando el plan de cada persona. No hace falta clave ni tener Claude. Se elige en Ajustes > Motor.
+- Codex y Antigravity pueden ver los videos guardados y pedir análisis nuevos: Ajustes > Tus videos desde otros programas.
+
 ## 1.5.0
 - Modo Automático, activado por defecto: Vistazo mira de qué se trata cada video y elige el modelo y el esfuerzo para el análisis y para la ficha. Muestra cuál eligió y por qué.
 

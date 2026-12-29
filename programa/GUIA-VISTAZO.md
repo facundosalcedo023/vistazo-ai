@@ -15,7 +15,7 @@ Claude lee este archivo entero la primera vez que se usa `/watch` en una sesión
 
 ## 2. Qué es
 
-Vistazo AI es un programa que corre en la computadora de la persona. Baja un video, lo desarma y le da a Claude lo necesario para mirarlo. Los análisis usan el Claude Code y el plan de esa persona; no hace falta una clave.
+Vistazo AI es un programa que corre en la computadora de la persona. Baja un video, lo desarma y le da a Claude lo necesario para mirarlo. Los análisis usan el Claude Code y el plan de esa persona, o el de ChatGPT o Google si elige otro motor (sección 5); no hace falta una clave.
 
 Para qué se usa: estudiar referentes, aprender un estilo de edición o animación, convertir cursos y charlas en apuntes, leer PDF, revisar videos propios antes de publicarlos y compartir análisis con otros.
 
@@ -85,7 +85,8 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 | Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Automático |
 | Modelo de las fichas | Quién resume lo que enseña cada video. Por defecto, Automático |
 | Esfuerzo (uno para cada modelo) | Cuánto piensa antes de responder: Recomendado, Bajo, Medio, Alto, Muy alto o Máximo. Más esfuerzo tarda y gasta más. Cada modelo muestra solo los niveles que acepta |
-| Motor | Claude mira los cuadros. Gemini es opcional y necesita una clave de la persona |
+| Motor | Quién analiza: Claude, ChatGPT (con Codex), Gemini (con Antigravity, en prueba) o Gemini con clave, que mira el video completo |
+| Modelo y esfuerzo de ChatGPT o Gemini | Solo aparecen con esos motores. Vacío usa el modelo que ese programa tenga por defecto |
 | Detalle | Solo transcripción · Eficiente (hasta 50 cuadros) · Equilibrado (hasta 100) · Máximo (sin tope, gasta mucho) |
 | Resolución | 512 alcanza casi siempre. 1024 para leer texto chico o código |
 | Si no hay subtítulos | Whisper en la computadora. Groq y OpenAI necesitan clave |
@@ -118,6 +119,23 @@ Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que
 **Si lo elige la persona:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
 
 Para gastar menos del plan: modelo Sonnet o Haiku, detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
+
+### Usar ChatGPT o Gemini en lugar de Claude
+
+Vistazo abre el programa oficial de cada empresa en la computadora, con la sesión de la persona. No hace falta clave ni tener Claude.
+
+| Motor | Programa | Qué gasta |
+|---|---|---|
+| ChatGPT | Codex, de OpenAI | El uso de Codex del plan de ChatGPT |
+| Gemini | Antigravity, de Google | El uso de Antigravity de la cuenta de Google |
+
+1. Ajustes > **Motor** > elegir el motor > **Guardar ajustes**. La primera vez también se puede tocar **Usar ChatGPT** o **Usar Gemini** en el cartel de lo que falta.
+2. Tocar **Instalar Codex** o **Instalar Antigravity**. Se abre una ventana que instala el programa oficial y pide iniciar sesión en el navegador. Si ya está instalado, solo pide la sesión.
+3. Volver a Vistazo. Informe, chat, segunda mirada y fichas salen con ese motor.
+
+- Con estos motores no hay elección automática de modelo: se usa el del programa, y el esfuerzo cambia según el video. Las dos cosas se pueden fijar en Ajustes.
+- Claude es el motor más probado. Antigravity está en prueba: si un informe sale raro o incompleto, tocar **Volver a analizar** o cambiar de motor.
+- Cada persona usa su propia cuenta. No se comparte la sesión con otras. Si el programa pide aceptar condiciones, las lee y acepta la persona.
 
 ## 6. Pedirle cosas a la app desde Claude Code
 
@@ -152,6 +170,17 @@ La persona no necesita recordar comandos: puede escribir `/watch` y lo que quier
 **Al explicarlas:** no copiar la tabla entera. Dar las 4 o 5 que le sirven a esa persona, cada una con un ejemplo para copiar.
 
 **Desde la app o desde `/watch`:** la app conviene para pegar links, ordenar carpetas y leer informes. `/watch`, para que Claude mire las imágenes, compare varios videos o use lo aprendido en otra tarea. Los dos usan la misma biblioteca.
+
+### Desde Codex o Antigravity
+
+Los dos pueden ver los videos guardados y pedir análisis nuevos, porque corren en la misma computadora. No depende del motor elegido.
+
+1. Ajustes > **Tus videos desde otros programas** > **Conectar con Codex** o **Conectar con Antigravity**. Instala el comando `watch` en `.agents/skills` (Codex) o `.gemini/config/skills` (Antigravity), dentro de la carpeta de usuario.
+2. Abrir una sesión nueva en ese programa.
+3. En Codex, escribir `$watch` y el pedido; en Antigravity, `/watch` y el pedido. También se puede pedir sin comando: «mirá tal video de Vistazo».
+4. Si el programa pide permiso para leer la carpeta de Vistazo o escribir en `Videos/queue`, aceptarlo. Para no repetirlo, abrir el programa dentro de la carpeta de Vistazo.
+
+Para mirar videos guardados, Vistazo puede estar cerrado. Para analizar uno nuevo, tiene que estar abierto.
 
 ### Cómo se manda un pedido
 
@@ -252,7 +281,10 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 ### Análisis
 | Qué pasa | Qué hacer |
 |---|---|
-| «Llegaste a un límite de uso de Claude» | Esperar a que se renueve el plan y tocar **Reintentar** |
+| «Llegaste a un límite de uso de Claude» (o de ChatGPT o Gemini) | Esperar a que se renueve el plan y tocar **Reintentar**, o elegir otro motor en Ajustes |
+| «No encontré Codex» o «No encontré Antigravity» | Ajustes > **Instalar**. Si se acaba de instalar, tocar **Iniciar sesión** para que Vistazo lo encuentre |
+| «Codex no tiene la sesión iniciada» (o Antigravity) | Ajustes > **Iniciar sesión** en ese programa |
+| Codex o Antigravity no reconoce `watch` | Tocar **Conectar** de nuevo en Ajustes y abrir una sesión nueva |
 | «Claude Code no pudo usar el modelo elegido» | Su plan o su versión no lo tienen. Elegir otro en Ajustes, o actualizar Claude Code con `claude update` |
 | «Claude Code no tiene la sesión iniciada» | Ajustes > **Iniciar sesión en Claude Code** |
 | «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en Ajustes si dice que no arranca |
@@ -283,7 +315,7 @@ Si nada de esto alcanza: contar el mensaje exacto y qué se probó, y sugerir ab
 ## 9. Lo que no hace
 
 - Claude no escucha el audio: el sonido le llega medido y por escrito, y puede tener errores.
-- No analiza con ChatGPT. Para usar otra inteligencia artificial, **Ver archivos** abre la carpeta del video y la persona sube lo que quiera.
+- No analiza con otras inteligencias artificiales que Claude, ChatGPT y Gemini. Para usar otra, **Ver archivos** abre la carpeta del video y la persona sube lo que quiera.
 - No baja videos con protección anticopia ni cursos a los que la persona no tiene acceso.
 - No edita ni publica videos.
 - `/watch` no funciona en el chat de la web ni en el celular. En un proyecto, ver la sección 6.

@@ -58,8 +58,16 @@ Exportá un video o una carpeta completa en un solo archivo. La otra persona lo 
 | **Compartir** | Exportar e importar videos o carpetas completas |
 | **Claude Code** | Comando `/watch` para pedirle a Claude que mire un video, nuevo o guardado |
 
-### ¿Y con ChatGPT u otra inteligencia artificial?
-Los análisis los hace Claude. Pero todo queda en carpetas comunes de tu PC: con **Ver archivos** abrís la de cada video y podés subir el informe, la transcripción y los cuadros a la herramienta que uses.
+### ¿Y si no uso Claude?
+Por defecto analiza Claude, pero podés elegir otro en **Ajustes > Motor**, con el plan que ya pagás y sin claves:
+
+| Motor | Qué usa | Estado |
+|---|---|---|
+| **Claude** | Tu plan de Claude, con Claude Code | Recomendado |
+| **ChatGPT** | Tu plan de ChatGPT, con Codex | Nuevo |
+| **Gemini** | Tu cuenta de Google (por ejemplo, Google AI Pro), con Antigravity | En prueba |
+
+Codex y Antigravity también pueden **ver tus videos guardados** y pedir análisis nuevos: en **Ajustes > Tus videos desde otros programas**, tocá **Conectar con Codex** o **Conectar con Antigravity**.
 
 ## Cómo instalarlo
 
@@ -72,7 +80,7 @@ Elegí tu sistema: **[Windows 10 u 11](#windows-10-u-11)** · **[Mac](#mac-en-pr
 3. **Abrí el instalador:** entrá a la carpeta y hacé doble clic en **Instalar Vistazo**.
 4. **Si Windows dice «Windows protegió su PC»:** tocá **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
 5. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
-6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez.
+6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez. Si no tenés Claude, tocá **Usar ChatGPT** o **Usar Gemini**.
 7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
 8. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
 
@@ -132,7 +140,7 @@ Claude te pide permiso, lo instala y te guía. En un proyecto de Claude, primero
 ## Qué necesitás
 
 - Windows 10 u 11 de 64 bits, macOS 12 o más nuevo, o un Linux de escritorio como Ubuntu, Fedora, Debian o Mint. No hace falta ser administrador.
-- Una cuenta de Claude con un plan que incluya Claude Code. Los análisis usan tu plan.
+- Una cuenta de Claude con un plan que incluya Claude Code. Los análisis usan tu plan. Si no tenés, sirve una cuenta de ChatGPT con Codex o una de Google con Antigravity (en prueba).
 - Unos 6 GB libres, más lo que pesen tus videos.
 
 ## Dónde queda cada cosa

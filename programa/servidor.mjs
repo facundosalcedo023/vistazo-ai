@@ -34,12 +34,13 @@ function traducir(cmd,args){if(WIN)return [cmd,args];const U=path.join(AQUI,'uni
     if(f==='install.ps1')return ['/bin/bash',[path.join(U,'herramientas.sh'),va('-T'),va('-What')]];
     if(f==='rea-run.ps1')return ['/bin/bash',[path.join(U,'rea.sh'),va('-T'),va('-Video'),va('-Out')]];
     if(f==='claude-code-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh')]];
+    if(f==='codex-abrir.ps1'||f==='agy-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh'),f.split('-')[0]]];
     if(/shell:Downloads/.test(args.join(' ')))return ['/bin/sh',['-c','d="$(xdg-user-dir DOWNLOAD 2>/dev/null)"; [ -n "$d" ] && [ "$d" != "$HOME" ] || d=""; for x in "$d" "$HOME/Downloads" "$HOME/Descargas"; do [ -n "$x" ] && [ -d "$x" ] && { d="$x"; break; }; done; printf "%s\\n" "$d"']];
     throw new Error('ENOTSUP: eso solo existe en Windows')}
   return [cmd,args]}
 /* corre un programa y manda lo que escribe, línea por línea de JSON */
-function correr(res,{id,cmd,args,cwd}){res.writeHead(200,{'content-type':'application/x-ndjson; charset=utf-8','cache-control':'no-store'});let p;const di=o=>{if(!res.writableEnded)res.write(JSON.stringify(o)+'\n')};let fin=false;const cerrar=o=>{if(fin)return;fin=true;vivos.delete(id);di(o);res.end()};
-  try{const [c,a]=traducir(String(cmd),(args||[]).map(String));p=spawn(c,a,{cwd:cwd?casa(cwd):undefined,windowsHide:true,detached:!WIN,stdio:['ignore','pipe','pipe']})}catch(e){cerrar({x:e.message});return}
+function correr(res,{id,cmd,args,cwd,entrada}){res.writeHead(200,{'content-type':'application/x-ndjson; charset=utf-8','cache-control':'no-store'});let p;const di=o=>{if(!res.writableEnded)res.write(JSON.stringify(o)+'\n')};let fin=false;const cerrar=o=>{if(fin)return;fin=true;vivos.delete(id);di(o);res.end()};
+  try{const [c,a]=traducir(String(cmd),(args||[]).map(String));p=spawn(c,a,{cwd:cwd?casa(cwd):undefined,windowsHide:true,detached:!WIN,stdio:[entrada!=null?'pipe':'ignore','pipe','pipe']});if(entrada!=null){p.stdin.on('error',()=>{});p.stdin.end(String(entrada))}}catch(e){cerrar({x:e.message});return}
   vivos.set(id,p);const so=new TextDecoder(),se=new TextDecoder();p.stdout.on('data',b=>di({o:so.decode(b,{stream:true})}));p.stderr.on('data',b=>di({e:se.decode(b,{stream:true})}));p.on('error',e=>cerrar({x:e.message}));p.on('close',(c,s)=>cerrar({c,s}));res.on('close',()=>{if(!fin){fin=true;vivos.delete(id);matar(p)}})}
 const ps=(script,env)=>new Promise(ok=>{const p=spawn('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command',script],{env:{...process.env,...env},windowsHide:true,stdio:['ignore','ignore','pipe']});let e='';p.stderr.on('data',b=>e+=b);p.on('error',x=>ok(x.message));p.on('close',c=>ok(c===0?'':e||'código '+c))});
 const corre=(c,a)=>new Promise(ok=>{const p=spawn(c,a,{stdio:['ignore','ignore','pipe']});let e='';p.stderr.on('data',b=>e+=b);p.on('error',x=>ok(x.message));p.on('close',c=>ok(c===0?'':e||'código '+c))});
@@ -96,7 +97,7 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
   if(u.pathname==='/api/ping')return json(res,{app:APP});
   if(h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])){res.writeHead(403);return res.end()}
   try{
-    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',repo:REPO,ajustes:leer(AJUSTES)};
+    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',repo:REPO,ajustes:leer(AJUSTES)};
       t=t.replace(/<head[^>]*>/i,m=>m+`<link rel="icon" href="/icono.png"><script>window.__VZ=${JSON.stringify(d).replace(/</g,'\\u003c')}</script><script src="/puente.js"></script>`);res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP,'x-content-type-options':'nosniff','referrer-policy':'no-referrer','cross-origin-resource-policy':'same-origin'});return res.end(t)}
     if(req.method==='GET'&&(u.pathname==='/puente.js'||u.pathname==='/icono.png')){const j=u.pathname==='/puente.js';res.writeHead(200,{'content-type':j?'text/javascript; charset=utf-8':'image/png','cache-control':'no-store','cross-origin-resource-policy':'same-origin'});return res.end(await fsp.readFile(path.join(AQUI,j?'puente.js':'vistazo.png')))}
     if((h['x-vistazo']||u.searchParams.get('t'))!==TOKEN){res.writeHead(403);return res.end()}

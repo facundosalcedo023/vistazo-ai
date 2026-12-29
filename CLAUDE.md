@@ -45,7 +45,7 @@ El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala:
 ## Después de instalar
 
 1. Esperar a que la app termine de bajar los programas.
-2. Iniciar sesión en Claude en la ventana que se abre. Es una sola vez y necesita un plan que incluya Claude Code. Eso lo hace la persona: no le pidas contraseñas ni códigos.
+2. Iniciar sesión en Claude en la ventana que se abre. Es una sola vez y necesita un plan que incluya Claude Code. Si no tiene Claude, puede tocar **Usar ChatGPT** o **Usar Gemini** y usar ese plan. Eso lo hace la persona: no le pidas contraseñas ni códigos.
 3. Tocar **Entrar a la aplicación**.
 4. En Claude Code, abrir una sesión nueva para que aparezca `/watch`.
 

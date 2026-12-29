@@ -92,6 +92,8 @@ async function actualizar(){const n=await nueva();if(!n.hay)throw new Error('Ya 
 /* ---------- servidor ---------- */
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 let abiertas=0,ultima=Date.now();
+/* un fallo suelto (un programa que se corta, una conexión que se pierde) no tiene que cerrar Vistazo en medio de un análisis */
+for(const k of ['uncaughtException','unhandledRejection'])process.on(k,e=>log(k,e?.stack||e));
 const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x'),h=req.headers;
   if(h.host!==`127.0.0.1:${puerto}`){res.writeHead(403);return res.end()}
   if(u.pathname==='/api/ping')return json(res,{app:APP});

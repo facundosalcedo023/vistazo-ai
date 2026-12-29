@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.9.8
+- Arreglado: si Vistazo se abría dos veces, la segunda ventana cortaba el video que analizaba la primera («Se cortó: la app se cerró o se recargó…»). Ahora trabaja una sola: la otra avisa y espera.
+- Si se cierra la ventana en medio de un análisis, pregunta antes.
+- Un fallo suelto del motor ya no cierra Vistazo.
+
 ## 1.9.7
 - Símbolos nuevos para las carpetas, con buscador y dos estilos para elegir en el botón «Estilos»: Solar, en dos tonos (126), y MingCute, rellenos (150, con logos de redes).
 

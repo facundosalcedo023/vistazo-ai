@@ -299,6 +299,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |
 | El informe no habla del movimiento | Si `log.txt` dice «Una parte del movimiento no se pudo mirar», actualizar Vistazo y tocar **Volver a analizar** |
 | Tarda mucho | Es normal en videos largos: van de a uno. La primera vez, el desarme baja sus modelos |
+| «Se cortó: la app se cerró o se recargó…» | Vistazo se cerró, o se abrió dos veces (hasta la versión 1.9.7, la segunda ventana cortaba a la primera). Actualizar, usar una sola ventana y tocar **Volver a analizar**. La ventana se puede minimizar, pero no cerrar, hasta que termine |
 | Parece trabado en 40 %, en «Desarmando el video toma por toma» | Ese paso muestra cuánto lleva y cuánto puede tardar como mucho (hasta 15 minutos). Si se pasa, se corta solo y el análisis sigue. Se puede tocar **Saltear este paso**: es un dato extra. Hasta la versión 1.9.2 podía tardar media hora sin avisar: conviene actualizar |
 | PDF protegido con contraseña | No se puede leer: hace falta una copia sin contraseña |
 | Quedó en `error` | Leer el motivo y tocar **Reintentar** |

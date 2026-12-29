@@ -1,6 +1,6 @@
 {
-  "version": "1.9.7",
+  "version": "1.9.8",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Símbolos para las carpetas, en dos estilos, y color al azar en las nuevas. Los videos se ven directo en el reproductor, también mientras se analiza otro, y el análisis ya no se traba en 40 %."
+  "notas": "Los análisis ya no se cortan si Vistazo se abre dos veces, y pregunta antes de cerrarse en medio de uno. Además: símbolos y colores para las carpetas."
 }

@@ -1403,7 +1403,7 @@ async function loadLib(){const lib=[],ids=new Set();await loadFolders();
   const walk=async(dir,depth)=>{let es=[];try{es=await cupo(()=>D.fs.readdir(dir))}catch{return}
     await Promise.all(es.map(async e=>{if(!e.isDirectory)return;const d=J(dir,e.name);
       let m=null;try{m=JSON.parse(await cupo(()=>D.fs.readFile(J(d,'meta.json'),'utf8')))}catch{}
-      if(m&&m.id){m.dir=d;if(m.status==='esperando-claude'&&await D.fs.exists(J(d,'analysis.md'))){m.status='listo';m.analyzedAt=Date.now();await saveMeta(d,m)}else if(m.status==='procesando'&&S.job?.id!==m.id&&!S.ranIds?.has(m.id)){m.status='error';m.error='Se cortó: la app se cerró o se recargó mientras lo analizaba. Tocá «Volver a analizar» (usa los fotogramas y la transcripción que ya tiene).';await saveMeta(d,m)}if(!ids.has(m.id)){ids.add(m.id);lib.push(m)}}
+      if(m&&m.id){m.dir=d;if(m.status==='esperando-claude'&&await D.fs.exists(J(d,'analysis.md'))){m.status='listo';m.analyzedAt=Date.now();await saveMeta(d,m)}else if(m.status==='procesando'&&S.job?.id!==m.id&&!S.ranIds?.has(m.id)){m.status='error';m.error='Se cortó: Vistazo se cerró o se recargó mientras lo analizaba. Tocá «Volver a analizar» y dejá la ventana abierta hasta que termine (la podés minimizar).';await saveMeta(d,m)}if(!ids.has(m.id)){ids.add(m.id);lib.push(m)}}
       else if(depth<12)await walk(d,depth+1)}))};
   try{await D.fs.mkdir(VD(),{recursive:true});await walk(VD(),0)}catch(e){flash('No pude leer la carpeta: '+(e.message||e))}
   lib.sort((a,b)=>b.createdAt-a.createdAt);S.lib=lib;S.libFresh=true;if(S.cur){const c=lib.find(x=>x.id===S.cur.id);if(c)S.cur=c}renderLib();
@@ -3369,7 +3369,16 @@ async function askBase(){go('setup');const home=await D.os.homedir().catch(()=>'
   return new Promise(res=>{$('#setupBtn').onclick=async()=>{const p=$('#setupPath').value.trim().replace(/^"+|"+$/g,'').replace(/[\\/]+$/,'');
     if(!/^([a-zA-Z]:\\|\\\\|~)/.test(p)){$('#setupNote').textContent='Escribí una ruta completa, por ejemplo D:\\Vistazo.';return}
     try{await D.fs.mkdir(J(p,'videos'),{recursive:true});res(p)}catch(e){$('#setupNote').textContent='No pude usar esa carpeta: '+(e.message||e)}}})}
-async function boot(){$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');renderSteps();
+/* una sola ventana trabaja a la vez: si hay otra abierta, esta espera y se activa sola cuando la otra se cierra. Si no, la segunda daría por cortado el video que analiza la primera */
+async function unaSola(){const L=navigator.locks;if(!L?.request)return;let ok;const tengo=new Promise(r=>ok=r);
+  try{L.request('vistazo-ai',()=>{ok(true);return new Promise(()=>{})}).catch(()=>ok(true))}catch{return}
+  if(await Promise.race([tengo,sleep(1500)]))return;
+  const d=document.createElement('div');d.id='otraV';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:14px;padding:32px;text-align:center;background:#111214;color:#f3f3f4';
+  d.innerHTML='<b style="font-size:28px;line-height:1.2">Vistazo ya está abierto en otra ventana</b><span style="font-size:17px;line-height:1.5;max-width:520px;color:#c3c4c9">Seguí en esa: ahí continúan tus análisis. Esta la podés cerrar. Si cerrás la otra, esta se activa sola.</span>';
+  document.body.append(d);await tengo;d.remove()}
+/* en la versión instalada, cerrar la ventana corta el análisis: el navegador pregunta antes */
+if(window.__VZ)addEventListener('beforeunload',e=>{if(S.job||S.starting){e.preventDefault();e.returnValue=''}});
+async function boot(){await unaSola();$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');renderSteps();
   let base=ls.get('base','');if(!base){base=await askBase();ls.set('base',base)}
   S.base=base;try{await D.fs.mkdir(J(base,'videos'),{recursive:true})}catch(e){flash('No pude crear '+base+': '+(e.message||e))}
   S.home=await D.os.homedir().catch(()=>'');await loadKeys();await loadFolders();

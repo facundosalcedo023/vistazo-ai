@@ -1,5 +1,9 @@
 # Cambios
 
+## Sin publicar
+- En Windows, Vistazo sigue en segundo plano al cerrar la ventana con la X, con un ícono junto al reloj. Un clic lo muestra; clic derecho > «Salir de Vistazo» lo cierra del todo.
+- Abrir Vistazo cuando ya está abierto muestra la ventana que había, en vez de abrir una segunda. Si había quedado fuera de la pantalla, vuelve a la vista.
+
 ## 1.13.0
 
 - En Ajustes hay una tarjeta nueva, «Tus videos y el programa»: guardar una copia de todos los videos, carpetas y fichas, recuperarla y desinstalar Vistazo.

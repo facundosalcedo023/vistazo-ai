@@ -108,12 +108,14 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
   if(h.host!==`127.0.0.1:${puerto}`){res.writeHead(403);return res.end()}
   if(u.pathname==='/api/ping')return json(res,{app:APP});
   if(h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])){res.writeHead(403);return res.end()}
+  /* otro Vistazo que se quiso abrir: en vez de una segunda ventana, se muestra la que ya está. No lleva clave porque solo hace eso */
+  if(req.method==='POST'&&u.pathname==='/api/mostrar')return json(res,{ok:mostrar()});
   try{
-    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES),desinstalar:existe(PIDE_QUITAR)||undefined};if(d.desinstalar)fs.rmSync(PIDE_QUITAR,{force:true});
+    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES),desinstalar:existe(PIDE_QUITAR)||undefined,oculta:naceOculta||undefined};naceOculta=false;if(d.desinstalar)fs.rmSync(PIDE_QUITAR,{force:true});
       t=t.replace(/<head[^>]*>/i,m=>m+`<link rel="icon" href="/icono.png"><script>window.__VZ=${JSON.stringify(d).replace(/</g,'\\u003c')}</script><script src="/puente.js"></script>`);res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP,'x-content-type-options':'nosniff','referrer-policy':'no-referrer','cross-origin-resource-policy':'same-origin'});return res.end(t)}
     if(req.method==='GET'&&(u.pathname==='/puente.js'||u.pathname==='/icono.png')){const j=u.pathname==='/puente.js';res.writeHead(200,{'content-type':j?'text/javascript; charset=utf-8':'image/png','cache-control':'no-store','cross-origin-resource-policy':'same-origin'});return res.end(await fsp.readFile(path.join(AQUI,j?'puente.js':'vistazo.png')))}
     if((h['x-vistazo']||u.searchParams.get('t'))!==TOKEN){res.writeHead(403);return res.end()}
-    if(u.pathname==='/api/vivo'){res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store'});res.write(': ok\n\n');abiertas++;const i=setInterval(()=>res.write(': .\n\n'),20000);res.on('close',()=>{clearInterval(i);abiertas--;ultima=Date.now()});return}
+    if(u.pathname==='/api/vivo'){res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store'});res.write(': ok\n\n');abiertas++;vista=true;intentos=0;paginas.add(res);const i=setInterval(()=>res.write(': .\n\n'),20000);res.on('close',()=>{clearInterval(i);paginas.delete(res);abiertas--;ultima=Date.now()});return}
     if(req.method!=='POST'){res.writeHead(404);return res.end()}
     const q=u.pathname.slice(5),arch=()=>casa(decodeURIComponent(h['x-ruta']||''));
     if(cerrando&&/^(fs\/(escribir|agregar|mkdir|rename|copyFile|rm)|ajustes|correr|claude)$/.test(q))throw new Error('Vistazo se está desinstalando.');
@@ -130,13 +132,34 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
     const [g,f]=q.split('/'),T=g==='fs'?FS:g==='shell'?SHELL:null;if(!T||!Object.hasOwn(T,f)){res.writeHead(404);return res.end()}return json(res,{r:(await T[f](a))??null})
   }catch(e){const c=e.code&&!String(e.message).startsWith(e.code)?e.code+': ':'';if(!res.headersSent)json(res,{x:c+(e.message||e)},500);else res.end()}});
 srv.requestTimeout=0;srv.headersTimeout=60000;srv.timeout=0;
-function ventana(){const u=`http://127.0.0.1:${puerto}/`;if(process.env.VISTAZO_SIN_VENTANA)return;const E=process.env,c=[];for(const b of [E['ProgramFiles(x86)'],E.ProgramFiles,E.LOCALAPPDATA].filter(Boolean))for(const n of ['Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe','BraveSoftware\\Brave-Browser\\Application\\brave.exe'])c.push(path.join(b,n));
+function navegador(){const E=process.env,c=[];for(const b of [E['ProgramFiles(x86)'],E.ProgramFiles,E.LOCALAPPDATA].filter(Boolean))for(const n of ['Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe','BraveSoftware\\Brave-Browser\\Application\\brave.exe'])c.push(path.join(b,n));
   if(MAC)for(const b of ['/Applications',path.join(os.homedir(),'Applications')])for(const n of ['Google Chrome','Microsoft Edge','Brave Browser','Chromium','Vivaldi'])c.push(path.join(b,n+'.app','Contents','MacOS',n));
   else if(!WIN)for(const n of ['google-chrome-stable','google-chrome','chromium','chromium-browser','microsoft-edge-stable','microsoft-edge','brave-browser','vivaldi'])for(const b of [...String(E.PATH||'').split(':').filter(Boolean),'/usr/bin','/snap/bin'])c.push(path.join(b,n));
-  const x=c.find(f=>fs.existsSync(f));if(!x){SHELL.abrirUrl({u}).catch(e=>log(e.message));return}
-  spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
+  return c.find(f=>fs.existsSync(f))}
+function ventana(oculta=false){const u=`http://127.0.0.1:${puerto}/`;if(process.env.VISTAZO_SIN_VENTANA)return;lanzada=Date.now();vista=false;naceOculta=oculta;const x=navegador();if(!x){SHELL.abrirUrl({u}).catch(e=>log(e.message));return}
+  spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860',...(oculta?['--window-position=-32000,-32000']:[]),'--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
+/* ---------- segundo plano (Windows): ícono junto al reloj ----------
+   Los análisis corren dentro de la ventana, así que para seguir trabajando tiene que existir una. Al cerrarla con la X se abre otra escondida, y el ícono la muestra.
+   bandeja.ps1 maneja el ícono y las ventanas; se hablan con una palabra por línea. Sin ícono, todo funciona como antes: al cerrar la ventana, Vistazo se cierra. */
+let icono=null,listo=false,saliendo=false,intentos=0,vista=false,lanzada=Date.now(),naceOculta=false;const paginas=new Set();
+const dile=t=>{if(!icono)return false;try{icono.stdin.write(t+'\n');return true}catch{return false}};
+function mostrar(){if(!listo||saliendo||cerrando)return false;if(existe(PIDE_QUITAR)&&paginas.size){fs.rmSync(PIDE_QUITAR,{force:true});for(const p of paginas)p.write('event: quitar\ndata: 1\n\n')}return dile('mostrar')}
+function salir(){if(saliendo)return;saliendo=true;const fin=()=>{for(const p of vivos.values())matar(p);log('cerrado desde el ícono');setTimeout(()=>process.exit(0),300)};if(!dile('fin'))return fin();icono.on('close',fin);setTimeout(fin,8000)}
+function ponerIcono(){const f=path.join(AQUI,'bandeja.ps1');if(!WIN||process.env.VISTAZO_SIN_VENTANA||!existe(f)||!navegador())return;
+  let p,b='';try{p=spawn('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-STA','-WindowStyle','Hidden','-File',f,'-Raiz',RAIZ,'-Motor',String(process.pid)],{cwd:os.tmpdir(),windowsHide:true,stdio:['pipe','pipe','pipe']})}catch(e){log('icono',e.message);return}
+  icono=p;p.stdin.on('error',()=>{});p.stderr.on('data',d=>log('icono',String(d).trim().slice(0,400)));p.on('error',e=>log('icono',e.message));p.on('close',()=>{if(icono===p&&!saliendo){icono=null;listo=false;ultima=Date.now();log('icono cerrado')}});
+  p.stdout.on('data',d=>{b+=d;const l=b.split(/\r?\n/);b=l.pop();for(const x of l){
+    if(x==='listo')listo=true;
+    else if(x==='abrir'){if(!saliendo&&!cerrando){ventana();dile('aparece')}}
+    else if(x==='cerrada'){if(!abiertas&&!saliendo&&!cerrando&&intentos<3){intentos++;ventana(true);dile('ocultar')}}
+    else if(x==='salir'){if(vivos.size)dile('preguntar');else salir()}
+    else if(x==='salir ya')salir()}})}
+/* la ventana se cerró: hay que preguntar si de verdad no está (al recargar la página también se corta un momento) */
+function mirarVentana(){if(listo&&!abiertas&&!saliendo&&!cerrando&&intentos<3&&(vista?Date.now()-ultima>1200:Date.now()-lanzada>20000)){lanzada=Date.now();vista=false;dile('mirar')}}
 async function esVistazo(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/ping`,{signal:AbortSignal.timeout(2500)});return (await r.json()).app===APP}catch{return false}}
-srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}if(await esVistazo()){ventana();setTimeout(()=>process.exit(0),1500);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
-srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});if(!re)ventana();registrar().catch(()=>{});
-  setInterval(()=>{if(!abiertas&&Date.now()-ultima>60000){for(const p of vivos.values())matar(p);log('cerrado');process.exit(0)}},5000)});
+async function yaAbierta(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/mostrar`,{method:'POST',signal:AbortSignal.timeout(4000)});return r.ok&&(await r.json()).ok===true}catch{return false}}
+srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}if(await esVistazo()){if(!await yaAbierta())ventana();setTimeout(()=>process.exit(0),1500);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
+srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});ponerIcono();if(!re){ventana();dile('aparece')}registrar().catch(()=>{});
+  setInterval(mirarVentana,600);
+  setInterval(()=>{if(!abiertas&&Date.now()-ultima>60000&&!saliendo&&!(listo&&intentos<3)){dile('fin');for(const p of vivos.values())matar(p);log('cerrado');process.exit(0)}},5000)});
 srv.listen(puerto,'127.0.0.1');

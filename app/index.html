@@ -3611,7 +3611,7 @@ async function boot(){await unaSola();$('#gate').classList.add('hidden');$('#app
   if(!cache)go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
     /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */
     if(LOCAL){const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)}});
-  if(LOCAL){document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#updBox').classList.contains('on')&&!$('#updBox .ubs'))updCerrar()});novedades();ofreceCopia().catch(()=>{});$('#copGuardar').onclick=verGuardar;$('#copRecuperar').onclick=()=>verRecuperar();$('#desBtn').onclick=verDesinstalar;updFin().catch(()=>{});checkNew();setInterval(checkNew,6*36e5)}}
+  if(LOCAL){document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#updBox').classList.contains('on')&&!$('#updBox .ubs'))updCerrar()});novedades();ofreceCopia().catch(()=>{});$('#copGuardar').onclick=verGuardar;$('#copRecuperar').onclick=()=>verRecuperar();$('#desBtn').onclick=verDesinstalar;addEventListener('vz-quitar',()=>verDesinstalar());updFin().catch(()=>{});checkNew();setInterval(checkNew,6*36e5)}}
 /* versión nueva en el repositorio: avisa y se instala solo si la persona lo pide */
 async function checkNew(){if(!LOCAL||!__VZ.repo)return;try{const n=await __VZ.pide('nueva');S.newV=n.hay?n:null;$('#updPill').classList.toggle('hidden',!n.hay);if(n.hay){$('#updPill').textContent=`Actualizar a la versión ${n.version}`;$('#updPill').title=n.notas||'';/* se ofrece una sola vez por versión; después queda el botón */if(ls.get('updOfr','')!==n.version&&!S.job&&!S.starting&&!toolBusy&&!missing().length&&!document.querySelector('.tin,#delBox.on')){await trasIntro();if(!S.job&&!$('#updBox').classList.contains('on')){ls.set('updOfr',n.version);verUpd()}}}}catch{}}
 /* ventana de actualización */
@@ -3681,7 +3681,7 @@ function sfx(kind,vol=1){try{if(!ls.get('sound',true))return;AC=AC||new (window.
 async function setupWindow(){/* ventana normal de Windows: minimizar, agrandar y cerrar los pone el sistema. Devuelve true si la ventana se va a recargar */
   ls.set('ov',false);try{const r=await D.window.setOptions(BASEWIN);if(r?.reloading)return true}catch{}return false}
 let introT0=0,introOn=false;
-function startIntro(){if(ls.get('skipIntro',false)){ls.set('skipIntro',false);document.body.classList.add('ready');return}
+function startIntro(){if(window.__VZ?.oculta||ls.get('skipIntro',false)){ls.set('skipIntro',false);document.body.classList.add('ready');return}
   introOn=true;introT0=Date.now();$('#halo').innerHTML=ICON_SVG;$('#splash').classList.remove('hidden');sfx('intro');
   $('#halo').addEventListener('animationiteration',()=>{if(introOn)sfx('boing')});
   setTimeout(()=>endIntro(true),6000)}

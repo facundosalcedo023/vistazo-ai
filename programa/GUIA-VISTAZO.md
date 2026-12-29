@@ -204,7 +204,7 @@ Los dos pueden ver los videos guardados y pedir análisis nuevos, porque corren 
 3. En Codex, escribir `$watch` y el pedido; en Antigravity, `/watch` y el pedido. También se puede pedir sin comando: «mirá tal video de Vistazo».
 4. Si el programa pide permiso para leer la carpeta de Vistazo o escribir en `Videos/queue`, aceptarlo. Para no repetirlo, abrir el programa dentro de la carpeta de Vistazo.
 
-Para mirar videos guardados, Vistazo puede estar cerrado. Para analizar uno nuevo, tiene que estar abierto.
+Para mirar videos guardados, Vistazo puede estar cerrado. Para analizar uno nuevo, tiene que estar abierto. En Windows alcanza con que esté su ícono junto al reloj, aunque la ventana esté cerrada.
 
 ### Cómo se manda un pedido
 
@@ -315,7 +315,9 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |
 | El informe no habla del movimiento | Si `log.txt` dice «Una parte del movimiento no se pudo mirar», actualizar Vistazo y tocar **Volver a analizar** |
 | Tarda mucho | Es normal en videos largos: van de a uno. La primera vez, el desarme baja sus modelos |
-| «Se cortó: la app se cerró o se recargó…» | Vistazo se cerró, o se abrió dos veces (hasta la versión 1.9.7, la segunda ventana cortaba a la primera). Actualizar, usar una sola ventana y tocar **Volver a analizar**. La ventana se puede minimizar, pero no cerrar, hasta que termine |
+| «Se cortó: la app se cerró o se recargó…» | Vistazo se cerró, o se abrió dos veces (hasta la versión 1.9.7, la segunda ventana cortaba a la primera). Actualizar, usar una sola ventana y tocar **Volver a analizar**. La ventana se puede minimizar, pero no cerrar, hasta que termine: cerrarla con la X corta el análisis en curso, aunque Vistazo siga en segundo plano |
+| Cerré la ventana y Vistazo sigue abierto (Windows) | Es a propósito: queda en segundo plano y sigue recibiendo pedidos. Su ícono está junto al reloj, a veces dentro de la flecha ^. Un clic lo muestra; para cerrarlo del todo, clic derecho > **Salir de Vistazo** |
+| No encuentro la ventana de Vistazo (Windows) | Tocar su ícono junto al reloj, o abrirlo de nuevo desde el Escritorio: muestra la ventana que ya estaba |
 | Parece trabado en 40 %, en «Desarmando el video toma por toma» | Ese paso muestra cuánto lleva y cuánto puede tardar como mucho (hasta 15 minutos). Si se pasa, se corta solo y el análisis sigue. Se puede tocar **Saltear este paso**: es un dato extra. Hasta la versión 1.9.2 podía tardar media hora sin avisar: conviene actualizar |
 | PDF protegido con contraseña | No se puede leer: hace falta una copia sin contraseña |
 | Quedó en `error` | Leer el motivo y tocar **Reintentar** |

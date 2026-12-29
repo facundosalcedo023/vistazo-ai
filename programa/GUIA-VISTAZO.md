@@ -82,6 +82,9 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 | Ajuste | Para qué |
 |---|---|
+| Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Sonnet |
+| Modelo de las fichas | Quién resume lo que enseña cada video. Por defecto, Opus |
+| Esfuerzo (uno para cada modelo) | Cuánto piensa antes de responder: Recomendado, Bajo, Medio, Alto, Muy alto o Máximo. Más esfuerzo tarda y gasta más. Cada modelo muestra solo los niveles que acepta |
 | Motor | Claude mira los cuadros. Gemini es opcional y necesita una clave de la persona |
 | Detalle | Solo transcripción · Eficiente (hasta 50 cuadros) · Equilibrado (hasta 100) · Máximo (sin tope, gasta mucho) |
 | Resolución | 512 alcanza casi siempre. 1024 para leer texto chico o código |
@@ -95,7 +98,9 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
-Para gastar menos del plan: detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
+**Qué modelo conviene:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
+
+Para gastar menos del plan: modelo Sonnet o Haiku, detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 
 ## 6. Pedirle cosas a la app desde Claude Code
 
@@ -143,7 +148,7 @@ La app tiene que estar abierta y con todos los programas instalados. Se escribe 
 | Actualizar Vistazo | `{"actualizar":true}` |
 | Un tramo de cerca | `{"look":"<id>","options":{"start":"0:12","end":"0:15","fps":24}}` |
 
-Opciones de un análisis, solo si la persona las pide: `question`, `start`, `end`, `timestamps` (lista), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
+Opciones de un análisis, solo si la persona las pide: `model` (`sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
 
 `state` pasa por `recibido`, `descargando`, `fotogramas`, `transcribiendo` y `analizando`, y termina en `listo` (con `videoId`) o `error`. Para mandar un video y elegir su carpeta, seguir `RAIZ/Análisis/CLAUDE.md`.
 
@@ -231,6 +236,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Qué pasa | Qué hacer |
 |---|---|
 | «Llegaste a un límite de uso de Claude» | Esperar a que se renueve el plan y tocar **Reintentar** |
+| «Claude Code no pudo usar el modelo elegido» | Su plan o su versión no lo tienen. Elegir otro en Ajustes, o actualizar Claude Code con `claude update` |
 | «Claude Code no tiene la sesión iniciada» | Ajustes > **Iniciar sesión en Claude Code** |
 | «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en Ajustes si dice que no arranca |
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |

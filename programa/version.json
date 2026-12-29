@@ -1,6 +1,6 @@
 {
-  "version": "1.3.5",
+  "version": "1.4.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Guía de instalación separada para Windows, Mac y Linux."
+  "notas": "Elegí el modelo de Claude y su esfuerzo para los análisis y las fichas."
 }

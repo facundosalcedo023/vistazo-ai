@@ -21,7 +21,7 @@ const plano=x=>typeof x==='string'?x:x.map((m,i)=>i===0||x.length===1?m.content:
 const err=x=>Object.assign(new Error(x.message),{code:x.code,reason:x.reason});
 async function sample(p,o={}){const imagenes=[];for(const b of o.images||[]){const u=new Uint8Array(await b.arrayBuffer());imagenes.push({m:/^image\/(jpeg|png|webp|gif)$/.test(b.type)?b.type:'image/jpeg',d:b64(u)})}
   const id=nid();let text='',mal=null;if(o.signal?.aborted)throw err({code:'cancelled',message:'Cancelado.'});let r;
-  try{r=await fetch('/api/claude',{method:'POST',headers:H,signal:o.signal,body:JSON.stringify({id,texto:plano(p),imagenes})});await lineas(r,j=>{if(j.t){text+=j.t;o.onText?.({text,delta:j.t})}else if(j.f!=null)text=j.f;else if(j.x)mal=typeof j.x==='string'?{message:j.x}:j.x})}
+  try{r=await fetch('/api/claude',{method:'POST',headers:H,signal:o.signal,body:JSON.stringify({id,texto:plano(p),imagenes,modelo:o.model||'',esfuerzo:o.effort||''})});await lineas(r,j=>{if(j.t){text+=j.t;o.onText?.({text,delta:j.t})}else if(j.f!=null)text=j.f;else if(j.x)mal=typeof j.x==='string'?{message:j.x}:j.x})}
   catch(e){if(e.name==='AbortError')throw err({code:'cancelled',message:'Cancelado.'});throw e}if(mal)throw err(mal);return {text}}
 sample.json=async(p,o)=>{const t=(await sample(plano(p)+'\n\nRespondé únicamente con JSON válido.',o)).text,m=t.match(/```(?:json)?\s*([\s\S]*?)```/),x=(m?m[1]:t).trim(),a=x.search(/[\[{]/),z=Math.max(x.lastIndexOf(']'),x.lastIndexOf('}'));try{return JSON.parse(x.slice(a,z+1))}catch{throw err({code:'bad_json',message:'Claude no devolvió el formato esperado.'})}};
 sample.limits=async()=>({images:{maxCount:20}});

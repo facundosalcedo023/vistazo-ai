@@ -42,7 +42,7 @@ Escribir `BASE\queue\chat-<AAAAMMDD-HHMMSS>.json`:
 {"input": "<link o ruta tal cual>", "options": {}, "analyze": "app"}
 ```
 
-En `options`, solo lo que la persona pidió: `question`, `start`, `end`, `timestamps`, `folder` ("A/B"), `creator`, `detail` (`token-burner` es el máximo). Los links de cursos van completos, con su token. Varios videos: un archivo por video.
+En `options`, solo lo que la persona pidió: `question`, `start`, `end`, `timestamps`, `folder` ("A/B"), `creator`, `detail` (`token-burner` es el máximo), `model` (`sonnet`, `opus`, `haiku`) y `effort` (`low` a `max`). Los links de cursos van completos, con su token. Varios videos: un archivo por video.
 
 La app tiene que estar abierta. Leer cada 30 segundos `BASE\queue\<mismo nombre>.status.json`: `state` pasa por `recibido`, `descargando`, `fotogramas`, `transcribiendo`, `analizando`, y termina en `listo` (trae `videoId`) o `error` (contar el mensaje tal cual). Si no aparece en un minuto, pedir que abra Vistazo AI: el pedido queda guardado.
 

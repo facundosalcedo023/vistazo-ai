@@ -89,6 +89,8 @@ En **Canales**, pegar el link de un canal de YouTube (videos o Shorts) o de un p
 
 **CTR y retención:** YouTube se los muestra solo al dueño del canal. Si el canal es propio, se suman con la tabla que exporta YouTube Studio (Estadísticas → Modo avanzado → Contenido → descargar CSV). En canales ajenos no se pueden saber. «Interés al final contra el principio» sale de lo más repetido y no es la retención. Instagram no deja leer la lista de un perfil.
 
+**Dentro de cada video**, «Métricas del video» → «Este video en su canal» muestra su puesto, cuántas veces supera a un video normal y si es de antes o de ahora. Los videos analizados antes de la versión 1.11.0 tienen el botón **Ver su posición en el canal**. Los datos quedan en `canal.json`, en la carpeta del video.
+
 Las comparaciones quedan en la carpeta `canales` de los videos. La versión de Vistazo se ve arriba a la izquierda.
 
 ## 5. Ajustes 

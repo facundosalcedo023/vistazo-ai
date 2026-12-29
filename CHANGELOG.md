@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.11.0
+- Al abrir un video, «Métricas del video» muestra su posición en el canal: en qué puesto está, cuántas veces supera a un video normal y si es de la etapa de antes o de ahora. En los videos ya analizados, se pide con un botón.
+
 ## 1.10.0
 - Sección nueva: **Canales**. Compara los videos de antes y los de ahora de un canal de YouTube o un perfil de TikTok, encuentra desde cuál cambiaron las vistas y Claude explica qué hizo distinto.
 - Si el canal es tuyo, se pueden sumar el CTR y la retención reales con la tabla que exporta YouTube Studio.

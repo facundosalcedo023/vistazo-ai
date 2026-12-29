@@ -1715,7 +1715,9 @@ function parseVtt(src){const lines=String(src).replace(/^\uFEFF/,'').split(/\r?\
     const st=sec(m[1]),en=sec(m[2]);const display=line.slice(line.indexOf(m[2])+m[2].length).trim();i++;const pay=[];
     while(i<lines.length&&lines[i]!==''){if(TR.test(lines[i]))break;pay.push(lines[i]);i++}
     const text=pay.map(p=>unesc(p.replace(/<[^>]*>/g,'')).trim()).join(' ').trim();
-    if(text&&en>=st)segs.push({s:st,e:en,text,d:display})}
+    if(text&&en>=st)segs.push({s:st,e:en,text,d:display,l:pay.map(p=>unesc(p.replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim()).filter(Boolean)})}
+  /* los automáticos de YouTube son dos renglones que ruedan: cada bloque repite el anterior. Se queda solo lo nuevo */
+  if(/<\d\d:\d\d:\d\d[.,]\d{3}><c/.test(src)){const o=[];let ant=[];for(const g of segs){let k=Math.min(ant.length,g.l.length);while(k&&ant.slice(-k).join('\n')!==g.l.slice(0,k).join('\n'))k--;const nu=g.l.slice(k);if(nu.length)o.push({s:g.s,e:g.e,text:nu.join(' ')});else if(o.length)o[o.length-1].e=Math.max(o[o.length-1].e,g.e);ant=g.l}return o}
   const out=[];for(const g of segs){const p=out[out.length-1];
     if(p&&g.s<p.e&&g.d===p.d&&(g.text===p.text||g.text.startsWith(p.text+' '))){p.text=g.text;p.e=Math.max(p.e,g.e);continue}out.push({...g})}
   return out.map(x=>({s:x.s,e:x.e,text:x.text}))}

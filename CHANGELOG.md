@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.7.3
+- Arreglado: los subtítulos automáticos de YouTube se guardaban casi por triplicado. Ahora la transcripción queda limpia, se gasta menos plan y las palabras por minuto son las reales. Vale para los análisis nuevos.
+
 ## 1.7.2
 - Con `/watch`, Claude también revisa los datos medidos: cortes, ritmo, sonido, métricas, miniatura y desarme toma por toma.
 

@@ -1,6 +1,6 @@
 {
-  "version": "1.7.2",
+  "version": "1.7.3",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Con /watch, Claude recorre todo lo que preparó Vistazo: imágenes, textos y datos medidos."
+  "notas": "Las transcripciones de YouTube ya no salen repetidas."
 }

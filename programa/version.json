@@ -1,6 +1,6 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Vistazo también elige solo el mejor modelo y esfuerzo con ChatGPT y Gemini."
+  "notas": "Con /watch, Claude abre todas las imágenes que vio Vistazo, no solo una parte."
 }

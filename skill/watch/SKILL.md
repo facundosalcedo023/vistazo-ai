@@ -59,8 +59,12 @@ En la carpeta del video:
 | `look\*.jpg` y `look\cerca.json` | Momentos vistos de cerca |
 | `frames\*.jpg` | Fotogramas sueltos (sus tiempos, en `meta.json`) |
 
-1. Leer la transcripción y `frames.txt`.
-2. Abrir las tiras con Read. Hasta 30: todas. Si hay más: las `g_` (el comienzo), las de `look` y al menos 24 repartidas, más las de los momentos que importan.
+1. Leer enteros `analysis.md`, `transcript.txt`, `frames.txt` y la ficha del video, si tiene (buscar su id con Grep en `{{RAIZ}}\Análisis\Aprendizajes`).
+2. **Abrir con Read TODAS las imágenes que vio Vistazo, sin saltear ninguna**, en este orden: las tiras `g_` (el comienzo), las de `look`, todas las `m_` y todos los cuadros de `frames`.
+   - De a tandas de 8 a 10, en paralelo, anotando lo que se ve con sus tiempos antes de seguir con la próxima.
+   - Con más de 150 cuadros sueltos (detalle Máximo): todas las tiras y 150 cuadros repartidos, y avisarlo.
+   - Varios videos: de a uno, completos. Un PDF: todas las imágenes de sus páginas.
+   - En una pregunta de seguimiento sobre un video ya mirado entero en esta sesión, abrir solo lo que haga falta.
 3. Comparar cuadro con cuadro y cruzarlo con lo que se dice y lo que suena.
 4. Para mirar algo de cerca, o si no hay tiras, escribir en `queue` otro pedido y esperar su `.status.json`:
 
@@ -72,4 +76,4 @@ En la carpeta del video:
 
 ## 4. Responder
 
-Con tiempos [MM:SS], lo que se ve separado de lo que se supone, y primero la respuesta a lo que preguntó. Cerrar con una línea de lo que miró Claude: cuántas tiras de cuántas y qué tramos de cerca. Si no se pudieron abrir las imágenes, decirlo en la primera línea. Claude no escucha el audio: el sonido le llega por escrito.
+Con tiempos [MM:SS], lo que se ve separado de lo que se supone, y primero la respuesta a lo que preguntó. Cerrar con una línea de lo que miró Claude: cuántas tiras de cuántas, cuántos cuadros sueltos de cuántos y qué tramos de cerca. Si quedó algo sin abrir, decir cuánto y por qué, y ofrecer seguir. Si no se pudieron abrir las imágenes, decirlo en la primera línea. Claude no escucha el audio: el sonido le llega por escrito.

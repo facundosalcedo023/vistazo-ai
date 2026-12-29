@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.7.1
+- Con `/watch`, Claude abre todas las imágenes que vio Vistazo (tiras, momentos de cerca y cuadros sueltos) y lee la ficha. Antes abría una parte. También vale para Codex y Antigravity.
+
 ## 1.7.0
 - El modo Automático también elige modelo y esfuerzo con ChatGPT y Gemini, por separado para el análisis y para la ficha.
 - Con esos motores se puede elegir modelo y esfuerzo a mano, en Ajustes y para un solo video. Vistazo usa los modelos que tenga cada cuenta.

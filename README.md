@@ -51,7 +51,7 @@ Exportá un video o una carpeta completa en un solo archivo. La otra persona lo 
 | **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Vimeo, Skool, Whop, archivos de tu PC y PDF |
 | **Analizar** | Un video, varios juntos, un canal o una lista. También un tramo o momentos puntuales |
 | **Nivel de detalle** | Desde solo la transcripción hasta el máximo de cuadros |
-| **Elegir el modelo** | Automático según cada video, o el que prefieras: Sonnet, Opus o Haiku, en la versión y con el esfuerzo que quieras: uno para los análisis y otro para las fichas |
+| **Elegir el modelo** | Automático según cada video, con Claude, ChatGPT o Gemini. O el modelo y el esfuerzo que prefieras: uno para los análisis y otro para las fichas |
 | **Ver** | Cuadros clave, movimiento, cortes, ritmo y desarme toma por toma |
 | **Preguntar** | Chat sobre cada video, con respuestas que citan el minuto |
 | **Ordenar** | Carpetas y subcarpetas con colores, creador, buscador, y orden a tu gusto arrastrando |

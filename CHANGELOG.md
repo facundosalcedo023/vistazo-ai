@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.7.0
+- El modo Automático también elige modelo y esfuerzo con ChatGPT y Gemini, por separado para el análisis y para la ficha.
+- Con esos motores se puede elegir modelo y esfuerzo a mano, en Ajustes y para un solo video. Vistazo usa los modelos que tenga cada cuenta.
+
 ## 1.6.0
 - Se puede analizar con ChatGPT (con Codex) o con Gemini (con Antigravity, en prueba), usando el plan de cada persona. No hace falta clave ni tener Claude. Se elige en Ajustes > Motor.
 - Codex y Antigravity pueden ver los videos guardados y pedir análisis nuevos: Ajustes > Tus videos desde otros programas.

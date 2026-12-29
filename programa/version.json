@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Ahora también podés analizar con ChatGPT o Gemini, con el plan que ya tenés."
+  "notas": "Vistazo también elige solo el mejor modelo y esfuerzo con ChatGPT y Gemini."
 }

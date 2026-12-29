@@ -82,11 +82,10 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 | Ajuste | Para qué |
 |---|---|
-| Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Automático |
+| Modelo de los análisis | Quién mira los cuadros, escribe el informe y responde el chat del video. Por defecto, Automático. La lista cambia según el motor, y cada motor recuerda lo suyo |
 | Modelo de las fichas | Quién resume lo que enseña cada video. Por defecto, Automático |
 | Esfuerzo (uno para cada modelo) | Cuánto piensa antes de responder: Recomendado, Bajo, Medio, Alto, Muy alto o Máximo. Más esfuerzo tarda y gasta más. Cada modelo muestra solo los niveles que acepta |
 | Motor | Quién analiza: Claude, ChatGPT (con Codex), Gemini (con Antigravity, en prueba) o Gemini con clave, que mira el video completo |
-| Modelo y esfuerzo de ChatGPT o Gemini | Solo aparecen con esos motores. Vacío usa el modelo que ese programa tenga por defecto |
 | Detalle | Solo transcripción · Eficiente (hasta 50 cuadros) · Equilibrado (hasta 100) · Máximo (sin tope, gasta mucho) |
 | Resolución | 512 alcanza casi siempre. 1024 para leer texto chico o código |
 | Si no hay subtítulos | Whisper en la computadora. Groq y OpenAI necesitan clave |
@@ -99,26 +98,28 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
-**Automático:** antes de analizar, Haiku mira 4 cuadros y un poco de lo que se dice (gasta muy poco) y Vistazo elige. El modelo y el motivo se ven durante el análisis y en `log.txt`.
+**Automático:** antes de analizar, el modelo que menos gasta (Haiku, Luna o Helium) mira 4 cuadros y un poco de lo que se dice, y Vistazo elige. El modelo y el motivo se ven durante el análisis y en `log.txt`. Va el modelo y después el esfuerzo.
 
-| Cómo es el video | Análisis |
-|---|---|
-| Código, planillas o texto chico, hasta 40 minutos | Opus, esfuerzo medio |
-| Lo mismo, pero más largo | Sonnet, alto |
-| Programas o páginas en pantalla, o edición rápida | Sonnet, alto |
-| Alguien hablando, con pocos cortes, desde 8 minutos | Sonnet, bajo |
-| El resto y los PDF | Sonnet, medio |
+| Análisis: cómo es el video | Claude | ChatGPT | Gemini |
+|---|---|---|---|
+| Código, planillas o texto chico, hasta 40 minutos | Opus, medio | Sol, medio | Neon, medio |
+| Lo mismo, pero más largo | Sonnet, alto | Terra, alto | Helium, alto |
+| Programas o páginas en pantalla, o edición rápida | Sonnet, alto | Terra, alto | Helium, alto |
+| Alguien hablando, con pocos cortes, desde 8 minutos | Sonnet, bajo | Terra, bajo | Helium, bajo |
+| El resto y los PDF | Sonnet, medio | Terra, medio | Helium, medio |
 
-| Cuánto enseña | Ficha |
-|---|---|
-| Curso o tutorial desde 25 minutos, charla útil desde 45, o PDF muy largo | Opus, medio |
-| Tutorial más corto | Sonnet, alto |
-| Contenido común | Sonnet, medio |
-| Entretenimiento, o se dice muy poco | Sonnet, bajo |
+| Ficha: cuánto enseña | Claude | ChatGPT | Gemini |
+|---|---|---|---|
+| Curso o tutorial desde 25 minutos, charla útil desde 45, o PDF muy largo | Opus, medio | Sol, medio | Neon, medio |
+| Tutorial más corto | Sonnet, alto | Terra, alto | Helium, alto |
+| Contenido común | Sonnet, medio | Terra, medio | Helium, medio |
+| Entretenimiento, o se dice muy poco | Sonnet, bajo | Luna, alto | Helium, bajo |
 
-**Si lo elige la persona:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
+**Si lo elige la persona, en Claude:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
 
-Para gastar menos del plan: modelo Sonnet o Haiku, detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
+**En ChatGPT:** Terra para casi todo, Sol o Astra para lo difícil, Luna para gastar poco. **En Gemini:** Helium para casi todo; Neon y Carbon para lo difícil, solo con planes pagos.
+
+Para gastar menos del plan: un modelo más chico (Haiku, Luna o Helium), detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 
 ### Usar ChatGPT o Gemini en lugar de Claude
 
@@ -133,7 +134,8 @@ Vistazo abre el programa oficial de cada empresa en la computadora, con la sesi�
 2. Tocar **Instalar Codex** o **Instalar Antigravity**. Se abre una ventana que instala el programa oficial y pide iniciar sesión en el navegador. Si ya está instalado, solo pide la sesión.
 3. Volver a Vistazo. Informe, chat, segunda mirada y fichas salen con ese motor.
 
-- Con estos motores no hay elección automática de modelo: se usa el del programa, y el esfuerzo cambia según el video. Las dos cosas se pueden fijar en Ajustes.
+- El modo Automático también funciona con ellos: elige modelo y esfuerzo para el análisis y para la ficha (tablas de más abajo). Todo se puede fijar en Ajustes, y el del análisis también en **Opciones de este video**.
+- Vistazo le pregunta a cada programa qué modelos tiene esa cuenta y usa la versión más nueva de la familia. Si no tiene esa familia, usa la más parecida. El modelo exacto queda en `log.txt`.
 - Claude es el motor más probado. Antigravity está en prueba: si un informe sale raro o incompleto, tocar **Volver a analizar** o cambiar de motor.
 - Cada persona usa su propia cuenta. No se comparte la sesión con otras. Si el programa pide aceptar condiciones, las lee y acepta la persona.
 

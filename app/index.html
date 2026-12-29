@@ -864,10 +864,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
             <label class="field wide"><span>Motor</span><select id="setEngine"><option value="claude">Claude</option><option value="codex">ChatGPT, con Codex</option><option value="agy">Gemini, con Antigravity (en prueba)</option><option value="gemini">Gemini con clave: mira el video completo</option></select></label>
             <label class="field mcl"><span>Modelo de los análisis</span><select id="setAModel"></select></label><label class="field mcl"><span>Esfuerzo de los análisis</span><select id="setAEff"></select></label>
             <label class="field mcl"><span>Modelo de las fichas</span><select id="setFModel"></select></label><label class="field mcl"><span>Esfuerzo de las fichas</span><select id="setFEff"></select></label>
-            <p class="note wide modn mcl">El análisis mira los cuadros y escribe el informe. La ficha resume lo que enseña. En Automático, Vistazo mira de qué se trata y elige: Sonnet para casi todo, Opus si hay código o texto chico. Más esfuerzo piensa más, tarda más y gasta más de tu plan.</p>
-            <label class="field mcli"><span>Modelo (opcional)</span><input type="text" id="setCliModel" spellcheck="false" placeholder="El que trae por defecto"></label>
-            <label class="field mcli"><span>Esfuerzo</span><select id="setCliEff"><option value="">Automático (según el video)</option><option value="low">Bajo</option><option value="medium">Medio</option><option value="high">Alto</option></select></label>
-            <p class="note wide modn mcli" id="cliNote"></p>
+            <p class="note wide modn mcl" id="modNote"></p>
             <label class="field"><span>Detalle</span><select id="setDetail"><option value="transcript">Solo transcripción</option><option value="efficient">Eficiente (hasta 50)</option><option value="balanced">Equilibrado (hasta 100)</option><option value="token-burner">Máximo (sin tope)</option></select></label>
             <label class="field"><span>Resolución</span><select id="setRes"><option value="512">512 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></label>
             <label class="field"><span>Si no hay subtítulos</span><select id="setWhisper"><option value="local">Whisper en tu PC</option><option value="groq">Groq (nube)</option><option value="openai">OpenAI (nube)</option><option value="none">No transcribir</option></select></label>
@@ -942,21 +939,31 @@ const parseTs=s=>s.split(':').map(Number).reduce((a,b)=>a*60+b,0);
 const parseTime=v=>{if(v==null)return null;v=String(v).trim();if(!v)return null;if(!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(v))throw new Error('Tiempo inválido: “'+v+'”. Usá SS, MM:SS o HH:MM:SS.');return v.split(':').map(Number).reduce((a,b)=>a*60+b,0)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ls={get(k,d){try{const v=localStorage.getItem('watch.'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('watch.'+k,JSON.stringify(v))}catch{}}};
-const DEF={delFolder:'ask',engine:'claude',detail:'balanced',res:512,whisper:'local',lang:'auto',subLang:'auto',cookies:'',gmodel:'gemini-3.7-flash',deep:'auto',ytGap:20,cookieMode:'error',ficha:'auto',fichaDir:'',vision:'full',aModel:'auto',aEff:'',fModel:'auto',fEff:'',codexModel:'',agyModel:'',cliEff:''};
-const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','gemini'],cliEff:['','low','medium','high'],detail:['transcript','efficient','balanced','token-burner'],res:[512,768,1024],whisper:['local','groq','openai','none'],lang:['auto','es','en','pt'],cookies:['','file','opera-gx','chrome','edge','firefox','opera','brave'],cookieMode:['error','always'],deep:['auto','always','off'],ficha:['auto','off'],vision:['full','off']};
+const DEF={delFolder:'ask',engine:'claude',detail:'balanced',res:512,whisper:'local',lang:'auto',subLang:'auto',cookies:'',gmodel:'gemini-3.7-flash',deep:'auto',ytGap:20,cookieMode:'error',ficha:'auto',fichaDir:'',vision:'full',aModel:'auto',aEff:'',fModel:'auto',fEff:'',codexAModel:'auto',codexAEff:'',codexFModel:'auto',codexFEff:'',agyAModel:'auto',agyAEff:'',agyFModel:'auto',agyFEff:''};
+const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','gemini'],detail:['transcript','efficient','balanced','token-burner'],res:[512,768,1024],whisper:['local','groq','openai','none'],lang:['auto','es','en','pt'],cookies:['','file','opera-gx','chrome','edge','firefox','opera','brave'],cookieMode:['error','always'],deep:['auto','always','off'],ficha:['auto','off'],vision:['full','off']};
 /* modelos de Claude: uno para los análisis y otro para las fichas. El nombre solo («sonnet») sigue siempre al último de esa familia */
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
-const nivelesDe=(m,ana)=>m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
+const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
 const nomModelo=(m,e)=>(MODELO[m]||m).replace(/ \(.*/,'')+(e?` · esfuerzo ${ESF[e].toLowerCase()}`:'');
 VALID.aModel=VALID.fModel=Object.keys(MODELO);VALID.aEff=VALID.fEff=Object.keys(ESF);
+/* ChatGPT y Gemini: familias, no versiones. La versión sale de la lista que da cada programa según la cuenta, así no queda vieja */
+const FAM={codex:{g:'Familias de ChatGPT',l:[['terra','Terra · buena vista, cuida el plan'],['sol','Sol · más detalle, gasta más'],['astra','Astra · el más capaz'],['luna','Luna · el que menos gasta']],rapido:'luna',
+    /* lo que se elige para Claude, llevado a cada familia */
+    a:{'opus-medium':['sol','medium'],'sonnet-high':['terra','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['terra','low']},f:{'opus-medium':['sol','medium'],'sonnet-high':['terra','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['luna','high']}},
+  agy:{g:'Familias de Gemini',l:[['helium','Helium · rápido, para casi todo'],['hydrogen','Hydrogen · parecido a Helium'],['neon','Neon · más detalle, gasta más (Pro o Ultra)'],['carbon','Carbon · para lo más difícil (Pro o Ultra)']],rapido:'helium',
+    a:{'opus-medium':['neon','medium'],'sonnet-high':['helium','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']},f:{'opus-medium':['neon','medium'],'sonnet-high':['helium','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']}}};
+/* si la cuenta no tiene esa familia, la siguiente */
+const FAM_ALT={terra:['terra','sol','luna'],sol:['sol','terra','astra','luna'],astra:['astra','sol','terra','luna'],luna:['luna','terra','sol'],helium:['helium','hydrogen','flash'],hydrogen:['hydrogen','helium','flash'],neon:['neon','carbon','pro','helium','hydrogen','flash'],carbon:['carbon','neon','pro','helium','hydrogen','flash']};
+for(const k in FAM){const v=['auto','defecto',...FAM[k].l.map(x=>x[0])];VALID[k+'AModel']=VALID[k+'FModel']=v;VALID[k+'AEff']=VALID[k+'FEff']=['','low','medium','high','xhigh']}
+const nomFam=(k,m)=>(FAM[k].l.find(x=>x[0]===m)?.[1]||'').replace(/ ·.*/,''),validoEn=(k,m)=>(k?VALID[k+'AModel']:VALID.aModel).includes(m);
 /* la 1.4.0 traía Sonnet y Opus fijos: quien los tenía sin tocar pasa a Automático; lo que eligió cada uno se respeta */
 if(!ls.get('modAuto',false)){for(const [k,v] of [['a','sonnet'],['f','opus']])if(ls.get(k+'Model',v)===v&&!ls.get(k+'Eff',''))ls.set(k+'Model','auto');ls.set('modAuto',true)}
 /* Automático: con lo que se ve, el largo, los cortes y lo que se aprende, elige modelo y esfuerzo para el análisis y para la ficha */
-function recomendar(m,txt,v={}){const N=x=>x==null||!isFinite(+x)?null:Math.max(0,Math.min(3,Math.round(+x))),texto=N(v.texto),apr=N(v.aprender),min=(+m.duration||0)/60,cpm=+m.rhythm?.cpm||0,largo=String(txt||'').length,pdf=m.kind==='pdf',det=m.opts?.detail;let a,f;
+function recomendar(m,txt,v={},k=''){const N=x=>x==null||!isFinite(+x)?null:Math.max(0,Math.min(3,Math.round(+x))),texto=N(v.texto),apr=N(v.aprender),min=(+m.duration||0)/60,cpm=+m.rhythm?.cpm||0,largo=String(txt||'').length,pdf=m.kind==='pdf',det=m.opts?.detail;let a,f;
   if(pdf)a=['sonnet','medium','es un documento'];
   else if(det==='transcript')a=['sonnet','low','solo se usa lo que se dice'];
   else if(texto===3&&min<=40)a=['opus','medium','hay código, planillas o texto chico que leer bien'];
@@ -970,9 +977,9 @@ function recomendar(m,txt,v={}){const N=x=>x==null||!isFinite(+x)?null:Math.max(
   else if(apr===3)f=['sonnet','high','enseña pasos concretos'];
   else if(!pdf&&(apr===0||largo<1500))f=['sonnet','low','tiene poco para aprender'];
   else f=['sonnet','medium','tiene un contenido común'];
-  const o=x=>({m:x[0],e:x[1],por:x[2]});return {a:o(a),f:o(f)}}
+  const o=(x,q)=>{const [mo,e]=k?FAM[k][q][x[0]+'-'+x[1]]:x;return {m:mo,e,por:x[2]}};return {a:o(a,'a'),f:o(f,'f'),...(k?{k}:{})}}
 /* una mirada rápida con Haiku (4 cuadros y un poco de lo que se dice) para saber qué tipo de video es */
-async function elegirModelo(dir,meta,txt){delete meta.auto;const ck=motorDe(meta);if(ck&&cfg('cliEff')){pintaMod(meta);return}const mio=!ck&&meta.opts?.model&&meta.opts.model!=='auto';if(!ck&&(mio||cfg('aModel')!=='auto'&&meta.opts?.model!=='auto')&&(cfg('fModel')!=='auto'||cfg('ficha')==='off')){pintaMod(meta);return}
+async function elegirModelo(dir,meta,txt){delete meta.auto;const ck=motorDe(meta),mio=meta.opts?.model&&meta.opts.model!=='auto'&&validoEn(ck,meta.opts.model),fijo=cfg(ck?ck+'AModel':'aModel')!=='auto'&&meta.opts?.model!=='auto';if((mio||fijo)&&(cfg(ck?ck+'FModel':'fModel')!=='auto'||cfg('ficha')==='off')){pintaMod(meta);return}
   let v={};try{const fr=meta.kind==='pdf'?[]:evenSample((meta.frames||[]).slice(),4),im=(await getLimits())?.images?(await frameBlobs(dir,fr)).filter(Boolean).slice(0,4):[];
     if(im.length||txt.length>200){now2('Viendo qué modelo le conviene a este video…');const ctl=new AbortController();if(S.job)S.job.ctl=ctl;
       const j=await sample.json(`Clasificá este ${meta.kind==='pdf'?'documento':'video'} para decidir cuánto detalle hace falta al analizarlo. ${SAFE}
@@ -984,17 +991,33 @@ Respondé solo un objeto JSON: {"texto": número, "aprender": número}
 "aprender", cuánto enseña: 0 = entretenimiento o historia; 1 = opinión o alguna idea suelta; 2 = explica un tema con ideas útiles; 3 = tutorial, curso o método con pasos concretos.`,{...(INST?{model:'haiku',effort:'low'}:{modelTier:'quick',model:undefined,effort:undefined}),...(im.length?{images:im}:{}),signal:ctl.signal,cache:false});
       if(j&&typeof j==='object')v=j}}
   catch(e){softErr(e);log('No pude hacer la mirada rápida para elegir el modelo: sigo con lo que sé del video.')}
-  checkCancel();meta.auto=recomendar(meta,txt,v);pintaMod(meta)}
-const conPor=(x,meta)=>`${quien(meta,x)}${x.por&&!(motorDe(meta)&&cfg('cliEff'))?`: ${x.por}`:''}`;
-function pintaMod(meta){const a=motorDe(meta)?meta.auto?.a||{m:'sonnet',e:'medium'}:modeloAna(meta.opts,meta),f=modeloFicha(meta),el=$('#jobMod');log(`Modelo del análisis: ${conPor(a,meta)}`);if(cfg('ficha')!=='off'&&!motorDe(meta))log(`Modelo de la ficha: ${conPor(f,meta)}`);if(el&&S.job?.full){el.textContent=conPor(a,meta);el.classList.remove('hidden')}}
+  checkCancel();meta.auto=recomendar(meta,txt,v,ck);pintaMod(meta)}
+const conPor=(x,meta)=>`${quien(meta,x)}${x.por?`: ${x.por}`:''}`;
+function pintaMod(meta){const a=modeloAna(meta.opts,meta),f=modeloFicha(meta),el=$('#jobMod');log(`Modelo del análisis: ${conPor(a,meta)}`);if(cfg('ficha')!=='off')log(`Modelo de la ficha: ${conPor(f,meta)}`);if(el&&S.job?.full){el.textContent=conPor(a,meta);el.classList.remove('hidden')}}
 /* el modelo de un análisis: el que se eligió para ese video o el de Ajustes */
-function modeloAna(o,meta){o=o||{};const propio=VALID.aModel.includes(o.model),m=propio?o.model:cfg('aModel');if(m==='auto')return meta?.auto?.a||{m:'sonnet',e:''};let e=o.effort&&ESF[o.effort]?o.effort:propio?'':cfg('aEff');if(!nivelesDe(m,true).includes(e))e=['xhigh','max'].includes(e)&&nivelesDe(m,true).includes('high')?'high':'';return {m,e}}
-function modeloFicha(meta){const m=cfg('fModel');if(m==='auto')return meta?.auto?.f||{m:'sonnet',e:''};let e=cfg('fEff');if(!nivelesDe(m).includes(e))e=e==='xhigh'?'high':'';return {m,e}}
+const autoDe=(meta,k)=>meta?.auto&&(meta.auto.k||'')===k?meta.auto:null;
+function modeloAna(o,meta){o=o||{};const k=motorDe(meta||(o.engine?{opts:o}:null)),propio=validoEn(k,o.model),m=propio?o.model:cfg(k?k+'AModel':'aModel');if(m==='auto')return autoDe(meta,k)?.a||(k?{m:FAM[k].a['sonnet-medium'][0],e:'medium'}:{m:'sonnet',e:''});let e=o.effort&&ESF[o.effort]?o.effort:propio?'':cfg(k?k+'AEff':'aEff');if(!nivelesDe(m,true).includes(e))e=['xhigh','max'].includes(e)&&nivelesDe(m,true).includes('high')?'high':'';return {m,e}}
+function modeloFicha(meta,k=motorDe(meta)){const m=cfg(k?k+'FModel':'fModel');if(m==='auto')return autoDe(meta,k)?.f||(k?{m:FAM[k].f['sonnet-medium'][0],e:'medium'}:{m:'sonnet',e:''});let e=cfg(k?k+'FEff':'fEff');if(!nivelesDe(m).includes(e))e=e==='xhigh'?'high':'';return {m,e}}
 /* ---------- otros motores: el programa oficial de cada empresa, en esta PC y con la cuenta de la persona. Vistazo nunca toca sus claves ---------- */
 const CLI={codex:{n:'ChatGPT',p:'Codex',login:['login','status'],cand:h=>[J(h,'AppData','Local','Programs','OpenAI','Codex','bin','codex.exe'),J(h,'.local','bin','codex.exe'),J(h,'.local','bin','codex'),'/opt/homebrew/bin/codex','/usr/local/bin/codex',J(h,'AppData','Roaming','npm','codex.cmd')]},
   agy:{n:'Gemini',p:'Antigravity',login:['login','--status'],cand:h=>[J(h,'AppData','Local','agy','bin','agy.exe'),J(h,'.local','bin','agy.exe'),J(h,'.local','bin','agy'),'/opt/homebrew/bin/agy']}};
 const cliCfg=()=>CLI[cfg('engine')]?cfg('engine'):'',motorDe=meta=>{const e=meta?meta.engine||meta.opts?.engine:cfg('engine');return CLI[e]?e:''};
-const quien=(meta,x)=>{const k=motorDe(meta);if(!k)return nomModelo(x.m,x.e);const e=cfg('cliEff')||x.e,m=cfg(k+'Model');return CLI[k].n+(m?' '+m:'')+(e?` · esfuerzo ${ESF[e].toLowerCase()}`:'')};
+const quien=(meta,x)=>{const k=motorDe(meta);if(!k)return nomModelo(x.m,x.e);const f=nomFam(k,x.m);return CLI[k].n+(f?' '+f:'')+(x.e?` · esfuerzo ${ESF[x.e].toLowerCase()}`:'')};
+/* los modelos que esa cuenta puede usar, según el propio programa. Si no los dice, se usa el que trae por defecto */
+async function cliLista(k,exe){const c=S.cli[k];if(c.lista)return c.lista;let L=[];try{const r=await Promise.race([cliRun(exe,k==='codex'?['debug','models']:['models'],{side:true}),sleep(30000).then(()=>null)]),t=r?.out||'';
+    if(k==='codex'){const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));L=(j.models||[]).filter(x=>x.visibility==='list'&&(!x.input_modalities||x.input_modalities.includes('image'))).map(x=>{const m=/^gpt-([\d.]+)-(sol|terra|luna|astra)$/.exec(x.slug||'');return m&&{id:x.slug,v:+m[1],fam:m[2],ef:(x.supported_reasoning_levels||[]).map(y=>y.effort||y)}}).filter(Boolean)}
+    else for(const l of t.split(/\r?\n/)){const y=l.trim().replace(/^[-*•>\s]+/,''),m=/gemini\b.*?\b(helium|hydrogen|neon|carbon|flash|pro)\b/i.exec(y);if(!m||/orchestrator|image|lite/i.test(y))continue;const slug=/^(gemini-[\w.-]+)/i.exec(y)?.[1],e=/(?:-|\()(xhigh|extra high|extra|high|medium|low)\)?\s*$/i.exec(slug||y)?.[1]?.toLowerCase()||'';
+      const id=slug||y;if(/^[\w.() -]{3,80}$/.test(id))L.push({id,v:+(/gemini[- ]([\d.]+)/i.exec(y)?.[1]||99),fam:m[1].toLowerCase(),e:/^extra/.test(e)?'xhigh':e})}}
+  catch{}
+  c.lista=L;return L}
+const NIV=['low','medium','high','xhigh'],cerca=(e,l)=>l.includes(e)?e:NIV.slice(NIV.indexOf(e)).find(x=>l.includes(x))||NIV.slice(0,NIV.indexOf(e)).reverse().find(x=>l.includes(x))||'';
+async function cliModelo(k,exe,x){let e=NIV.includes(x.e)?x.e:x.m==='luna'?'high':'medium';if(x.m==='defecto'||!FAM_ALT[x.m])return {id:'',e,a:['--effort',e]};
+  const L=(await cliLista(k,exe)).filter(y=>!S.cli[k].malos?.has(y.id));for(const f of FAM_ALT[x.m]){const q=L.filter(y=>y.fam===f);if(!q.length)continue;const v=Math.max(...q.map(y=>y.v)),z=q.filter(y=>y.v===v);
+    /* una familia más chica que la pedida compensa con más esfuerzo */
+    if(f!==x.m&&['neon','carbon','sol','astra'].includes(x.m)&&['helium','hydrogen','flash','terra','luna'].includes(f)&&NIV.indexOf(e)<2)e='high';
+    if(z.some(y=>y.e)){const n=cerca(e,z.map(y=>y.e)),y=z.find(y=>y.e===n)||z[0];return {id:y.id,e:n||e,a:['--model',y.id]}}
+    const n=z[0].ef?.length?cerca(e,z[0].ef)||e:e;return {id:z[0].id,e:n,a:['--model',z[0].id,'--effort',n]}}
+  return {id:'',e,a:['--effort',e]}}
 async function findCli(k,nuevo){const c=S.cli[k]=S.cli[k]||{};if(c.exe&&!nuevo)return c.exe;c.exe=null;const h=S.home||await D.os.homedir().catch(()=>''),L=[(await readText(J(T(),k+'.ruta')).catch(()=>'')).replace(/^\uFEFF/,'').trim()];
   try{const r=await run('where.exe',[k],{side:true});L.push(...String(r.out||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>window.__VZ?.sep==='/'||/\.(exe|cmd|bat)$/i.test(x)).sort((a,b)=>/\.exe$/i.test(b)-/\.exe$/i.test(a)))}catch{}
   for(const x of [...L,...CLI[k].cand(h)])if(x&&await D.fs.exists(x).catch(()=>false)){c.exe=x;break}return c.exe}
@@ -1004,15 +1027,19 @@ const plano=x=>typeof x==='string'?x:x.map((m,i)=>i===0||x.length===1?m.content:
 async function cliPide(k,p,o={}){const mal=(code,message,reason)=>Object.assign(new Error(message),{code,reason}),exe=await findCli(k),nom=CLI[k].p;if(!exe)throw mal('session_expired',`No encontré ${nom} en esta PC. Instalalo desde Ajustes.`);if(o.signal?.aborted)throw mal('cancelled','Cancelado.');
   const dir=J(S.base,'motor','p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));await D.fs.mkdir(dir,{recursive:true});
   try{const fs=[];for(const b of o.images||[]){const n=`img_${pad(fs.length+1,2)}.${/png/.test(b.type)?'png':/webp/.test(b.type)?'webp':'jpg'}`;await D.fs.writeFile(J(dir,n),new Uint8Array(await b.arrayBuffer()));fs.push(n)}
-    const a=modeloAna(S.job?.meta?.opts,S.job?.meta),e=o.effort||cfg('cliEff')||(['low','medium','high'].includes(a.e)?a.e:'')||'medium',m=String(cfg(k+'Model')||'').trim(),modelo=/^[\w.:\/-]{1,80}$/.test(m)?['--model',m]:[];
+    const x=o.fam?{m:o.fam,e:o.effort}:o.model==='haiku'||o.modelTier==='quick'?{m:FAM[k].rapido,e:'low'}:modeloAna(S.job?.meta?.opts,S.job?.meta||{engine:k});let mod;
     const txt=`Sos el motor de análisis de Vistazo AI. Respondé exactamente lo que se te pide, sin preámbulos ni preguntas. No escribas ni cambies archivos, no corras comandos y no busques en internet.\n\n${plano(p)}`;let r,out;const opt={cwd:dir,side:o.side||!S.job};
     const aborta=()=>{try{(opt.side?S.sideProc:S.job?.proc)?.kill()}catch{}};o.signal?.addEventListener('abort',aborta);
-    if(k==='codex'){r=await cliRun(exe,['exec','--ephemeral','--skip-git-repo-check','--ignore-user-config','--ignore-rules','--no-subagents','-s','read-only','--color','never','--effort',e,...modelo,...fs.flatMap(f=>['-i',f]),'-o','salida.txt','-'],{...opt,entrada:txt});out=await readText(J(dir,'salida.txt')).catch(()=>'')}
-    else{await D.fs.writeFile(J(dir,'pedido.txt'),txt,'utf8');r=await cliRun(exe,['--add-dir',dir,'--effort',e,...modelo,'--output-format','json','-p',`Lee el archivo pedido.txt y segui sus instrucciones.${fs.length?` Las imagenes que menciona, en orden, son estos archivos: ${fs.join(', ')}. Abrilas todas con tu herramienta para leer archivos antes de responder.`:''} Responde solo con lo que pide.`],opt);
+    const noVa=t=>/unknown model|model\b[^\n]{0,80}(not (found|supported|exist|available|allowed)|does not exist|invalid|unavailable)|(does not|doesn't) have access/i.test(t);
+    for(let n=0;n<4;n++){mod=await cliModelo(k,exe,x);if(S.job&&!opt.side&&S.job.modUsado!==mod.id){S.job.modUsado=mod.id;S.job.modE=mod.e;if(mod.id)log(`Modelo exacto: ${mod.id} (esfuerzo ${ESF[mod.e].toLowerCase()})`)}
+    if(k==='codex'){r=await cliRun(exe,['exec','--ephemeral','--skip-git-repo-check','--ignore-user-config','--ignore-rules','--no-subagents','-s','read-only','--color','never',...mod.a,...fs.flatMap(f=>['-i',f]),'-o','salida.txt','-'],{...opt,entrada:txt});out=await readText(J(dir,'salida.txt')).catch(()=>'')}
+    else{await D.fs.writeFile(J(dir,'pedido.txt'),txt,'utf8');r=await cliRun(exe,['--add-dir',dir,...mod.a,'--output-format','json','-p',`Lee el archivo pedido.txt y segui sus instrucciones.${fs.length?` Las imagenes que menciona, en orden, son estos archivos: ${fs.join(', ')}. Abrilas todas con tu herramienta para leer archivos antes de responder.`:''} Responde solo con lo que pide.`],opt);
       try{const j=JSON.parse(r.out.slice(r.out.indexOf('{'),r.out.lastIndexOf('}')+1));out=j.status&&j.status!=='SUCCESS'?'':String(j.response||'');if(!out)r.err+='\n'+(j.error?.message||j.error||j.status||'')}catch{out=''}}
+    if(String(out||'').trim()||!mod.id||o.signal?.aborted||S.job?.cancel&&!opt.side||!noVa(r.err+'\n'+r.out))break;
+      {const c=S.cli[k],y=c.lista?.find(q=>q.id===mod.id);c.malos=c.malos||new Set();for(const q of c.lista||[])if(q.fam===y?.fam&&q.v===y.v)c.malos.add(q.id);c.malos.add(mod.id)}log(`Tu cuenta no pudo usar ${mod.id}: pruebo con otro modelo.`)}
     o.signal?.removeEventListener('abort',aborta);if(o.signal?.aborted||S.job?.cancel&&!opt.side)throw mal('cancelled','Cancelado.');
     out=out.trim();if(!out){const t=tail(r.err+'\n'+r.out,8);if(/not (logged|signed) in|authentication required|401|please (log|sign) in/i.test(t))throw mal('session_expired',`${nom} no tiene la sesión iniciada. En Ajustes, tocá «Iniciar sesión en ${nom}».`);if(/usage limit|rate.?limit|quota|429|too many requests/i.test(t))throw mal('rate_limited',`Llegaste a un límite de uso de ${CLI[k].n}. Probá más tarde.`,'usage_limit');
-      throw mal('failed',/unknown model|model.{0,60}(not (found|supported|exist)|does not exist|invalid)/i.test(t)?`${nom} no pudo usar el modelo «${m}». Dejá ese campo vacío en Ajustes. Detalle: ${t.slice(-300)}`:`${nom} no respondió. Detalle: ${t.slice(-400)}`)}
+      throw mal('failed',noVa(t)?`${nom} no pudo usar el modelo elegido. En Ajustes, elegí «El que trae ${nom}». Detalle: ${t.slice(-300)}`:`${nom} no respondió. Detalle: ${t.slice(-400)}`)}
     o.onText?.({text:out,delta:out});return {text:out,truncated:false}}
   finally{await rmq(dir)}}
 async function cliJson(k,p,o){const t=(await cliPide(k,plano(p)+'\n\nRespondé únicamente con JSON válido.',o)).text,m=t.match(/```(?:json)?\s*([\s\S]*?)```/),x=(m?m[1]:t).trim(),a=x.search(/[\[{]/),z=Math.max(x.lastIndexOf(']'),x.lastIndexOf('}'));try{return JSON.parse(x.slice(a,z+1))}catch{throw Object.assign(new Error(`${CLI[k].p} no devolvió el formato esperado.`),{code:'invalid_json'})}}
@@ -1039,7 +1066,7 @@ async function openCli(k){try{await D.fs.mkdir(T(),{recursive:true});const ps=J(
 /* la ficha con otro motor: él la redacta y Vistazo la guarda, así no necesita permiso para tocar archivos */
 async function writeFichaCli(m,k){const dir=m.dir,ver=()=>{if(S.cur?.id===m.id)showFicha(vidOf(m.id))};if((await scanFichas(true))[m.id]){await patchMeta(m.id,dir,{ficha:'lista',fichaErr:null}).catch(()=>{});return ver()}
   await patchMeta(m.id,dir,{ficha:'escribiendo',fichaErr:null}).catch(()=>{});ver();
-  try{const rd=f=>readText(J(dir,f)).catch(()=>''),reg=await readText(J(FD(),'CLAUDE.md')),i=reg.indexOf('## La ficha'),tx=await rd('transcript.txt'),auto=m.auto?.f||recomendar(m,tx).f,d=new Date(),hoy=`${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`,car=fpath(folderOf(m)),nomC=car.map(f=>f.name).join('/')||'Sin carpeta';
+  try{const rd=f=>readText(J(dir,f)).catch(()=>''),reg=await readText(J(FD(),'CLAUDE.md')),i=reg.indexOf('## La ficha'),tx=await rd('transcript.txt'),mf=modeloFicha(autoDe(m,k)?m:{...m,auto:recomendar(m,tx,{},k)},k),d=new Date(),hoy=`${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`,car=fpath(folderOf(m)),nomC=car.map(f=>f.name).join('/')||'Sin carpeta';
     const j=await cliJson(k,`Escribí la ficha de este ${m.kind==='pdf'?'documento (citá [p. N] en vez de [MM:SS])':'video'} con estas reglas. ${SAFE}
 
 REGLAS
@@ -1062,7 +1089,7 @@ ${(await rd('frames.txt')).slice(0,40000)}
 LO QUE SE DICE
 ${tx.slice(0,120000)}
 
-No guardes nada: Vistazo se ocupa del archivo y del índice. Devolvé un objeto JSON: {"ficha": "la ficha completa en Markdown", "indice": "qué enseña, en una frase"}`,{side:true,effort:cfg('cliEff')||auto.e});
+No guardes nada: Vistazo se ocupa del archivo y del índice. Devolvé un objeto JSON: {"ficha": "la ficha completa en Markdown", "indice": "qué enseña, en una frase"}`,{side:true,fam:mf.m,effort:mf.e});
     let t=String(j?.ficha||'').trim();if(t.length<40)throw new Error('La ficha volvió vacía.');if(!t.includes(m.id))t=t.replace(/^(#[^\n]*\n)?/,x=>x+`\n- **Vistazo:** \`${m.id}\`\n`);
     const cd=J(FAP(),...(car.length?car.map(f=>fsName(f.name)):['Sin carpeta'])),nm=fsName(`${hoy} · ${dispTitle(m)}`,110);await D.fs.mkdir(cd,{recursive:true});let f=J(cd,nm+'.md');for(let q=2;await D.fs.exists(f);q++)f=J(cd,`${nm} (${q}).md`);await D.fs.writeFile(f,t+'\n','utf8');
     const ix=J(FAP(),'INDICE.md'),old=await readText(ix).catch(()=>''),cel=x=>String(x||'—').replace(/\s+/g,' ').replace(/\|/g,'/').trim().slice(0,300),fila=`| ${[hoy,dispTitle(m),m.creator||m.uploader,nomC,j.indice].map(cel).join(' | ')} |`,L=old.split('\n'),h=L.findIndex(x=>/^\|\s*:?-{3}/.test(x));if(h>=0){L.splice(h+1,0,fila);await D.fs.writeFile(ix,L.join('\n'),'utf8')}
@@ -1122,10 +1149,15 @@ const ULTIMO={opus:'claude-opus-5-6',haiku:'claude-haiku-5-5'},NIVEL=m=>/opus/.t
 function conModelo(raw){const cl=o=>o.motor||motorDe(S.job?.meta);const op=()=>{const {m,e}=modeloAna(S.job?.meta?.opts,S.job?.meta);if(INST)return {model:m,effort:e};const id=m==='sonnet'?'':ULTIMO[m]||m;return {modelTier:NIVEL(m),...(id?{model:id}:{}),...(e?{effort:e}:{})}};
   const f=async(p,o={})=>{if(cl(o))return cliPide(cl(o),p,o);const x=op(),r=await raw(p,{...x,...o});if(!INST&&x.model&&r.modelApplied!==x.model&&S.sinMod!==x.model){S.sinMod=x.model;const t=`Tu cuenta no pudo usar ${MODELO[x.model]||x.model}: respondió el modelo de reemplazo de Claude. Podés elegir otro en Ajustes.`;log(t);flash(t)}return r};
   f.json=(p,o={})=>{if(cl(o))return cliJson(cl(o),p,o);const x={...op(),...o};for(const k in x)if(x[k]===undefined)delete x[k];return raw.json(p,x)};f.limits=()=>raw.limits();return f}
-const opsModelo=vac=>(vac?'<option value="">Según ajustes</option>':'')+'<option value="auto">Automático (recomendado)</option>'+MODELOS.map(([g,l])=>`<optgroup label="${g}">${l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('');
+const opsModelo=(vac,k)=>k?(vac?'<option value="">Según ajustes</option>':'')+`<option value="auto">Automático (recomendado)</option><optgroup label="${FAM[k].g}">${FAM[k].l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup><option value="defecto">El que trae ${CLI[k].p}</option>`:(vac?'<option value="">Según ajustes</option>':'')+'<option value="auto">Automático (recomendado)</option>'+MODELOS.map(([g,l])=>`<optgroup label="${g}">${l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('');
 function pintaEsf(sel,m,ana,vac){const v=sel.value,l=nivelesDe(m,ana);sel.innerHTML=(vac?'<option value="">Según ajustes</option>':'')+l.filter(x=>!vac||x).map(x=>`<option value="${x}">${x?ESF[x]:l.length>1?'Recomendado (el del modelo)':m==='auto'?'Según el video':'No tiene niveles'}</option>`).join('');sel.value=l.includes(v)?v:'';sel.disabled=l.length<2}
-function pintaMotor(){const k=$('#setEngine').value,c=!!CLI[k];document.querySelectorAll('.mcl').forEach(x=>x.classList.toggle('hidden',c||k==='gemini'));document.querySelectorAll('.mcli').forEach(x=>x.classList.toggle('hidden',!c));if(c){$('#setCliModel').value=cfg(k+'Model');$('#cliNote').textContent=k==='codex'?'Usa el programa oficial Codex con tu plan de ChatGPT. Los análisis descuentan del límite de Codex.':'Usa el programa oficial Antigravity con tu cuenta de Google. En prueba. Los análisis descuentan de tu cuota de Antigravity.'}}
-function pintaModelos(){for(const [k,ana] of [['a',true],['f',false]]){const M=$(`#set${k.toUpperCase()}Model`),E=$(`#set${k.toUpperCase()}Eff`);if(!M.options.length)M.innerHTML=opsModelo();M.value=cfg(k+'Model');E.innerHTML=Object.keys(ESF).map(x=>`<option value="${x}"></option>`).join('');E.value=cfg(k+'Eff');pintaEsf(E,M.value,ana)}}
+const NOTA_MOD={claude:'En Automático, Vistazo mira de qué se trata y elige: Sonnet para casi todo, Opus si hay código o texto chico. Más esfuerzo piensa más, tarda más y gasta más de tu plan.',
+  codex:'En Automático, Vistazo mira de qué se trata y elige: Terra para casi todo, Sol si hay código o texto chico, Luna para fichas simples. Usa la versión más nueva que tenga tu cuenta y descuenta del límite de Codex.',
+  agy:'En Automático, Vistazo mira de qué se trata y elige: Helium para casi todo, Neon si hay código o texto chico. Si tu cuenta no tiene ese modelo, usa el más parecido. Descuenta de tu cuota de Antigravity. En prueba.'};
+function pintaMotor(){const k=$('#setEngine').value;document.querySelectorAll('.mcl').forEach(x=>x.classList.toggle('hidden',k==='gemini'));if(k==='gemini')return;$('#modNote').textContent='El análisis mira los cuadros y escribe el informe. La ficha resume lo que enseña. '+NOTA_MOD[k];pintaModelos(k)}
+function pintaModelos(mk){const c=CLI[mk]?mk:'';for(const [k,ana] of [['A',true],['F',false]]){const M=$(`#set${k}Model`),E=$(`#set${k}Eff`),key=c?c+k:k.toLowerCase();M.innerHTML=opsModelo(false,c);M.value=cfg(key+'Model');E.innerHTML=Object.keys(ESF).map(x=>`<option value="${x}"></option>`).join('');E.value=cfg(key+'Eff');pintaEsf(E,M.value,ana)}}
+/* en «Opciones de este video», los modelos son los del motor de ese video */
+function pintaOpMod(){const e=$('#oEngine').value||cfg('engine'),k=CLI[e]?e:'',M=$('#oModel'),E=$('#oEff');if(M.dataset.k!==k||!M.options.length){M.dataset.k=k;M.innerHTML=opsModelo(true,k);M.value='';E.value=''}for(const x of [M,E])x.closest('.field').classList.toggle('hidden',e==='gemini');pintaEsf(E,M.value||cfg(k?k+'AModel':'aModel'),true,true)}
 const cfg=k=>{const v=ls.get(k,DEF[k]);if(VALID[k]&&!VALID[k].includes(v))return DEF[k];if((k==='subLang'||k==='gmodel'||k==='fichaDir')&&typeof v!=='string')return DEF[k];return v};
 let D=null,sample=null;
 const S={cli:{},localQ:[],starting:false,base:'',tools:{},keys:{},lib:[],folders:[],folder:null,editing:null,view:'',cur:null,job:null,who:null,picked:null,limits:null,chatBusy:false,chat:[]};
@@ -1281,7 +1313,7 @@ function renderTools(){const t=S.tools,rows=[
   if(cliCfg()){const k=cliCfg(),c=S.cli[k]||{};rows.splice(rows.length-2,2,['K',CLI[k].p,!c.exe?`Hace los análisis y las fichas con tu cuenta de ${k==='codex'?'ChatGPT':'Google'}. Tocá «Instalar ${CLI[k].p}»`:c.ok===false?'Está instalado: falta iniciar sesión una vez':`Hace los análisis y las fichas con tu cuenta de ${k==='codex'?'ChatGPT':'Google'}`,!!c.exe&&c.ok!==false])}
   $('#instCC').textContent=cliCfg()?(S.cli[cliCfg()]?.exe?'Iniciar sesión en ':'Instalar ')+CLI[cliCfg()].p:S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code';
   $('#toolList').innerHTML=rows.map(r=>`<div class="tool ${r[3]?'ok':''}"><div class="ic">${r[3]?'✓':r[0]}</div><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div><span class="stt mono">${r[3]?(r[0]==='C'?'Listo':'Instalado'):r[0]==='K'&&S.cc?'Falta la sesión':'Falta'}</span></div>`).join('');
-  if(!S.setDirty){pintaModelos();$('#setBase').value=S.base;$('#setEngine').value=cfg('engine');$('#setCliEff').value=cfg('cliEff');pintaMotor();$('#setDetail').value=cfg('detail');$('#setRes').value=String(cfg('res'));$('#setWhisper').value=cfg('whisper');$('#setDeep').value=cfg('deep');
+  if(!S.setDirty){$('#setBase').value=S.base;$('#setEngine').value=cfg('engine');pintaMotor();$('#setDetail').value=cfg('detail');$('#setRes').value=String(cfg('res'));$('#setWhisper').value=cfg('whisper');$('#setDeep').value=cfg('deep');
   $('#setFicha').value=cfg('ficha');$('#setVision').value=cfg('vision');$('#setFichaDir').value=cfg('fichaDir');$('#setLang').value=cfg('lang');$('#setSub').value=cfg('subLang')==='auto'?'':cfg('subLang');$('#setCookies').value=cfg('cookies');$('#setCookieMode').value=cfg('cookieMode');updCk();$('#setGModel').value=cfg('gmodel');$('#setYtGap').value=String(cfg('ytGap'));
   }for(const [id,k,st] of [['#kGemini','gemini','#stGemini'],['#kGroq','groq','#stGroq'],['#kOpenai','openai','#stOpenai']]){if(!S.keyDirty)$(id).value='';$(id).placeholder=S.keys[k]?'Escribí otra para cambiarla':'Pegá la clave';$(st).textContent=S.keys[k]?'Guardada':'Sin clave';$(st).classList.toggle('on',!!S.keys[k])}
   const nk=['gemini','groq','openai'].filter(k=>S.keys[k]).length;$('#kCount').textContent=nk?nk+' activa'+(nk>1?'s':''):'';
@@ -1418,7 +1450,7 @@ No mandes videos a analizar, no uses herramientas/vistazo.py ni la base de datos
 `;
   const PF=J(S.base,'fichas','pedido-'+m.id+'.md');
   try{await D.fs.mkdir(J(S.base,'fichas'),{recursive:true});await D.fs.writeFile(PF,req,'utf8');
-    if(cfg('fModel')==='auto'&&!m.auto)m.auto=recomendar(m,await readText(J(dir,'transcript.txt')));const mf=modeloFicha(m),args=['-p','Lee el archivo '+PF+' y segui sus instrucciones.','--model',mf.m,...(mf.e?['--effort',mf.e]:[]),/* solo ve la carpeta de este video y la de fichas: nunca las claves ni la cuenta */'--add-dir',dir,J(S.base,'fichas'),'--permission-mode','acceptEdits','--tools','Read,Write,Edit,Glob,Grep','--disallowedTools','Edit(./CLAUDE.md)','Edit(./herramientas/**)','Edit(./.claude/**)','--strict-mcp-config','--max-turns','40','--output-format','json'];
+    if(cfg('fModel')==='auto'&&!autoDe(m,''))m.auto=recomendar(m,await readText(J(dir,'transcript.txt')));const mf=modeloFicha(m,''),args=['-p','Lee el archivo '+PF+' y segui sus instrucciones.','--model',mf.m,...(mf.e?['--effort',mf.e]:[]),/* solo ve la carpeta de este video y la de fichas: nunca las claves ni la cuenta */'--add-dir',dir,J(S.base,'fichas'),'--permission-mode','acceptEdits','--tools','Read,Write,Edit,Glob,Grep','--disallowedTools','Edit(./CLAUDE.md)','Edit(./herramientas/**)','Edit(./.claude/**)','--strict-mcp-config','--max-turns','40','--output-format','json'];
     const [cmd,a]=/\.(cmd|bat)$/i.test(cc)?['cmd.exe',['/d','/c',cc,...args]]:[cc,args];
     let p=null;const r=await Promise.race([new Promise((res,rej)=>{try{p=D.childProcess.spawn(cmd,a,{cwd:FD()});let out='',err='';p.stdout.on('data',x=>out+=x);p.stderr.on('data',x=>err+=x);p.on('error',rej);p.on('close',code=>res({code,out,err}))}catch(e){rej(e)}}),sleep(20*60*1000).then(()=>null)]);
     if(!r){try{p?.kill()}catch{}throw new Error('Claude Code tardó más de 20 minutos.')}
@@ -1637,7 +1669,7 @@ function normOpts(o={}){
   const mf=o.maxFrames!=null&&String(o.maxFrames).trim()!==''?parseInt(o.maxFrames,10):null;const fp=o.fps!=null&&String(o.fps).trim()!==''?parseFloat(o.fps):null;
   if(mf!=null&&!(mf>0))throw new Error('Máx. fotogramas tiene que ser un número positivo.');
   if(fp!=null&&!(fp>0))throw new Error('FPS tiene que ser un número positivo.');
-  const n={question:String(o.question||'').slice(0,4000),model:VALID.aModel.includes(o.model)?o.model:null,effort:o.effort&&ESF[o.effort]?o.effort:null,
+  const n={question:String(o.question||'').slice(0,4000),model:Object.keys(CLI).concat('').some(k=>validoEn(k,o.model))?o.model:null,effort:o.effort&&ESF[o.effort]?o.effort:null,
     engine:VALID.engine.includes(o.engine)?o.engine:cfg('engine'),
     detail:['transcript','efficient','balanced','token-burner'].includes(o.detail)?o.detail:cfg('detail'),
     start:parseTime(o.start),end:parseTime(o.end),timestamps:ts,maxFrames:mf,fps:fp==null?null:Math.min(2,fp),
@@ -1647,7 +1679,7 @@ function normOpts(o={}){
     referer:(()=>{const r=String(o.referer||'').trim();if(!r||r.toLowerCase()==='auto')return '';if(REFS[r.toLowerCase()]||/^https:\/\/[^\s]+$/i.test(r))return r;throw new Error('Sitio de origen: escribí skool, whop o una dirección https://')})()};
   if(n.start!=null&&n.end!=null&&n.end<=n.start)throw new Error('“Hasta” tiene que ser mayor que “Desde”.');
   return n}
-function renderOptsSum(){if(!$('#optsSum'))return;$('#optsSum').textContent=`· ${cfg('engine')==='gemini'?'Gemini':cliCfg()?CLI[cliCfg()].n:nomModelo(cfg('aModel'))} · ${DETAIL_LBL[cfg('detail')]} · ${cfg('res')} px`}
+function renderOptsSum(){if(!$('#optsSum'))return;pintaOpMod();$('#optsSum').textContent=`· ${cfg('engine')==='gemini'?'Gemini':cliCfg()?CLI[cliCfg()].n+(nomFam(cliCfg(),cfg(cliCfg()+'AModel'))?' '+nomFam(cliCfg(),cfg(cliCfg()+'AModel')):''):nomModelo(cfg('aModel'))} · ${DETAIL_LBL[cfg('detail')]} · ${cfg('res')} px`}
 
 /* ---------- subtítulos (misma regla que la skill) ---------- */
 function selectCaption(info,language='auto'){
@@ -2118,7 +2150,7 @@ ${ctx}`;
   if(outEl)outEl.innerHTML='<p class="note">Pensando…</p>';
   const tb=hasThumb?await D.fs.readFile(J(dir,meta.thumb)).then(d=>new Blob([d],{type:/\.png$/i.test(meta.thumb)?'image/png':/\.webp$/i.test(meta.thumb)?'image/webp':'image/jpeg'})).catch(()=>null):null;
   const r=await sample(prompt,{signal:ctl.signal,cache:false,...(tb?{images:[tb]}:{}),onText:({text})=>{if(outEl)outEl.innerHTML=reportHtml(text,meta.duration)}});
-  await D.fs.writeFile(J(dir,'analysis.md'),r.text,'utf8');meta.modelo=quien(meta,modeloAna(o,meta));meta.analyzedAt=Date.now();bar(1);return r.text}
+  await D.fs.writeFile(J(dir,'analysis.md'),r.text,'utf8');meta.modelo=motorDe(meta)&&S.job?.modUsado?`${CLI[motorDe(meta)].n} · ${S.job.modUsado} · esfuerzo ${ESF[S.job.modE].toLowerCase()}`:quien(meta,modeloAna(o,meta));meta.analyzedAt=Date.now();bar(1);return r.text}
 const GAPI='https://generativelanguage.googleapis.com';
 function gErr(r){let m=r.body||r.err;try{let d=JSON.parse(r.body);if(Array.isArray(d))d=d[0];m=d.error.message}catch{}
   const c=r.status===401||r.status===403||/api key/i.test(m)?'clave: revisá tu clave de Gemini':r.status===429?'cuota: la clave llegó a su límite':r.status>=500?'servicio: error de Google, probá en un rato':r.status===0?'red: no pude conectar con Google':'rechazado: el video puede ser privado, no compatible o muy largo';
@@ -3223,11 +3255,11 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.closest?.('#vTools'
 document.addEventListener('change',e=>{const t=e.target;if(t.closest?.('#vTools')&&/^set/.test(t.id||''))S.setDirty=true});
 $('#saveSet').onclick=async()=>{S.setDirty=false;const b=$('#setBase').value.trim().replace(/^"+|"+$/g,'').replace(/[\\/]+$/,'');if(!b){flash('Poné una carpeta.');return}
   try{await D.fs.mkdir(b,{recursive:true})}catch(e){flash('No pude usar esa carpeta: '+(e.message||e));return}
-  ls.set('base',b);for(const k of ['aModel','aEff','fModel','fEff'])ls.set(k,$('#set'+k[0].toUpperCase()+k.slice(1)).value);S.sinMod='';const ek=$('#setEngine').value,antes=cfg('engine');if(CLI[ek]){ls.set(ek+'Model',$('#setCliModel').value.trim());ls.set('cliEff',$('#setCliEff').value)}ls.set('engine',ek);if(CLI[ek])ponerSkill(ek).catch(()=>{});if(ek!==antes)setTimeout(()=>ccState().catch(()=>{}),50);ls.set('detail',$('#setDetail').value);ls.set('res',+$('#setRes').value);ls.set('whisper',$('#setWhisper').value);ls.set('deep',$('#setDeep').value);ls.set('ficha',$('#setFicha').value);ls.set('vision',$('#setVision').value);ls.set('fichaDir',$('#setFichaDir').value.trim().replace(/^"+|"+$/g,'').replace(/[\\/]+$/,'')||DEF.fichaDir);S.fichaMap=null;
+  ls.set('base',b);S.sinMod='';const ek=$('#setEngine').value,antes=cfg('engine');if(ek!=='gemini')for(const k of ['AModel','AEff','FModel','FEff'])ls.set(CLI[ek]?ek+k:k[0].toLowerCase()+k.slice(1),$('#set'+k).value);for(const c of Object.values(S.cli)){c.lista=null;c.malos=null}ls.set('engine',ek);if(CLI[ek])ponerSkill(ek).catch(()=>{});if(ek!==antes)setTimeout(()=>ccState().catch(()=>{}),50);ls.set('detail',$('#setDetail').value);ls.set('res',+$('#setRes').value);ls.set('whisper',$('#setWhisper').value);ls.set('deep',$('#setDeep').value);ls.set('ficha',$('#setFicha').value);ls.set('vision',$('#setVision').value);ls.set('fichaDir',$('#setFichaDir').value.trim().replace(/^"+|"+$/g,'').replace(/[\\/]+$/,'')||DEF.fichaDir);S.fichaMap=null;
   ls.set('lang',$('#setLang').value);ls.set('subLang',$('#setSub').value.trim()||'auto');ls.set('cookies',$('#setCookies').value);ls.set('cookieMode',$('#setCookieMode').value);ls.set('gmodel',$('#setGModel').value.trim()||DEF.gmodel);ls.set('ytGap',Math.max(0,Math.min(300,parseInt($('#setYtGap').value,10)||0)));
   S.base=b;await loadKeys();renderOptsSum();await checkTools();await loadLib();flash('Ajustes guardados.')};
 $('#setAModel').addEventListener('change',e=>pintaEsf($('#setAEff'),e.target.value,true));$('#setFModel').addEventListener('change',e=>pintaEsf($('#setFEff'),e.target.value));
-$('#oModel').innerHTML=opsModelo(true);pintaEsf($('#oEff'),'sonnet',true,true);$('#oModel').addEventListener('change',e=>pintaEsf($('#oEff'),e.target.value||cfg('aModel'),true,true));
+pintaOpMod();$('#oModel').addEventListener('change',pintaOpMod);$('#oEngine').addEventListener('change',pintaOpMod);
 $('#saveKeys').onclick=async()=>{S.keyDirty=false;for(const [id,k] of [['#kGemini','gemini'],['#kGroq','groq'],['#kOpenai','openai']]){const v=$(id).value.trim();if(v)S.keys[k]=v}
   try{await saveKeys();renderTools();flash('Claves guardadas en tu PC.')}catch(e){flash('No pude guardar: '+(e.message||e))}};
 $('#clearKeys').onclick=async()=>{S.keys={};try{await saveKeys()}catch{}renderTools();flash('Claves borradas.')};

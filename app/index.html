@@ -966,17 +966,11 @@ if(!ls.get('modAuto',false)){for(const [k,v] of [['a','sonnet'],['f','opus']])if
 function recomendar(m,txt,v={},k=''){const N=x=>x==null||!isFinite(+x)?null:Math.max(0,Math.min(3,Math.round(+x))),texto=N(v.texto),apr=N(v.aprender),min=(+m.duration||0)/60,cpm=+m.rhythm?.cpm||0,largo=String(txt||'').length,pdf=m.kind==='pdf',det=m.opts?.detail;let a,f;
   if(pdf)a=['sonnet','medium','es un documento'];
   else if(det==='transcript')a=['sonnet','low','solo se usa lo que se dice'];
-  else if(texto===3&&min<=40)a=['opus','medium','hay código, planillas o texto chico que leer bien'];
-  else if(texto===3)a=['sonnet','high','hay texto chico que leer, pero es muy largo: así cuida tu plan'];
-  else if(texto===2)a=['sonnet','high','muestra programas o páginas en pantalla'];
-  else if(cpm>=30)a=['sonnet','high',`tiene edición rápida (${Math.round(cpm)} cortes por minuto)`];
-  else if(cpm>0&&cpm<=6&&min>=8&&largo>1800)a=['sonnet','low','es casi todo alguien hablando, con pocos cortes'];
-  else a=['sonnet','medium','no tiene nada que pida más'];
+  else if(texto!=null&&texto<2&&min>0&&min<=2&&cpm<30)a=['sonnet','medium','es corto y simple'];
+  else a=['sonnet','high',texto===3?'hay código, planillas o texto chico que leer bien':texto===2?'muestra programas o páginas en pantalla':cpm>=30?`tiene edición rápida (${Math.round(cpm)} cortes por minuto)`:cpm>0&&cpm<=6&&min>=8&&largo>1800?'es casi todo alguien hablando':'así no se escapan detalles'];
   if(a[1]==='low'&&m.opts?.question)a=['sonnet','medium','hiciste una pregunta puntual'];
-  if(pdf&&largo>60000||apr===3&&min>=25||apr===2&&min>=45)f=['opus','medium',pdf?'es un documento largo':'es largo y enseña mucho'];
-  else if(apr===3)f=['sonnet','high','enseña pasos concretos'];
-  else if(!pdf&&(apr===0||largo<1500))f=['sonnet','low','tiene poco para aprender'];
-  else f=['sonnet','medium','tiene un contenido común'];
+  if(!pdf&&(apr===0||largo<1500))f=['sonnet','low','tiene poco para aprender'];
+  else f=['opus','medium',pdf?'es un documento':apr===3?'enseña pasos concretos':'tiene ideas para guardar'];
   const o=(x,q)=>{const [mo,e]=k?FAM[k][q][x[0]+'-'+x[1]]:x;return {m:mo,e,por:x[2]}};return {a:o(a,'a'),f:o(f,'f'),...(k?{k}:{})}}
 /* una mirada rápida con Haiku (4 cuadros y un poco de lo que se dice) para saber qué tipo de video es */
 async function elegirModelo(dir,meta,txt){delete meta.auto;const ck=motorDe(meta),mio=meta.opts?.model&&meta.opts.model!=='auto'&&validoEn(ck,meta.opts.model),fijo=cfg(ck?ck+'AModel':'aModel')!=='auto'&&meta.opts?.model!=='auto';if((mio||fijo)&&(cfg(ck?ck+'FModel':'fModel')!=='auto'||cfg('ficha')==='off')){pintaMod(meta);return}
@@ -1151,9 +1145,9 @@ function conModelo(raw){const cl=o=>o.motor||motorDe(S.job?.meta);const op=()=>{
   f.json=(p,o={})=>{if(cl(o))return cliJson(cl(o),p,o);const x={...op(),...o};for(const k in x)if(x[k]===undefined)delete x[k];return raw.json(p,x)};f.limits=()=>raw.limits();return f}
 const opsModelo=(vac,k)=>k?(vac?'<option value="">Según ajustes</option>':'')+`<option value="auto">Automático (recomendado)</option><optgroup label="${FAM[k].g}">${FAM[k].l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup><option value="defecto">El que trae ${CLI[k].p}</option>`:(vac?'<option value="">Según ajustes</option>':'')+'<option value="auto">Automático (recomendado)</option>'+MODELOS.map(([g,l])=>`<optgroup label="${g}">${l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('');
 function pintaEsf(sel,m,ana,vac){const v=sel.value,l=nivelesDe(m,ana);sel.innerHTML=(vac?'<option value="">Según ajustes</option>':'')+l.filter(x=>!vac||x).map(x=>`<option value="${x}">${x?ESF[x]:l.length>1?'Recomendado (el del modelo)':m==='auto'?'Según el video':'No tiene niveles'}</option>`).join('');sel.value=l.includes(v)?v:'';sel.disabled=l.length<2}
-const NOTA_MOD={claude:'En Automático, Vistazo mira de qué se trata y elige: Sonnet para casi todo, Opus si hay código o texto chico. Más esfuerzo piensa más, tarda más y gasta más de tu plan.',
-  codex:'En Automático, Vistazo mira de qué se trata y elige: Terra para casi todo, Sol si hay código o texto chico, Luna para fichas simples. Usa la versión más nueva que tenga tu cuenta y descuenta del límite de Codex.',
-  agy:'En Automático, Vistazo mira de qué se trata y elige: Helium para casi todo, Neon si hay código o texto chico. Si tu cuenta no tiene ese modelo, usa el más parecido. Descuenta de tu cuota de Antigravity. En prueba.'};
+const NOTA_MOD={claude:'En Automático, Vistazo mira de qué se trata y elige: Sonnet para el análisis, con más o menos esfuerzo, y Opus para la ficha si el video enseña algo. Más esfuerzo piensa más, tarda más y gasta más de tu plan.',
+  codex:'En Automático, Vistazo mira de qué se trata y elige: Terra para el análisis, con más o menos esfuerzo, Sol para la ficha y Luna si el video enseña poco. Usa la versión más nueva que tenga tu cuenta y descuenta del límite de Codex.',
+  agy:'En Automático, Vistazo mira de qué se trata y elige: Helium para el análisis, con más o menos esfuerzo, y Neon para la ficha si el video enseña algo. Si tu cuenta no tiene ese modelo, usa el más parecido. Descuenta de tu cuota de Antigravity. En prueba.'};
 function pintaMotor(){const k=$('#setEngine').value;document.querySelectorAll('.mcl').forEach(x=>x.classList.toggle('hidden',k==='gemini'));if(k==='gemini')return;$('#modNote').textContent='El análisis mira los cuadros y escribe el informe. La ficha resume lo que enseña. '+NOTA_MOD[k];pintaModelos(k)}
 function pintaModelos(mk){const c=CLI[mk]?mk:'';for(const [k,ana] of [['A',true],['F',false]]){const M=$(`#set${k}Model`),E=$(`#set${k}Eff`),key=c?c+k:k.toLowerCase();M.innerHTML=opsModelo(false,c);M.value=cfg(key+'Model');E.innerHTML=Object.keys(ESF).map(x=>`<option value="${x}"></option>`).join('');E.value=cfg(key+'Eff');pintaEsf(E,M.value,ana)}}
 /* en «Opciones de este video», los modelos son los del motor de ese video */

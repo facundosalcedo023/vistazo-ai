@@ -1,6 +1,6 @@
 {
-  "version": "1.7.3",
+  "version": "1.8.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Las transcripciones de YouTube ya no salen repetidas."
+  "notas": "El modo Automático elige mejor el modelo: análisis más completos y mejores fichas."
 }

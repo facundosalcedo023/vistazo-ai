@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.8.0
+- El modo Automático elige mejor. Las reglas de Claude salen de comparar modelos con los mismos videos: el análisis usa Sonnet con esfuerzo alto (medio si es corto y simple) y la ficha usa Opus con esfuerzo medio cuando el video enseña algo. ChatGPT y Gemini usan el equivalente de cada familia.
+- Lo que cada persona eligió a mano no cambia.
+
 ## 1.7.3
 - Arreglado: los subtítulos automáticos de YouTube se guardaban casi por triplicado. Ahora la transcripción queda limpia, se gasta menos plan y las palabras por minuto son las reales. Vale para los análisis nuevos.
 

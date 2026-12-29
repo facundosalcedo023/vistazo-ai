@@ -102,20 +102,18 @@ Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que
 
 | Análisis: cómo es el video | Claude | ChatGPT | Gemini |
 |---|---|---|---|
-| Código, planillas o texto chico, hasta 40 minutos | Opus, medio | Sol, medio | Neon, medio |
-| Lo mismo, pero más largo | Sonnet, alto | Terra, alto | Helium, alto |
-| Programas o páginas en pantalla, o edición rápida | Sonnet, alto | Terra, alto | Helium, alto |
-| Alguien hablando, con pocos cortes, desde 8 minutos | Sonnet, bajo | Terra, bajo | Helium, bajo |
-| El resto y los PDF | Sonnet, medio | Terra, medio | Helium, medio |
+| Casi todos: tutoriales, código, programas en pantalla, alguien hablando, videos muy visuales o largos | Sonnet, alto | Terra, alto | Helium, alto |
+| Hasta 2 minutos y simple, o un PDF | Sonnet, medio | Terra, medio | Helium, medio |
+| Detalle «Solo transcripción» (con una pregunta, sube a medio) | Sonnet, bajo | Terra, bajo | Helium, bajo |
 
 | Ficha: cuánto enseña | Claude | ChatGPT | Gemini |
 |---|---|---|---|
-| Curso o tutorial desde 25 minutos, charla útil desde 45, o PDF muy largo | Opus, medio | Sol, medio | Neon, medio |
-| Tutorial más corto | Sonnet, alto | Terra, alto | Helium, alto |
-| Contenido común | Sonnet, medio | Terra, medio | Helium, medio |
+| Enseña algo, o es un PDF | Opus, medio | Sol, medio | Neon, medio |
 | Entretenimiento, o se dice muy poco | Sonnet, bajo | Luna, alto | Helium, bajo |
 
-**Si lo elige la persona, en Claude:** Sonnet para casi todo. Opus para el análisis si hay código, texto chico, planillas o edición muy rápida; gasta cerca del doble. Haiku es el que menos gasta, con menos detalle. Para las fichas suele alcanzar Sonnet, porque resumen un informe ya hecho. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
+Las reglas de Claude salen de comparar modelos con los mismos videos: 7 para el análisis y 4 para la ficha. Las de ChatGPT y Gemini son el equivalente de cada familia y no se compararon.
+
+**Si lo elige la persona, en Claude:** Sonnet con esfuerzo alto para el análisis. Opus con esfuerzo alto rindió casi igual en la comparación y gasta más: conviene para un video clave, porque a veces encuentra contradicciones que Sonnet pasa por alto. Para las fichas, Opus con esfuerzo medio. Haiku es el que menos gasta, con menos detalle. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
 
 **En ChatGPT:** Terra para casi todo, Sol o Astra para lo difícil, Luna para gastar poco. **En Gemini:** Helium para casi todo; Neon y Carbon para lo difícil, solo con planes pagos.
 

@@ -78,6 +78,19 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Actualizar:** se le puede pedir a Claude (sección 6). Si no, al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha). También se puede bajar el instalador de nuevo y abrirlo. En Mac y Linux, sin el botón, se actualiza pegando en la Terminal la misma línea con la que se instaló. Se conservan videos, carpetas, claves, ajustes y fichas.
 
+### Comparar un canal: antes contra ahora
+
+En **Canales**, pegar el link de un canal de YouTube (videos o Shorts) o de un perfil de TikTok y tocar **Comparar**. No baja los videos: lee la lista y sus vistas públicas.
+
+1. Vistazo marca solo desde qué video cambiaron las vistas. Se puede mover a mano con la barra.
+2. La tabla compara vistas, vistas por día, duración, frecuencia, títulos e interacción (en TikTok, también compartidos y guardados).
+3. **Explicar qué cambió**: Claude mira las miniaturas, los títulos y el comienzo de 4 videos de antes y 4 de ahora, y escribe qué hizo distinto. Usa el plan de Claude.
+4. **Analizar esos 8 a fondo**: los manda a la fila, en la carpeta Canales. Si después se toca **Volver a explicar**, usa esos análisis.
+
+**CTR y retención:** YouTube se los muestra solo al dueño del canal. Si el canal es propio, se suman con la tabla que exporta YouTube Studio (Estadísticas → Modo avanzado → Contenido → descargar CSV). En canales ajenos no se pueden saber. «Interés al final contra el principio» sale de lo más repetido y no es la retención. Instagram no deja leer la lista de un perfil.
+
+Las comparaciones quedan en la carpeta `canales` de los videos. La versión de Vistazo se ve arriba a la izquierda.
+
 ## 5. Ajustes 
 
 | Ajuste | Para qué |

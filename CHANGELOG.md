@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.10.0
+- Sección nueva: **Canales**. Compara los videos de antes y los de ahora de un canal de YouTube o un perfil de TikTok, encuentra desde cuál cambiaron las vistas y Claude explica qué hizo distinto.
+- Si el canal es tuyo, se pueden sumar el CTR y la retención reales con la tabla que exporta YouTube Studio.
+- La versión de Vistazo se ve arriba a la izquierda.
+
 ## 1.9.8
 - Arreglado: si Vistazo se abría dos veces, la segunda ventana cortaba el video que analizaba la primera («Se cortó: la app se cerró o se recargó…»). Ahora trabaja una sola: la otra avisa y espera.
 - Si se cierra la ventana en medio de un análisis, pregunta antes.

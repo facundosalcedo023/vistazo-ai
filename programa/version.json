@@ -1,6 +1,6 @@
 {
-  "version": "1.9.8",
+  "version": "1.10.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Los análisis ya no se cortan si Vistazo se abre dos veces, y pregunta antes de cerrarse en medio de uno. Además: símbolos y colores para las carpetas."
+  "notas": "Nueva sección Canales: compará los videos de antes y de ahora de un canal y mirá qué cambió. Además, los análisis ya no se cortan si Vistazo se abre dos veces."
 }

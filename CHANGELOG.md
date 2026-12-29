@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.13.0
+
+- En Ajustes hay una tarjeta nueva, «Tus videos y el programa»: guardar una copia de todos los videos, carpetas y fichas, recuperarla y desinstalar Vistazo.
+- Al desinstalar se elige qué hacer con los videos. Por defecto se guardan en una carpeta aparte, y recién después de comprobar que están todos se quita el programa.
+- Al instalar de nuevo, Vistazo encuentra la copia y ofrece recuperarla.
+- En Windows aparece en «Aplicaciones instaladas», con su botón Desinstalar.
+
 ## 1.12.0
 - Cada carpeta nueva aparece con un símbolo al azar, además del color. Se cambia cuando quieras.
 - Ventana nueva para actualizar: muestra qué trae la versión, el progreso paso a paso y las novedades al volver a abrir.

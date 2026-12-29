@@ -346,3 +346,12 @@ Si nada de esto alcanza: contar el mensaje exacto y qué se probó, y sugerir ab
 - No edita ni publica videos.
 - `/watch` no funciona en el chat de la web ni en el celular. En un proyecto, ver la sección 6.
 - Las versiones de Mac y Linux están en prueba.
+
+## Guardar los videos, recuperarlos y desinstalar
+
+Todo está en Ajustes → **Tus videos y el programa**. Lo hace la persona desde la app: no borres carpetas de Vistazo a mano ni con comandos.
+
+- **Guardar una copia:** duplica los videos, carpetas, análisis y fichas en otra carpeta. No copia claves ni la sesión.
+- **Recuperar una copia:** suma lo que falta, sin pisar ni duplicar. La copia sigue en su lugar.
+- **Desinstalar Vistazo:** por defecto mueve los videos a «Vistazo AI - Mis videos», al lado de la carpeta de Vistazo, comprueba que estén todos y después quita el programa. Si la persona elige borrarlos, lo tiene que confirmar. No toca Claude Code.
+- En Windows también se desinstala desde Configuración → Aplicaciones → Aplicaciones instaladas.

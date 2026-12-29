@@ -2,6 +2,7 @@
 // Solo escucha en 127.0.0.1 y cada pedido lleva una clave que cambia en cada arranque.
 import http from 'node:http';import fs from 'node:fs';import fsp from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import crypto from 'node:crypto';
 import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import process from 'node:process';import {Buffer} from 'node:buffer';
+import {crear,REGISTRO} from './copia.mjs';
 const AQUI=path.dirname(fileURLToPath(import.meta.url)),RAIZ=path.dirname(AQUI),WIN=process.platform==='win32',MAC=process.platform==='darwin',APP='vistazo-ai';
 const BASE=path.join(RAIZ,'Videos'),FICHAS=path.join(RAIZ,'Análisis'),TOKEN=crypto.randomBytes(24).toString('hex');
 const leer=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''))}catch{return {}}};
@@ -81,7 +82,12 @@ async function nueva(){if(!REPO)return {hay:false};const r=await fetch(`https://
 let avance={e:'',p:0};
 async function copiar(de,a){await fsp.mkdir(a,{recursive:true});for(const e of await fsp.readdir(de,{withFileTypes:true})){const x=path.join(de,e.name),y=path.join(a,e.name);if(e.isDirectory())await copiar(x,y);else if(e.isFile()){const n=await fsp.readFile(x),v=await fsp.readFile(y).catch(()=>null);if(!v||!n.equals(v))await fsp.writeFile(y,n)}}}
 /* saca del programa los archivos que ya no existen en la versión nueva. Solo mira app y programa: los videos, carpetas, claves y ajustes están en otra parte */
-async function limpiar(de,a){for(const e of await fsp.readdir(a,{withFileTypes:true})){const x=path.join(de,e.name),y=path.join(a,e.name);if(/^(motor\.log|\.reinicio)$/.test(e.name))continue;if(!existe(x))await fsp.rm(y,{recursive:true,force:true}).catch(()=>{});else if(e.isDirectory())await limpiar(x,y)}}
+async function limpiar(de,a){for(const e of await fsp.readdir(a,{withFileTypes:true})){const x=path.join(de,e.name),y=path.join(a,e.name);if(/^(motor\.log|\.reinicio|\.desinstalar)$/.test(e.name))continue;if(!existe(x))await fsp.rm(y,{recursive:true,force:true}).catch(()=>{});else if(e.isDirectory())await limpiar(x,y)}}
+/* copia de los videos y desinstalación */
+let cerrando=false;const COPIA=crear({RAIZ,BASE,FICHAS,VER,WIN,MAC,di:(e,p)=>{avance={e,p}}}),PIDE_QUITAR=path.join(AQUI,'.desinstalar');
+const una=(()=>{let v=null;return g=>{if(v)throw new Error('Esperá a que termine lo que está en curso.');v=g();return v.finally(()=>{v=null})}})();
+/* figura en «Aplicaciones instaladas» de Windows, con su botón Desinstalar */
+async function registrar(){if(!WIN||process.env.VISTAZO_SIN_VENTANA||!existe(path.join(AQUI,'desinstalar.vbs')))return;const e=await ps(REGISTRO,{VZ_N:COPIA.NOMBRE,VZ_V:String(VER.version||''),VZ_R:RAIZ});if(e)log('registro',e)}
 let actualizando=null;const actualizar=()=>actualizando||=hacerActualizacion().finally(()=>{actualizando=null});
 async function hacerActualizacion(){avance={e:'bajar',p:2};const n=await nueva();if(!n.hay)throw new Error('Ya tenés la última versión.');const tmp=await fsp.mkdtemp(path.join(RAIZ,'.actualizacion-'));
   try{const r=await fetch(`https://codeload.github.com/${REPO}/${WIN?'zip':'tar.gz'}/refs/heads/${VER.rama||'main'}`,{signal:AbortSignal.timeout(180000)});if(!r.ok)throw new Error('GitHub respondió '+r.status);const z=path.join(tmp,'v.zip');const tot=+r.headers.get('content-length')||3e6,ps=[];let hay=0;for await(const b of r.body){ps.push(Buffer.from(b));hay+=b.length;avance={e:'bajar',p:Math.round(2+58*Math.min(1,hay/tot))}}await fsp.writeFile(z,Buffer.concat(ps));avance={e:'revisar',p:64};
@@ -103,13 +109,14 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
   if(u.pathname==='/api/ping')return json(res,{app:APP});
   if(h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])){res.writeHead(403);return res.end()}
   try{
-    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES)};
+    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES),desinstalar:existe(PIDE_QUITAR)||undefined};if(d.desinstalar)fs.rmSync(PIDE_QUITAR,{force:true});
       t=t.replace(/<head[^>]*>/i,m=>m+`<link rel="icon" href="/icono.png"><script>window.__VZ=${JSON.stringify(d).replace(/</g,'\\u003c')}</script><script src="/puente.js"></script>`);res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP,'x-content-type-options':'nosniff','referrer-policy':'no-referrer','cross-origin-resource-policy':'same-origin'});return res.end(t)}
     if(req.method==='GET'&&(u.pathname==='/puente.js'||u.pathname==='/icono.png')){const j=u.pathname==='/puente.js';res.writeHead(200,{'content-type':j?'text/javascript; charset=utf-8':'image/png','cache-control':'no-store','cross-origin-resource-policy':'same-origin'});return res.end(await fsp.readFile(path.join(AQUI,j?'puente.js':'vistazo.png')))}
     if((h['x-vistazo']||u.searchParams.get('t'))!==TOKEN){res.writeHead(403);return res.end()}
     if(u.pathname==='/api/vivo'){res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store'});res.write(': ok\n\n');abiertas++;const i=setInterval(()=>res.write(': .\n\n'),20000);res.on('close',()=>{clearInterval(i);abiertas--;ultima=Date.now()});return}
     if(req.method!=='POST'){res.writeHead(404);return res.end()}
     const q=u.pathname.slice(5),arch=()=>casa(decodeURIComponent(h['x-ruta']||''));
+    if(cerrando&&/^(fs\/(escribir|agregar|mkdir|rename|copyFile|rm)|ajustes|correr|claude)$/.test(q))throw new Error('Vistazo se está desinstalando.');
     if(q==='fs/leer'){const b=await fsp.readFile(arch());res.writeHead(200,{'content-type':'application/octet-stream','cache-control':'no-store'});return res.end(b)}
     if(q==='fs/escribir'||q==='fs/agregar'){const b=await cuerpo(req);await (q==='fs/agregar'?fsp.appendFile:fsp.writeFile)(arch(),b);return json(res,{r:null})}
     if(q==='ajustes'){const o=JSON.parse((await cuerpo(req)).toString('utf8'));await fsp.mkdir(path.dirname(AJUSTES),{recursive:true});await fsp.writeFile(AJUSTES+'.tmp',JSON.stringify(o));await fsp.rename(AJUSTES+'.tmp',AJUSTES);return json(res,{r:null})}
@@ -117,6 +124,8 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
     const a=JSON.parse((await cuerpo(req)).toString('utf8')||'{}');
     if(q==='correr')return correr(res,a);if(q==='matar'){matar(vivos.get(a.id));return json(res,{r:null})}
     if(q==='so')return json(res,{r:{platform:process.platform,arch:process.arch,release:os.release(),hostname:os.hostname(),homedir:os.homedir(),tmpdir:os.tmpdir(),username:os.userInfo().username,cpus:os.cpus().length,totalmem:os.totalmem(),uptime:os.uptime()}});
+    if(q==='copia/info')return json(res,{r:await COPIA.info(a)});if(q==='copia/lista')return json(res,{r:await COPIA.copias()});if(q==='copia/guardar')return json(res,{r:await una(()=>COPIA.guardar({ruta:a.ruta}))});if(q==='copia/recuperar')return json(res,{r:await una(()=>COPIA.recuperar(a))});
+    if(q==='desinstalar'){cerrando=true;for(const p of vivos.values())matar(p);try{const r=await una(()=>COPIA.desinstalar(a));json(res,{r});setTimeout(()=>process.exit(0),1200)}catch(e){cerrando=false;throw e}return}
     if(q==='avance')return json(res,{r:avance});if(q==='nueva')return json(res,{r:await nueva()});if(q==='actualizar'){const r=await actualizar();json(res,{r});setTimeout(()=>process.exit(75),400);return}
     const [g,f]=q.split('/'),T=g==='fs'?FS:g==='shell'?SHELL:null;if(!T||!Object.hasOwn(T,f)){res.writeHead(404);return res.end()}return json(res,{r:(await T[f](a))??null})
   }catch(e){const c=e.code&&!String(e.message).startsWith(e.code)?e.code+': ':'';if(!res.headersSent)json(res,{x:c+(e.message||e)},500);else res.end()}});
@@ -128,6 +137,6 @@ function ventana(){const u=`http://127.0.0.1:${puerto}/`;if(process.env.VISTAZO_
   spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
 async function esVistazo(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/ping`,{signal:AbortSignal.timeout(2500)});return (await r.json()).app===APP}catch{return false}}
 srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}if(await esVistazo()){ventana();setTimeout(()=>process.exit(0),1500);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
-srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});if(!re)ventana();
+srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});if(!re)ventana();registrar().catch(()=>{});
   setInterval(()=>{if(!abiertas&&Date.now()-ultima>60000){for(const p of vivos.values())matar(p);log('cerrado');process.exit(0)}},5000)});
 srv.listen(puerto,'127.0.0.1');

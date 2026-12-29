@@ -203,7 +203,14 @@ De todas las formas se reemplaza el programa viejo y **se conserva todo lo tuyo*
 
 ## Desinstalar
 
-Borrá los íconos y la carpeta `Vistazo AI`. Ojo: ahí adentro están tus videos y análisis.
+En Vistazo: **Ajustes → Tus videos y el programa → Desinstalar Vistazo**. En Windows también está en Configuración → Aplicaciones → Aplicaciones instaladas.
+
+Te pregunta qué hacer con tus videos:
+
+- **Guardarlos** (lo que viene marcado): quedan con sus carpetas, análisis y fichas en «Vistazo AI - Mis videos». Vistazo comprueba que estén todos antes de quitar el programa. Si lo volvés a instalar, te ofrece recuperarlos.
+- **Borrarlos:** se borra todo de tu computadora, y no se puede deshacer.
+
+Claude Code y tus otros programas no se tocan.
 
 ## Uso responsable
 

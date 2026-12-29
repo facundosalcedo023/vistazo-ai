@@ -217,6 +217,6 @@ Usalo para estudiar y con contenido al que tenés acceso. Los videos son de sus 
 
 ## Créditos
 
-Basado en [claude-video](https://github.com/bradautomates/claude-video) (MIT). Usa yt-dlp, ffmpeg, Deno, Whisper, sherpa-onnx, Poppler y rea-video, que se bajan de sus páginas oficiales. Ver `licencias`.
+Basado en [claude-video](https://github.com/bradautomates/claude-video) (MIT). Usa yt-dlp, ffmpeg, Deno, Whisper, sherpa-onnx, Poppler y rea-video, que se bajan de sus páginas oficiales. Los símbolos de las carpetas son del [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736) de 480 Design ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) y de [MingCute](https://github.com/Richard9394/MingCute) (Apache 2.0). Ver `licencias`.
 
 Vistazo AI es un proyecto independiente, no es un producto de Anthropic.

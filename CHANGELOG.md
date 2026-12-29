@@ -1,8 +1,11 @@
 # Cambios
 
+## 1.9.7
+- Símbolos nuevos para las carpetas, con buscador y dos estilos para elegir en el botón «Estilos»: Solar, en dos tonos (126), y MingCute, rellenos (150, con logos de redes).
+
 ## 1.9.6
 - Las carpetas nuevas salen con un color al azar, sin repetir el de las vecinas mientras haya colores libres. Se puede cambiar como siempre.
-- Símbolos para las carpetas: hay 84 para elegir, en el botón de la paleta («Color y símbolo»).
+- Símbolos para las carpetas, en el botón de la paleta («Color y símbolo»).
 
 ## 1.9.5
 - Los videos se ven siempre en el reproductor de la app, también mientras se analiza otro. Se quitó el botón «Abrir video»; el archivo está en «Ver archivos».

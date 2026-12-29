@@ -1,0 +1,7 @@
+Solar Icon Set, de 480 Design
+Origen: https://www.figma.com/community/file/1166831539721848736
+Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Vistazo AI usa 126 símbolos de este set (estilo Bold Duotone) para las carpetas.
+Cambios: se quitó el color fijo y se subió apenas la opacidad del segundo tono.

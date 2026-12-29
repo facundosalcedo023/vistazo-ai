@@ -34,7 +34,9 @@ public static class VzVentana {
       uint p; GetWindowThreadProcessId(h, out p); if (Array.IndexOf(pids, (int)p) < 0 || GetWindow(h, 4) != IntPtr.Zero) return true;
       StringBuilder c = new StringBuilder(64), t = new StringBuilder(300); GetClassName(h, c, 64); GetWindowText(h, t, 300);
       if (!c.ToString().StartsWith("Chrome_WidgetWin_") || t.Length == 0) return true;
-      if (visibles ? IsWindowVisible(h) : (!IsWindowVisible(h) && t.ToString().IndexOf("Vistazo AI") >= 0)) r.Add(h);
+      // solo las de Vistazo (mientras carga se llama 127.0.0.1): una extensión del navegador también puede abrir ventanas con este perfil
+      bool suya = t.ToString().IndexOf("Vistazo AI") >= 0;
+      if (visibles ? (IsWindowVisible(h) && (suya || t.ToString().StartsWith("127.0.0.1"))) : (!IsWindowVisible(h) && suya)) r.Add(h);
       return true; }, IntPtr.Zero);
     return r.ToArray();
   }
@@ -42,7 +44,7 @@ public static class VzVentana {
 '@
 [void][VzVentana]::SetProcessDPIAware()
 $perfil=Join-Path $Raiz 'Programa-ventana'; $cero=[IntPtr]::Zero
-$script:pids=@(); $script:mia=$cero; $script:lugar=$null; $script:quiere=''; $script:hasta=Get-Date; $script:buscado=[DateTime]::MinValue; $script:avisado=$false; $script:ocupado=$false
+$script:pids=@(); $script:mia=$cero; $script:lugar=$null; $script:quiere=''; $script:hasta=Get-Date; $script:buscado=[DateTime]::MinValue; $script:avisado=$false; $script:ocupado=$false; $script:quieta=$null
 function Di($t){ [Console]::Out.WriteLine($t); [Console]::Out.Flush() }
 function Procesos {
   $script:buscado=Get-Date
@@ -62,12 +64,13 @@ function Mostrar($h){
   if((Afuera $h) -and $script:lugar){ $p=$script:lugar; [void][VzVentana]::SetWindowPlacement($h,[ref]$p) }
   if(Afuera $h){ $r=New-Object VzVentana+RECT; [void][VzVentana]::GetWindowRect($h,[ref]$r); $a=[Windows.Forms.Screen]::PrimaryScreen.WorkingArea; $w=[Math]::Min($r.R-$r.L,$a.Width); $t=[Math]::Min($r.B-$r.T,$a.Height)
     [void][VzVentana]::SetWindowPos($h,$cero,$a.X+[int](($a.Width-$w)/2),$a.Y+[int](($a.Height-$t)/2),$w,$t,0x14) }
-  if(-not [VzVentana]::IsWindowVisible($h)){ [void][VzVentana]::ShowWindow($h,5) }
+  # Windows ignora el primer ShowWindow de un programa que arrancó escondido (este): si no se ve, se pide otra vez
+  for($i=0;$i -lt 2 -and -not [VzVentana]::IsWindowVisible($h);$i++){ [void][VzVentana]::ShowWindow($h,5) }
   [void][VzVentana]::SetForegroundWindow($h)
   # Windows a veces no deja pasar al frente: minimizar y restaurar lo consigue
   if([VzVentana]::GetForegroundWindow() -ne $h){ [void][VzVentana]::ShowWindow($h,6); [void][VzVentana]::ShowWindow($h,9); [void][VzVentana]::SetForegroundWindow($h) }
 }
-function Pedir($q,$seg){ $script:quiere=$q; $script:hasta=(Get-Date).AddSeconds($seg); $script:buscado=[DateTime]::MinValue }
+function Pedir($q,$seg){ $script:quiere=$q; $script:hasta=(Get-Date).AddSeconds($seg); $script:buscado=[DateTime]::MinValue; $script:quieta=$null }
 function Cerrar {
   Procesos; if(-not $script:pids.Count){ return }
   foreach($v in $true,$false){ foreach($h in [VzVentana]::Buscar([int[]]$script:pids,$v)){ [void][VzVentana]::PostMessage($h,0x10,$cero,$cero) } }
@@ -87,6 +90,8 @@ $icono.ContextMenu=$menu
 $icono.add_MouseClick({ if($_.Button -eq [Windows.Forms.MouseButtons]::Left){ Pedir 'mostrar' 5 } })
 $icono.add_BalloonTipClicked({ Pedir 'mostrar' 5 })
 
+# se busca una sola vez: preguntarlo cada 200 ms con Get-Process gasta procesador todo el día
+$elMotor=[Diagnostics.Process]::GetProcessById($Motor)
 $entrada=New-Object IO.StreamReader ([Console]::OpenStandardInput())
 $script:linea=$entrada.ReadLineAsync()
 $reloj=New-Object Windows.Forms.Timer; $reloj.Interval=200
@@ -106,14 +111,17 @@ $reloj.add_Tick({
         'fin' { Cerrar; Terminar; return }
       }
     }
-    if(-not (Get-Process -Id $Motor -ErrorAction SilentlyContinue)){ Terminar; return }
+    if($elMotor.HasExited){ Terminar; return }
     if($script:quiere){
       if(((Get-Date)-$script:buscado).TotalMilliseconds -ge 600){ Procesos }
       $h=Ventana
       if($script:quiere -eq 'ocultar'){
-        if($h -ne $cero -and [VzVentana]::IsWindowVisible($h)){
-          [void][VzVentana]::ShowWindow($h,0); $script:quiere=''
-          if(-not $script:avisado){ $script:avisado=$true; $icono.ShowBalloonTip(6000,'Vistazo sigue abierto','Está acá, junto al reloj. Para cerrarlo del todo: clic derecho en el ícono y «Salir de Vistazo».','None') }
+        if($h -ne $cero){
+          # suele nacer ya escondida: si sigue así 2 segundos, está hecho
+          if([VzVentana]::IsWindowVisible($h)){ [void][VzVentana]::ShowWindow($h,0); $script:quiere='' }
+          elseif(-not $script:quieta){ $script:quieta=Get-Date }
+          elseif(((Get-Date)-$script:quieta).TotalSeconds -ge 2){ $script:quiere='' }
+          if(-not $script:quiere -and -not $script:avisado){ $script:avisado=$true; $icono.ShowBalloonTip(6000,'Vistazo sigue abierto','Está acá, junto al reloj. Para cerrarlo del todo: clic derecho en el ícono y «Salir de Vistazo».','None') }
         }
       } elseif($h -ne $cero){
         # recién abierta: si ya se ve, no se toca

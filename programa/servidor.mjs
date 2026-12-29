@@ -137,7 +137,10 @@ function navegador(){const E=process.env,c=[];for(const b of [E['ProgramFiles(x8
   else if(!WIN)for(const n of ['google-chrome-stable','google-chrome','chromium','chromium-browser','microsoft-edge-stable','microsoft-edge','brave-browser','vivaldi'])for(const b of [...String(E.PATH||'').split(':').filter(Boolean),'/usr/bin','/snap/bin'])c.push(path.join(b,n));
   return c.find(f=>fs.existsSync(f))}
 function ventana(oculta=false){const u=`http://127.0.0.1:${puerto}/`;if(process.env.VISTAZO_SIN_VENTANA)return;lanzada=Date.now();vista=false;naceOculta=oculta;const x=navegador();if(!x){SHELL.abrirUrl({u}).catch(e=>log(e.message));return}
-  spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860',...(oculta?['--window-position=-32000,-32000']:[]),'--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
+  const a=['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860',...(oculta?['--window-position=-32000,-32000']:[]),'--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'];
+  /* en Windows, Deno arranca todo con la orden de nacer escondido: para la ventana que sí se tiene que ver, la abre «start», que no la lleva. Las rutas van por variables para no pelear con las comillas */
+  if(WIN&&!oculta){const env={...process.env,VZ_X:x};a.forEach((v,i)=>env['VZ_A'+i]=v);spawn('cmd.exe',['/d','/s','/c',`"start "" "%VZ_X%" ${a.map((_,i)=>`"%VZ_A${i}%"`).join(' ')}"`],{env,cwd:os.tmpdir(),detached:true,windowsHide:true,windowsVerbatimArguments:true,stdio:'ignore'}).unref();return}
+  spawn(x,a,{detached:true,stdio:'ignore'}).unref()}
 /* ---------- segundo plano (Windows): ícono junto al reloj ----------
    Los análisis corren dentro de la ventana, así que para seguir trabajando tiene que existir una. Al cerrarla con la X se abre otra escondida, y el ícono la muestra.
    bandeja.ps1 maneja el ícono y las ventanas; se hablan con una palabra por línea. Sin ícono, todo funciona como antes: al cerrar la ventana, Vistazo se cierra. */

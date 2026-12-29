@@ -41,14 +41,14 @@ Vale para YouTube, Skool, Whop, TikTok, Instagram, Pinterest, Loom, Vimeo, otros
 
 ## Canales y listas
 
-`info` expande el canal, con vistas y sección (Videos, Shorts, Live); en canales grandes usar `--limite`. Junto con la carpeta, preguntar qué videos: los últimos, los más vistos o todos, y decir cuántos son y que se analizan de a uno. Sugerir una subcarpeta con el nombre del canal. No mandar los que ya están guardados.
+`info` expande el canal, con vistas, fecha aproximada y sección (Videos, Shorts, Live); en canales grandes usar `--limite`. Junto con la carpeta, preguntar qué videos: los últimos, los más vistos o todos, y decir cuántos son y que se analizan de a uno. Sugerir una subcarpeta con el nombre del canal. No mandar los que ya están guardados.
 
 Al empezar una sesión en la que quedaron cosas a medias, `vistazo pendientes` muestra los videos mandados desde el chat que terminaron sin ficha. Si pasaron más de 15 minutos, avisar antes de escribirlas.
 
 ## Carpetas
 
 - Con un video: alcanza con poner la ruta en `--carpeta`.
-- Vacía: `vistazo crear "A/B"`. Aparece en la app en unos segundos, o al abrirla.
+- Vacía: `vistazo crear "A/B"`. La crea la app en unos segundos; si está cerrada, el pedido queda guardado y la crea al abrirse. No escribir `library.json` a mano.
 - La barra separa subcarpetas. Si una carpeta la tiene en su nombre, `pedido` y `crear` se niegan a usarla: pedirle a la persona que la renombre en la app.
 - No borrar, renombrar ni mover carpetas o videos sin que lo pida.
 

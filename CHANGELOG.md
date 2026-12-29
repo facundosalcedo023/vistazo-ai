@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.11.2
+- Arreglado: un video pedido desde Claude se perdía si se pausaba la cola o se cerraba Vistazo a mitad del análisis. Ahora vuelve solo a la cola, y ningún pedido queda sin respuesta.
+- Si el informe ya estaba escrito al pausar o cerrar, se guarda en vez de empezar de nuevo.
+- Cuando un análisis a medias va a la Papelera, el aviso lo dice. Queda anotado, con el motivo, en `Videos/papelera.log`.
+- «Reintentar» guarda la cola antes de mover los intentos anteriores, y avisa si alguno no se pudo mover.
+- Las carpetas creadas desde Claude ya no se pueden perder: las crea la app.
+- Un video queda «listo» solo si tiene su informe, el video, los fotogramas y la transcripción.
+- No se puede eliminar un video mientras se analiza.
+- El informe describe la miniatura con más detalle.
+- `vistazo info` muestra la fecha de publicación y, en un video suelto, los idiomas del audio.
+
 ## 1.11.1
 - En la cola, un clic en el video que se está analizando abre su progreso.
 - La dirección de la carpeta se puede estirar hasta el borde del recuadro para leerla completa.

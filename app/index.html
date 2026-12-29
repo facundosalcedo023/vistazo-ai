@@ -976,7 +976,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.11.1';
+const VERSION='1.11.2';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -1400,11 +1400,19 @@ async function curl(args,h){const r=await run('curl.exe',['-sS','-w','\n%{http_c
 
 /* ---------- biblioteca ---------- */
 const VD=()=>J(S.base,'videos');
+/* todo lo que Vistazo manda solo a la Papelera queda anotado en papelera.log, con el motivo */
+async function papelera(dir,por){await D.shell.trashItem(dir);const f=J(S.base,'papelera.log'),l=`${new Date().toISOString()} | ${por} | ${dir}\n`;try{if(D.fs.appendFile)await D.fs.appendFile(f,l,'utf8');else await D.fs.writeFile(f,(await readText(f)).slice(-200000)+l,'utf8')}catch{}}
+/* qué le falta a un análisis para estar completo; lista vacía = está todo */
+async function falta(dir,m){const F=[],hay=(...p)=>D.fs.exists(J(dir,...p)).catch(()=>false),fr=m.frames||[];if(!(await readText(J(dir,'analysis.md'))).trim())F.push('el informe');if(m.video&&!await hay(m.video))F.push('el video');
+  if(fr.length&&!(await hay('frames',fr[0].file)&&await hay('frames',fr[fr.length-1].file)))F.push('los fotogramas');if(m.txCount&&!await hay('transcript.txt'))F.push('la transcripción');return F}
+const incompleto=F=>`Quedó incompleto: falta ${F.join(', ')}. Tocá «Reintentar» para hacerlo de nuevo.`;
 async function saveMeta(dir,m){const k={...m};delete k.dir;await D.fs.writeFile(J(dir,'meta.json'),JSON.stringify(k,null,1),'utf8')}
 async function readText(p){try{return await D.fs.readFile(p,'utf8')}catch{return ''}}
 const LF=()=>J(S.base,'library.json');
-async function loadFolders(){try{const j=JSON.parse(await D.fs.readFile(LF(),'utf8'));S.folders=(j.folders||[]).filter(f=>f&&f.id&&f.name);S.order=j.order&&typeof j.order==='object'?j.order:(S.order||{})}catch{S.folders=S.folders||[];S.order=S.order||{}}}
-async function saveFolders(){await D.fs.writeFile(LF(),JSON.stringify({folders:S.folders,order:S.order||{}},null,1),'utf8')}
+async function loadFolders(){try{const j=JSON.parse(await D.fs.readFile(LF(),'utf8'));S.folders=(j.folders||[]).filter(f=>f&&f.id&&f.name);for(const f of S.folders)vistas.add(f.id);S.order=j.order&&typeof j.order==='object'?j.order:(S.order||{})}catch{S.folders=S.folders||[];S.order=S.order||{}}}
+/* carpetas que la app ya conoce: si en el disco hay una que nunca vio, la creó otro programa y no se pisa */
+const vistas=new Set();
+async function saveFolders(){for(const f of S.folders)vistas.add(f.id);const j=await readJ(LF());for(const f of j?.folders||[])if(f&&f.id&&f.name&&!vistas.has(f.id)){vistas.add(f.id);S.folders.push(f)}await D.fs.writeFile(LF(),JSON.stringify({folders:S.folders,order:S.order||{}},null,1),'utf8')}
 const fById=id=>S.folders.find(f=>f.id===id);
 function fpath(id){const out=[];let f=fById(id),g=0;while(f&&g++<50){out.unshift(f);f=fById(f.parent)}return out}
 const folderOf=m=>m.folder&&fById(m.folder)?m.folder:null;
@@ -1426,7 +1434,7 @@ async function loadLib(){const lib=[],ids=new Set();await loadFolders();
   const walk=async(dir,depth)=>{let es=[];try{es=await cupo(()=>D.fs.readdir(dir))}catch{return}
     await Promise.all(es.map(async e=>{if(!e.isDirectory)return;const d=J(dir,e.name);
       let m=null;try{m=JSON.parse(await cupo(()=>D.fs.readFile(J(d,'meta.json'),'utf8')))}catch{}
-      if(m&&m.id){m.dir=d;if(m.status==='esperando-claude'&&await D.fs.exists(J(d,'analysis.md'))){m.status='listo';m.analyzedAt=Date.now();await saveMeta(d,m)}else if(m.status==='procesando'&&S.job?.id!==m.id&&!S.ranIds?.has(m.id)){m.status='error';m.error='Se cortó: Vistazo se cerró o se recargó mientras lo analizaba. Tocá «Volver a analizar» y dejá la ventana abierta hasta que termine (la podés minimizar).';await saveMeta(d,m)}if(!ids.has(m.id)){ids.add(m.id);lib.push(m)}}
+      if(m&&m.id){m.dir=d;if(m.status==='esperando-claude'&&await D.fs.exists(J(d,'analysis.md'))){m.status='listo';m.analyzedAt=Date.now();await saveMeta(d,m)}else if(m.status==='procesando'&&S.job?.id!==m.id&&!S.ranIds?.has(m.id)&&!(await falta(d,m)).length){m.status='listo';m.sinRepaso=true;m.analyzedAt=Date.now();delete m.error;await saveMeta(d,m)}else if(m.status==='procesando'&&S.job?.id!==m.id&&!S.ranIds?.has(m.id)){m.status='error';m.error='Se cortó: Vistazo se cerró o se recargó mientras lo analizaba. Tocá «Volver a analizar» y dejá la ventana abierta hasta que termine (la podés minimizar).';await saveMeta(d,m)}if(!ids.has(m.id)){ids.add(m.id);lib.push(m)}}
       else if(depth<12)await walk(d,depth+1)}))};
   try{await D.fs.mkdir(VD(),{recursive:true});await walk(VD(),0)}catch(e){flash('No pude leer la carpeta: '+(e.message||e))}
   lib.sort((a,b)=>b.createdAt-a.createdAt);S.lib=lib;S.libFresh=true;if(S.cur){const c=lib.find(x=>x.id===S.cur.id);if(c)S.cur=c}renderLib();
@@ -1546,7 +1554,7 @@ async function saveDesc(){const m=S.cur;if(!m)return;const v=$('#descIn').value.
   if(v===descOf(m)){descDirty=false;updDescBtn();return}await patchMeta(m.id,m.dir,{desc:v===(m.description||'')?null:v});descDirty=false;
   updDescBtn();$('#descSt').textContent='Guardado ✓';$('#descSt').classList.add('ok');$('#descReset').classList.toggle('hidden',vidOf(m.id)?.desc==null||!m.description)}
 /* ---------- cola en la nube: /watch desde cualquier chat sin permisos de carpeta ---------- */
-async function startDbQueue(){S.dbTaken=new Set();S.dbPending=[];try{S.db=await claude.use('db')}catch{S.db=null}if(!S.db)return;
+async function startDbQueue(){S.dbTaken=new Set();S.dbPending=[];try{S.db=await claude.use('db')}catch{S.db=null}if(!S.db)return;if(S.dbVolver){const v=S.dbVolver;S.dbVolver=null;libReady().then(()=>qstat({dbref:v.ref},v.x,v.e))}
   try{S.db.collection('jobs').where('state','==','pendiente').onSnapshot(sn=>{S.dbPending=sn.docs.filter(d=>d.exists);renderLQ();if(S.dbPending.length){sideLane();pollQueue()}},e=>console.warn('db',e))}catch(e){console.warn(e)}
   /* pedidos de Claude que quedaron a medias (se recargó o cerró la app): vuelven a la cola */
   for(const st of ['recibido','descargando','fotogramas','transcribiendo','analizando'])S.db.collection('jobs').where('state','==',st).get().then(r=>{for(const d of r.docs)if(!(S.job?.q?.dbref==='jobs/'+d.id))S.db.doc('jobs/'+d.id).update({state:'pendiente',updatedAt:Date.now(),resumed:true}).catch(()=>{})}).catch(()=>{});
@@ -1670,8 +1678,8 @@ async function commitFolder(){const name=($('#fname')?.value||'').trim().slice(0
   if(S.editing==='new'){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.folders.push(conColor({id,name,parent:S.folder||null},S.newCol));S.born=id;setTimeout(()=>{S.born=null},1200)}else{const f=fById(S.editing);if(f)f.name=name}
   S.editing=null;try{await saveFolders()}catch(e){flash('No pude guardar: '+(e.message||e))}await placeAll();renderLib()}
 let delF=null,delV=null;
-async function deleteVideo(id){await libReady();const m=S.lib.find(x=>x.id===id);if(!m)return;const out=animOut('v:'+id);
-  try{await D.shell.trashItem(m.dir);await out;delete thumbCache[id];S.lib=S.lib.filter(x=>x.id!==id);if(S.cur?.id===id)S.cur=null;renderLib();flash(`“${dispTitle(m).slice(0,60)}” se movió a la Papelera de reciclaje.`)}
+async function deleteVideo(id){await libReady();const m=S.lib.find(x=>x.id===id);if(!m)return;if(S.job?.id===id){flash('Ese video se está analizando. Pausá la cola o cancelalo antes de eliminarlo.');renderLib();return}const out=animOut('v:'+id);
+  try{await papelera(m.dir,'lo eliminó la persona');await out;delete thumbCache[id];S.lib=S.lib.filter(x=>x.id!==id);if(S.cur?.id===id)S.cur=null;renderLib();flash(`“${dispTitle(m).slice(0,60)}” se movió a la Papelera de reciclaje.`)}
   catch(e){const n=document.querySelector(`#lib [data-k="v:${CSS.escape(id)}"]`);if(n){n.getAnimations().forEach(a=>a.cancel());n.style.pointerEvents=''}flash('No pude eliminarlo: '+(e.message||e))}}
 /* borrar una carpeta quita los accesos directos que tiene adentro. Si algún video está solo ahí, pregunta qué hacer: nunca se pierde sin avisar */
 function askFolder(f,solo,accesos,sub){return new Promise(ok=>{const d=$('#delBox'),fin=v=>{d.classList.remove('on');document.removeEventListener('keydown',tecla,true);ok(v)},tecla=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(null)}},n=solo.length,u=n===1;
@@ -1685,7 +1693,7 @@ async function deleteFolder(id){await libReady();const f=fById(id);if(!f)return;
   const vs=S.lib.filter(m=>locsOf(m).some(en)),solo=vs.filter(m=>locsOf(m).every(en)),acc=vs.filter(m=>!solo.includes(m));let que='';
   if(solo.length){const fijo=cfg('delFolder');que=fijo!=='ask'?fijo:await askFolder(f,solo,acc.length,ids.length>1);if(!que){renderLib();return}}
   let mal=0,ido=0;for(const m of acc)await setLocs(m,locsOf(m).filter(l=>!en(l))).catch(()=>{mal++});
-  const queda=new Set();if(que==='borrar'){for(const m of solo)try{await D.shell.trashItem(m.dir);delete thumbCache[m.id];S.lib=S.lib.filter(x=>x.id!==m.id);if(S.cur?.id===m.id)S.cur=null;ido++}catch{mal++;await setLocs(m,[par]).catch(()=>{})}}
+  const queda=new Set();if(que==='borrar'){for(const m of solo)try{await papelera(m.dir,'se eliminó su carpeta');delete thumbCache[m.id];S.lib=S.lib.filter(x=>x.id!==m.id);if(S.cur?.id===m.id)S.cur=null;ido++}catch{mal++;await setLocs(m,[par]).catch(()=>{})}}
   else for(const m of solo){const ls=locsOf(m).map(l=>l===id?par:l);await setLocs(m,ls).catch(()=>{mal++});for(const l of ls)for(let x=en(l)?fById(l):null;x&&x.id!==id;x=fById(x.parent))queda.add(x.id)}
   /* las subcarpetas que todavía tienen videos propios suben un nivel */
   for(const x of S.folders)if(x.parent===id&&queda.has(x.id))x.parent=par;
@@ -2228,7 +2236,7 @@ ${o.question?`## Respuesta a tu pregunta — respondé directo esta pregunta: «
 ## Momentos clave — lista cronológica; cada ítem empieza con [MM:SS]. Combiná lo que se ve con lo que se dice.
 ## Qué se dice — ideas principales de lo hablado, con [MM:SS]. Si no hay transcripción, decilo en una línea.
 ## Pasos, técnicas o datos accionables — solo si el video enseña algo; si no, omití la sección.
-${motion||sound?`## Movimiento y sonido — ${motion?'cómo se mueve (cámara, gestos, acciones, animaciones y transiciones que más pesan)':''}${motion&&sound?' y ':''}${sound?'qué suena (música, instrumentos, efectos, risas, silencios) y cómo se dice (dónde sube, baja o cambia la voz)':''}, con [MM:SS] y para qué sirve cada recurso. Solo lo importante.\n`:''}## Análisis de outlier — la idea ganadora del video, al estilo de los análisis de MrBeast y vidIQ, con estos puntos en negrita: **Qué tan outlier es** (usá las métricas: vistas contra la mediana del canal, vistas por día, interacción, vistas contra seguidores; si faltan datos del canal, decilo y razoná con lo que hay), **La idea ganadora** (el concepto en una sola frase), **Empaque** (título y miniatura: qué promesa hacen, qué curiosidad, contraste o emoción usan${hasThumb?'; la miniatura va adjunta como imagen':''}), **Gancho** (qué pasa en los primeros segundos y por qué retiene), **Retención** (estructura, giros y los momentos más repetidos si hay mapa), **Por qué funcionó con esta audiencia**, **Cómo replicarlo** (3 ideas derivadas, cada una con título y concepto de miniatura). No inventes métricas que no estén en la evidencia: la retención promedio y el CTR no son públicos.
+${motion||sound?`## Movimiento y sonido — ${motion?'cómo se mueve (cámara, gestos, acciones, animaciones y transiciones que más pesan)':''}${motion&&sound?' y ':''}${sound?'qué suena (música, instrumentos, efectos, risas, silencios) y cómo se dice (dónde sube, baja o cambia la voz)':''}, con [MM:SS] y para qué sirve cada recurso. Solo lo importante.\n`:''}## Análisis de outlier — la idea ganadora del video, al estilo de los análisis de MrBeast y vidIQ, con estos puntos en negrita: **Qué tan outlier es** (usá las métricas: vistas contra la mediana del canal, vistas por día, interacción, vistas contra seguidores; si faltan datos del canal, decilo y razoná con lo que hay), **La idea ganadora** (el concepto en una sola frase), **Empaque** (título y miniatura: qué promesa hacen, qué curiosidad, contraste o emoción usan${hasThumb?'; la miniatura va adjunta como imagen: describí qué se ve, qué texto y qué cara o gesto tiene, qué resalta en chico y por qué daría ganas de hacer clic, y si cumple lo que promete':''}), **Gancho** (qué pasa en los primeros segundos y por qué retiene), **Retención** (estructura, giros y los momentos más repetidos si hay mapa), **Por qué funcionó con esta audiencia**, **Cómo replicarlo** (3 ideas derivadas, cada una con título y concepto de miniatura). No inventes métricas que no estén en la evidencia: la retención promedio y el CTR no son públicos.
 ## Estructura del éxito — cómo está armado el video para retener, usando el ritmo de edición, el sonido y el desarme toma por toma si están en la evidencia: primero una tabla Markdown con columnas Tiempo | Papel | Qué pasa | Por qué funciona, usando solo estos papeles: Gancho, Contexto, Información, Prueba, Giro, Conclusión, Llamado a la acción, Ambiente (poné solo los que aparecen, en orden). Después, en negrita: **Ritmo** (cortes por minuto, largo de las tomas y si los cortes van con la música o el habla), **Sonido** (voz, música y efectos: qué usa y para qué), **Textos en pantalla** (qué refuerzan y cuándo aparecen), **Fórmula replicable** (la estructura en una línea, como plantilla para copiar). Cerrá la sección con un bloque de código con la etiqueta estructura que tenga solo un JSON así: [{"papel":"Gancho","desde":0,"hasta":3.5,"que":"..."}] (tiempos en segundos, en orden, cubriendo todo el video). Lo del desarme automático (cómo se hizo cada toma) es una estimación: confirmalo con lo que se ve.
 ## Límites de este análisis — qué evidencia faltó o es parcial (fotogramas espaciados, cambios que pudieron perderse entre fotogramas, transcripción ausente o de origen dudoso, tramo parcial).
 No afirmes cosas visuales que solo salen de la transcripción. Usá siempre el formato [MM:SS] para los tiempos. No pegues la transcripción entera.
@@ -2312,7 +2320,7 @@ async function startJob0(q,loc){if(S.job)return;
   meta.folder=q?(q.options?.folder?await folderFromPath(String(q.options.folder)):null):(loc?(loc.folder||null):(S.folder||null));
   if(isPdf){meta.kind='pdf';meta.engine='claude';meta.title=meta.title.replace(/\.pdf$/i,'')}
   S.job={id,dir,meta,steps:{},cancel:false,proc:null,ctl:null,q,full:true,bar:0,doc:isPdf};(S.ranIds||(S.ranIds=new Set())).add(id);
-  S.curItem={id,db:!!q,item:loc&&!loc.file?serItem(loc):null};saveLQ();
+  S.curItem={id,db:!!q,item:loc&&!loc.file?serItem(loc):null,...(q?.dbref?{dbref:q.dbref}:q?.qid?{qid:q.qid}:{})};saveLQ();delete meta.sinRepaso;
   $('#vJob').querySelectorAll('.tin').forEach(x=>x.remove());$('#jobTitle').classList.remove('hidden');$('#jobRen').classList.remove('hidden');
   {const pre=String(q?.options?.creator||loc?.creator||'').trim();if(pre)meta.creator=pre;S.who={id,dir,title:meta.title,answered:!!pre,done:false};fillWho();showWho();showSrc('#whoSrc',meta)}
   if(q)flash('Pedido desde Claude: '+raw.slice(0,80));
@@ -2358,15 +2366,18 @@ async function startJob0(q,loc){if(S.job)return;
     if(o.engine==='gemini')await analyzeGemini(dir,meta,raw,media,$('#live'));else await analyzeClaude(dir,meta,$('#live'));
     await autoTitle(dir,meta);
     await whoAuto(id,meta);
+    {const F=await falta(dir,meta);if(F.length)throw new Error(incompleto(F))}
     setStep('ai','ok');meta.status='listo';delete meta.error;await saveMeta(dir,meta);log('Listo.');queueFicha(id);
     await qstat(q,'listo',{videoId:id,title:meta.title,duration:meta.duration});
     D.notification?.show({body:'Análisis listo: '+String(meta.title).slice(0,200)}).catch(()=>{});
     if(!q&&!loc){$('#src').value='';S.picked=null;$('#picked').textContent='';$('#oQ').value='';$('#oRef').value=''}await saveLog();await loadLib();if(S.who?.id===id){S.who.done=true;S.who.title=meta.title}if(S.who?.id===id)S.who.answered=true;if(false){$('#jobSpin').classList.add('stop');$('#jobNow').textContent='Análisis listo. Decí de quién es este contenido (o dejalo en blanco) para abrirlo.';$('#cancelBtn').classList.add('hidden');$('#jobHome').classList.remove('hidden');bar(1);if(S.view!=='job')flash('Análisis listo: falta decir de quién es.');setTimeout(()=>$('#whoIn').focus(),50)}else if(S.view==='job'&&!S.localQ.length)openVideo(id);else flash('Análisis listo: '+String(meta.title).slice(0,80));
-  }catch(e){if(S.job?.pausing){log('En pausa: este video vuelve al principio de la cola.');try{await D.shell.trashItem(dir)}catch{}
-      if(q?.dbref){S.dbTaken?.delete(q.dbref.slice(5));await qstat(q,'pendiente',{paused:true})}else if(loc)S.localQ.unshift({...loc,show:false});
-      if(S.who?.id===id){S.who=null;$('#whoCard').classList.add('hidden')}S.curItem=null;saveLQ();
-      $('#jobSpin').classList.add('stop');$('#jobNow').textContent='En pausa. Cuando reanudes, este video arranca de nuevo desde el principio.';$('#cancelBtn').classList.add('hidden');$('#jobHome').classList.remove('hidden');
-      await loadLib();if(S.view==='job')go('home');flash('Cola en pausa. Podés recargar o cerrar la app: al volver, la cola sigue donde quedó.');return}
+  }catch(e){if(S.job?.pausing){const ya=!(await falta(dir,meta).catch(()=>[''])).length,nom=String(meta.title||'').slice(0,60);let av='';
+      if(ya){/* el informe ya estaba escrito: se guarda en vez de empezar de nuevo */meta.status='listo';meta.sinRepaso=true;meta.analyzedAt=Date.now();delete meta.error;log('En pausa: el informe ya estaba, quedó guardado.');await saveMeta(dir,meta);await saveLog();await qstat(q,'listo',{videoId:id,title:meta.title,duration:meta.duration});(S.fichaLuego||(S.fichaLuego=[])).push(id);S.curItem=null;await saveLQya();av=`«${nom}» ya tenía su informe y quedó guardado.`}
+      else{log('En pausa: este video vuelve al principio de la cola.');if(q?.dbref){S.dbTaken?.delete(q.dbref.slice(5));await qstat(q,'pendiente',{paused:true})}else if(q?.qid)await soltarPedido(q.qid);else if(loc)S.localQ.unshift({...loc,show:false});S.curItem=null;await saveLQya();
+        try{await papelera(dir,'se pausó la cola a mitad del análisis');av=`Lo que había de «${nom}» fue a la Papelera: al reanudar empieza de nuevo.`}catch{av=`«${nom}» empieza de nuevo al reanudar.`}}
+      if(S.who?.id===id){S.who=null;$('#whoCard').classList.add('hidden')}
+      $('#jobSpin').classList.add('stop');$('#jobNow').textContent='En pausa. '+av;$('#cancelBtn').classList.add('hidden');$('#jobHome').classList.remove('hidden');
+      await loadLib();if(S.view==='job')go('home');flash('Cola en pausa. '+av+' Podés cerrar la app: la cola queda guardada.');return}
     const m=errMsg(e);if(S.who?.id===id)S.who.answered=true;$('#whoCard').classList.add('hidden');setStep(cur,'error');log('ERROR: '+m);meta.status='error';meta.error=m;try{await saveMeta(dir,meta)}catch{}await qstat(q,'error',{videoId:id,error:m});await saveLog();await loadLib();
     $('#jobSpin').classList.add('stop');$('#jobNow').textContent=m==='Cancelado.'?'Se canceló el análisis.':'Algo salió mal.';$('#jobErrTxt').textContent=m;$('#jobErrCk').classList.toggle('hidden',!/not a bot|sign in to confirm|cookies\.txt|iniciar sesión/i.test(m));S.lastErrId=S.job?.id||S.lastErrId;if(/not a bot|sign in to confirm/i.test(m)){S.qPaused=true;S.pauseWhy='bot';saveLQ();updPause()}$('#jobErr').classList.toggle('hidden',m==='Cancelado.');$('#cancelBtn').classList.add('hidden');$('#jobHome').classList.add('hidden');if(S.view!=='job')flash(m.split('\n')[0])}
   finally{S.job=null;if(S.curItem?.id===id){S.curItem=null;saveLQ()}updBan();if(S.view==='home')renderLib();setTimeout(runLocalQ,400)}}
@@ -2422,6 +2433,7 @@ Formato: una línea por página, «N) descripción», donde N es el número de i
   /* análisis */
   setCur('ai');setStep('ai','run');await analyzeDoc(dir,meta,$('#live'));
   await whoAuto(id,meta);
+  {const F=await falta(dir,meta);if(F.length)throw new Error(incompleto(F))}
   setStep('ai','ok');meta.status='listo';delete meta.error;await saveMeta(dir,meta);log('Listo.');queueFicha(id);
   await qstat(q,'listo',{videoId:id,title:meta.title,duration:0});D.notification?.show({body:'Análisis listo: '+String(meta.title).slice(0,200)}).catch(()=>{});
   if(!q&&!loc){$('#src').value='';S.picked=null;$('#picked').textContent=''}await saveLog();await loadLib();if(S.who?.id===id){S.who.done=true;S.who.title=meta.title}
@@ -2618,25 +2630,39 @@ function roFromMeta(o={}){const t=v=>v==null||v===''?'':fmt(v);return {question:
 function updPause(){$('#pauseBan').classList.toggle('hidden',!(S.qPaused&&S.pauseWhy==='bot'));renderLQ()}
 const QF=()=>J(S.base,'cola.json');
 const serItem=it=>({input:String(it.input||''),ro:it.ro||{},folder:it.folder||null,creator:it.creator||'',...(it.title?{title:String(it.title).slice(0,200)}:{}),...(it.lesson?{lesson:String(it.lesson)}:{})});
-let lqT=0;function saveLQ(){clearTimeout(lqT);lqT=setTimeout(async()=>{if(!S.base)return;try{await D.fs.writeFile(QF(),JSON.stringify({paused:!!S.qPaused,why:S.pauseWhy||'',current:S.curItem||null,items:S.localQ.filter(it=>!it.file&&it.input).map(serItem)},null,1),'utf8')}catch{}},150)}
+let lqT=0;function saveLQ(){clearTimeout(lqT);lqT=setTimeout(saveLQya,150)}
+/* guarda ya: se usa antes de mover algo a la Papelera, para no perder el video si la app se cierra en el medio */
+async function saveLQya(){clearTimeout(lqT);if(!S.base)return;try{await D.fs.writeFile(QF(),JSON.stringify({paused:!!S.qPaused,why:S.pauseWhy||'',current:S.curItem||null,items:S.localQ.filter(it=>!it.file&&it.input).map(serItem)},null,1),'utf8')}catch{}}
+/* un pedido que llegó por la carpeta queue se vuelve a tomar si no tiene respuesta */
+async function soltarPedido(qid){if(/^[\w.-]+$/.test(qid||''))await D.fs.rm(J(QD(),qid+'.status.json')).catch(()=>{})}
 async function loadLQ(){let c=null;try{c=JSON.parse(await D.fs.readFile(QF(),'utf8'))}catch{}if(!c)return;
   S.localQ=(c.items||[]).filter(x=>x&&x.input).map(x=>({...x,show:false}));S.qPaused=!!c.paused;S.pauseWhy=c.why||'';
-  if(c.current?.id){const d=J(VD(),c.current.id);if(await D.fs.exists(J(d,'meta.json')).catch(()=>false)){try{const m=JSON.parse(await D.fs.readFile(J(d,'meta.json'),'utf8'));if(m.status==='procesando')await D.shell.trashItem(d)}catch{}}
-    if(c.current.item)S.localQ.unshift({...c.current.item,show:false});if(!c.paused)flash('Retomo la cola: el video que se estaba analizando vuelve a empezar.')}
-  S.curItem=null;saveLQ();updPause()}
+  const a=c.current;if(a?.id){const d=J(VD(),a.id),m=await readJ(J(d,'meta.json')),mio=m?.status==='procesando',nom=String(m?.title||a.item?.title||'').slice(0,60);
+    if(mio&&!(await falta(d,m)).length){/* se cerró en el repaso final: el informe ya estaba */m.status='listo';m.sinRepaso=true;m.analyzedAt=Date.now();delete m.error;await saveMeta(d,m).catch(()=>{});if(a.qid)await qstat({qid:a.qid},'listo',{videoId:a.id,title:m.title,duration:m.duration});if(a.dbref)S.dbVolver={ref:a.dbref,x:'listo',e:{videoId:a.id,title:m.title,duration:m.duration}};
+      S.curItem=null;await saveLQya();if(c.paused)(S.fichaLuego||(S.fichaLuego=[])).push(a.id);else setTimeout(()=>libReady().then(()=>queueFicha(a.id)),6000);flash(`«${nom}» ya tenía su informe cuando se cerró Vistazo: quedó guardado.`)}
+    else if(!m||mio){/* primero la cola en el disco, después la Papelera */if(a.item)S.localQ.unshift({...a.item,show:false});if(a.qid)await soltarPedido(a.qid);if(a.dbref)S.dbVolver={ref:a.dbref,x:'pendiente',e:{}};S.curItem=null;await saveLQya();let pap=false;if(mio)try{await papelera(d,'Vistazo se cerró a mitad del análisis');pap=true}catch{}
+      if(a.item||a.qid||a.dbref)flash(`${nom?`«${nom}»`:'El video que se estaba analizando'} ${c.paused?'empieza de nuevo cuando reanudes':'vuelve a empezar'}.${pap?' Lo que había a medias fue a la Papelera.':''}`)}}
+  S.curItem=null;await saveLQya();await cerrarPedidos();updPause()}
+/* al abrir, ningún pedido queda «en curso» para siempre: si el video terminó dice listo, y si no, avisa el error */
+async function cerrarPedidos(){try{for(const e of await D.fs.readdir(QD())){if(!e.isFile||!/\.status\.json$/i.test(e.name))continue;const s=await readJ(J(QD(),e.name));if(!s||!['recibido','descargando','fotogramas','transcribiendo','analizando','actualizando'].includes(s.state))continue;if(s.state==='actualizando')continue;const m=s.videoId&&await readJ(J(VD(),String(s.videoId).replace(/[^\w-]/g,''),'meta.json'));if(m?.status==='esperando-claude')continue;
+  await qstat({qid:e.name.replace(/\.status\.json$/i,'')},'error',{...(s.videoId?{videoId:s.videoId}:{}),error:'Se cortó: Vistazo se cerró antes de terminar este pedido. Volvé a mandarlo.'})}}catch{}}
 function pauseQ(){S.qPaused=true;S.pauseWhy='user';if(S.job?.full&&!S.job.consult&&!S.job.pausing){S.job.pausing=true;cancelJob()}saveLQ();updPause();updBan();if(!S.job)flash('Cola en pausa.')}
-function resumeQ(){S.qPaused=false;S.pauseWhy='';saveLQ();updPause();updBan();flash('Cola reanudada.');runLocalQ();pollQueue()}
+function resumeQ(){S.qPaused=false;S.pauseWhy='';saveLQ();updPause();updBan();flash('Cola reanudada.');for(const id of (S.fichaLuego||[]).splice(0))queueFicha(id);runLocalQ();pollQueue()}
 function dbQueued(){return (S.dbPending||[]).filter(d=>!S.dbTaken?.has(d.id)).map(d=>({id:d.id,q:d.data()||{}})).filter(x=>x.q.input&&!(x.q.videos||x.q.videoId||x.q.get)).sort((a,b)=>(a.q.requestedAt||0)-(b.q.requestedAt||0))}
 async function retryVideos(ids){if(!needTools())return;const ms=ids.map(id=>S.lib.find(m=>m.id===id)).filter(m=>m&&m.status==='error'&&S.job?.id!==m.id);
   const ok=ms.filter(m=>m.kind==='url'||/[\\/]/.test(m.source||''));if(!ok.length){flash(ms.length?'Ese video era un archivo elegido a mano: volvé a elegirlo desde Analizar.':'No hay videos con error para reintentar.');return}
   if(S.qPaused){S.qPaused=false;S.pauseWhy='';updPause()}
   const idle=!(S.job||S.starting)&&!S.localQ.length;
   ok.forEach((m,i)=>{let ro;try{ro=roFromMeta(m.opts);normOpts(ro)}catch{ro={}}S.localQ.push({input:m.source,ro,folder:folderOf(m)||null,creator:m.creator||'',show:idle&&i===0&&ok.length===1})});
-  for(const m of ok){try{await D.shell.trashItem(m.dir)}catch{}}
-  saveLQ();await loadLib();flash(ok.length===1?'Reintentando el video. El intento fallado fue a la Papelera de reciclaje.':`${ok.length} videos en la cola para reintentar, de a uno. Los intentos fallados fueron a la Papelera de reciclaje.`);renderLQ();updBan();runLocalQ()}
+  await saveLQya();/* la cola primero: si Vistazo se cierra acá, no se pierde ninguno */
+  let no=0;for(const m of ok){try{await papelera(m.dir,'se tocó Reintentar')}catch{no++}}
+  await loadLib();const si=ok.length-no;flash((ok.length===1?'Reintentando el video.':`${ok.length} videos en la cola para reintentar, de a uno.`)+(si?` ${si===1?'El intento anterior fue':`Los ${si} intentos anteriores fueron`} a la Papelera.`:'')+(no?` ${no===1?'Un intento anterior no se pudo mover y sigue':`${no} intentos anteriores no se pudieron mover y siguen`} en la lista: ${no===1?'lo podés':'los podés'} eliminar a mano.`:''));renderLQ();updBan();runLocalQ()}
 function updRetryAll(q){const b=$('#retryAll');if(!b)return;const errs=q?[]:S.lib.filter(m=>m.status==='error'&&inLoc(m,S.folder)&&S.job?.id!==m.id);b.classList.toggle('hidden',!errs.length);if(errs.length)b.textContent=`↻ Reintentar ${errs.length===1?'el que falló':'los '+errs.length+' con error'}`}
 /* si Claude mandó un pedido y faltan programas, se lo avisa en el mismo pedido (que sigue esperando) */
 const dbWarned=new Set();function warnDb(){for(const d of S.dbPending||[]){const x=d.data();if(!x||x.look||x.get||dbWarned.has(d.id))continue;dbWarned.add(d.id);S.db?.doc('jobs/'+d.id).update({aviso:'Vistazo está abierta, pero faltan programas obligatorios ('+missing().map(m=>m[1]).join('; ')+'). El pedido arranca solo cuando el usuario toque «Instalar todo» en Ajustes.'}).catch(()=>{})}}
+/* carpetas pedidas desde Claude: las crea la app, que es la única que escribe library.json. No esperan a la cola ni a la pausa */
+let carpBusy=false;async function pollCarpetas(){if(carpBusy||!S.base||!S.libFresh)return;carpBusy=true;try{const es=(await D.fs.readdir(QD()).catch(()=>[])).filter(e=>e.isFile).map(e=>e.name);
+  for(const n of es.filter(n=>/^carpetas-[\w-]+\.json$/i.test(n)&&!es.includes(n.replace(/\.json$/i,'.status.json')))){const q=await readJ(J(QD(),n));if(!Array.isArray(q?.carpetas))continue;const qid=n.replace(/\.json$/i,'');try{const r=[];for(const c of q.carpetas.slice(0,50))if(typeof c==='string'&&c.trim())r.push(fpathStr(await folderFromPath(c.slice(0,800))));await placeAll();renderLib();await qstat({qid},'listo',{carpetas:r})}catch(e){await qstat({qid},'error',{error:'No pude crear la carpeta: '+(e.message||e)})}}}finally{carpBusy=false}}
 async function pollQueue(){if(!ready()){warnDb();return}if(qBusy||S.job||S.starting||toolBusy||!S.base||S.qPaused)return;qBusy=true;
   try{for(const d of (S.dbPending||[]).slice().sort((a,b)=>(a.data().requestedAt||0)-(b.data().requestedAt||0))){if(S.dbTaken.has(d.id)||d.data().look||d.data().get)continue;const q={...d.data()};
       if(!(q.videos||q.videoId||q.get))void 0;S.dbTaken.add(d.id);q.dbref='jobs/'+d.id;q.qid='db-'+d.id;await qstat(q,'recibido');qBusy=false;
@@ -2644,7 +2670,7 @@ async function pollQueue(){if(!ready()){warnDb();return}if(qBusy||S.job||S.start
 await D.fs.mkdir(QD(),{recursive:true});const es=(await D.fs.readdir(QD())).filter(e=>e.isFile).map(e=>e.name);
     for(const n of es.filter(n=>/\.json$/i.test(n)&&!/\.status\.json$/i.test(n)).sort()){const qid=n.replace(/\.json$/i,'');if(es.includes(qid+'.status.json'))continue;
       let q;try{q=JSON.parse(await D.fs.readFile(J(QD(),n),'utf8'))}catch{await D.fs.writeFile(J(QD(),qid+'.status.json'),JSON.stringify({state:'error',error:'Pedido ilegible'}),'utf8');continue}
-      if(!(q.videos||q.videoId))void 0;q.qid=qid;await qstat(q,'recibido');qBusy=false;if(q.look)lookJob(q);else if(q.get)getJob(q);else if(q.actualizar)updJob(q);else if(q.videos||q.videoId)consult(q);else startJob(q);return}
+      if(Array.isArray(q.carpetas))continue;/* las atiende pollCarpetas */q.qid=qid;await qstat(q,'recibido');qBusy=false;if(q.look)lookJob(q);else if(q.get)getJob(q);else if(q.actualizar)updJob(q);else if(q.videos||q.videoId)consult(q);else startJob(q);return}
     if(S.lib.some(m=>m.status==='esperando-claude'))await loadLib();
   }catch{}finally{qBusy=false}}
 
@@ -3572,7 +3598,7 @@ async function boot(){await unaSola();$('#gate').classList.add('hidden');$('#app
   S.home=await D.os.homedir().catch(()=>'');await loadKeys();await loadFolders();
   const cache=await loadLibCache();await loadLQ();
   if(S.base)rmq(REPRO());if(cache){await checkTools();go(ready()?'home':'tools');await endIntro()}/* ya se puede usar; lo del disco se revisa después, sin frenar nada */
-  S.libP=loadLib();if(!cache)await checkTools();await S.libP;ytAutoUpdate();for(const k of ls.get('skills',[]))if(SK_DIR[k])ponerSkill(k).catch(()=>{});setTimeout(runLocalQ,800);setInterval(pollQueue,4000);putGuia();startDbQueue();
+  S.libP=loadLib();if(!cache)await checkTools();await S.libP;ytAutoUpdate();for(const k of ls.get('skills',[]))if(SK_DIR[k])ponerSkill(k).catch(()=>{});setTimeout(runLocalQ,800);setInterval(pollQueue,4000);pollCarpetas();setInterval(pollCarpetas,3000);putGuia();startDbQueue();
   if(!cache)go(ready()?'home':'tools');ccState().catch(()=>{}).then(()=>{if(!ls.get('entro',false)){if(ready())ls.set('entro',true);else{S.primera=true;renderReq()}}
     /* se instala solo; si se cerró a mitad de la instalación, la retoma al volver a abrir */
     if(LOCAL){const m=missing();if(m.some(x=>x[0]!=='cc')||(m.length&&!ls.get('instAuto',false)))installAll();if(m.length)ls.set('instAuto',true)}});

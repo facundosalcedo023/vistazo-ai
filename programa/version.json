@@ -1,6 +1,6 @@
 {
-  "version": "1.11.1",
+  "version": "1.11.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Cada video muestra su posición en el canal, y la sección Canales compara los videos de antes y de ahora. Además, los análisis ya no se cortan si Vistazo se abre dos veces."
+  "notas": "Los videos pedidos desde Claude ya no se pierden al pausar o cerrar Vistazo, y cuando algo va a la Papelera, te avisa."
 }

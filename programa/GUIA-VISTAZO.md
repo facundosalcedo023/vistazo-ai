@@ -57,13 +57,14 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - **Un tramo, momentos puntuales o una pregunta:** abrir **Opciones de este video**.
 - **PDF:** pegar la ruta o el link, o arrastrarlo. Se citan páginas en vez de minutos.
 - **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
+- **Google Drive:** un archivo compartido con «cualquiera con el enlace» se puede pegar como cualquier link. Si es privado o Drive no deja bajarlo, descargarlo desde el navegador y arrastrarlo a Vistazo.
 - **Ver el progreso:** tocar el video que se está analizando. **Seguir usando la app** no lo interrumpe.
 
 **Creador:** durante el análisis aparece en gris el nombre de la cuenta. Si no se escribe otro, se guarda ese.
 
 **Dentro de un video:** informe, chat para preguntar, cuadros, estadísticas, **Renombrar**, cambiar carpeta y creador, **Ver archivos**, **Volver a analizar**, **Copiar para Claude** (copia nombre, id y ruta para pegarlos en Claude Code) y **Exportar**.
 
-**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema.
+**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.
 
 **Accesos directos:** un mismo video puede estar en varias carpetas sin ocupar más lugar. El ícono de cadena con un número dice en cuántas está. Quitarlo de una carpeta no lo borra de las otras.
 

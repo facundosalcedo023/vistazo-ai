@@ -1,6 +1,6 @@
 {
-  "version": "1.9.0",
+  "version": "1.9.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Cada informe se repasa solo para que no falte nada, y /watch mira el video completo siempre."
+  "notas": "Gasta menos de tu plan y mantiene el repaso automático de cada informe."
 }

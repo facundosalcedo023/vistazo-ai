@@ -98,14 +98,13 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 Después de cambiar algo hay que tocar **Guardar ajustes**, salvo donde dice que se guarda al tocarlo.
 
-**Automático:** antes de analizar, un modelo que gasta poco (Haiku, Terra o Helium) mira hasta 16 cuadros de todo el video y un poco de lo que se dice, y Vistazo elige según el momento más exigente. Solo decide el modelo: el análisis mira después todos los cuadros y, si ahí aparece código o texto chico que esa mirada no vio, sigue con el modelo más capaz.
+**Automático:** antes de analizar, un modelo que gasta poco (Haiku, Terra o Helium) mira hasta 16 cuadros de todo el video y un poco de lo que se dice, y Vistazo elige según el momento más exigente. Solo decide el modelo: el análisis mira después todos los cuadros y, si ahí aparece código o texto chico que esa mirada no vio, sigue con esfuerzo alto y mira más momentos de cerca (hasta 20).
 
 **Repaso:** al terminar el informe, Opus con esfuerzo medio lo compara con toda la evidencia (lo que se ve, se mueve, suena y se dice). Lo que faltaba se suma en «Detalles que completan el informe» y las contradicciones quedan en «Para confirmar». Nunca cambia lo ya escrito. Si el repaso no se puede hacer, el informe queda igual y se anota en `log.txt`. La ficha se escribe después, con el informe ya completo, y se controla antes de guardarla. El modelo y el motivo se ven durante el análisis y en `log.txt`. Va el modelo y después el esfuerzo.
 
 | Análisis: cómo es el video | Claude | ChatGPT | Gemini |
 |---|---|---|---|
-| Código, planillas, métricas, ajustes o texto chico, aunque sea en un solo momento | Opus, alto | Astra, medio | Neon, muy alto |
-| Casi todos los demás: tutoriales, alguien hablando, muy visuales o largos | Sonnet, alto | Sol, alto | Neon, alto |
+| Casi todos: código, planillas, tutoriales, alguien hablando, muy visuales o largos | Sonnet, alto | Sol, alto | Neon, alto |
 | Hasta 2 minutos y simple, o un PDF | Sonnet, medio | Terra, medio | Helium, medio |
 | Detalle «Solo transcripción» (con una pregunta, sube a medio) | Sonnet, bajo | Terra, bajo | Helium, bajo |
 
@@ -118,9 +117,9 @@ Si la cuenta no tiene ese modelo, usa el más parecido, con más esfuerzo si es 
 
 Las reglas de Claude salen de comparar modelos con los mismos videos: 7 para el análisis y 4 para la ficha. Las de ChatGPT y Gemini son equivalencias según comparaciones públicas y la documentación de cada empresa; no se probaron con videos.
 
-**Si lo elige la persona, en Claude:** Sonnet con esfuerzo alto para el análisis, u Opus alto si hay código o texto chico; gasta más. Para las fichas, Opus con esfuerzo medio. Haiku es el que menos gasta, con menos detalle. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
+**Si lo elige la persona, en Claude:** Sonnet con esfuerzo alto para el análisis. Con el repaso de Opus al final superó a Opus alto sin repaso en el video más denso de la comparación, y gasta menos. Para las fichas, Opus con esfuerzo medio. Haiku es el que menos gasta, con menos detalle. «Siempre el último» usa la versión más nueva de esa familia. Para un solo video se elige en **Opciones de este video**, sin tocar Ajustes.
 
-**En ChatGPT:** Sol para casi todo, Astra para lo difícil, Terra para lo simple, Luna para gastar poco. **En Gemini:** Neon para casi todo y Helium para lo simple; Neon y Carbon necesitan un plan pago.
+**En ChatGPT:** Sol para casi todo, Terra para lo simple, Luna para gastar poco. **En Gemini:** Neon para casi todo y Helium para lo simple; Neon y Carbon necesitan un plan pago.
 
 Para gastar menos del plan: un modelo más chico (Haiku, Luna o Helium), detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 

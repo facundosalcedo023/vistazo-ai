@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.9.1
+- Gasta menos plan: los videos con código o texto chico se analizan con Sonnet en esfuerzo alto en lugar de Opus, y Opus queda para el repaso y las fichas. En la comparación, Sonnet con repaso encontró más que Opus sin repaso.
+
 ## 1.9.0
 - **Repaso automático:** al terminar cada informe, Opus lo compara con todo lo que se vio y se dijo, y suma lo que faltaba en «Detalles que completan el informe». Las contradicciones quedan en «Para confirmar». Nunca cambia lo ya escrito.
 - **El modelo se decide dos veces:** con la mirada rápida y otra vez con todos los cuadros. Si aparece código o texto chico, sigue el más capaz y se miran más momentos de cerca (hasta 20).

@@ -953,9 +953,9 @@ VALID.aModel=VALID.fModel=Object.keys(MODELO);VALID.aEff=VALID.fEff=Object.keys(
 /* ChatGPT y Gemini: familias, no versiones. La versión sale de la lista que da cada programa según la cuenta, así no queda vieja */
 const FAM={codex:{g:'Familias de ChatGPT',l:[['sol','Sol · para casi todo'],['terra','Terra · buena vista, cuida el plan'],['astra','Astra · el más capaz'],['luna','Luna · el que menos gasta']],rapido:'terra',
     /* lo que se elige para Claude, llevado a cada familia */
-    a:{'opus-high':['astra','medium'],'sonnet-high':['sol','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['terra','low']},f:{'opus-medium':['sol','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['luna','high']}},
+    a:{'sonnet-high':['sol','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['terra','low']},f:{'opus-medium':['sol','high'],'sonnet-medium':['terra','medium'],'sonnet-low':['luna','high']}},
   agy:{g:'Familias de Gemini',l:[['neon','Neon · para casi todo, gasta más (Pro o Ultra)'],['helium','Helium · rápido, para lo simple'],['hydrogen','Hydrogen · parecido a Helium'],['carbon','Carbon · para lo más difícil (Pro o Ultra)']],rapido:'helium',
-    a:{'opus-high':['neon','xhigh'],'sonnet-high':['neon','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']},f:{'opus-medium':['neon','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']}}};
+    a:{'sonnet-high':['neon','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']},f:{'opus-medium':['neon','high'],'sonnet-medium':['helium','medium'],'sonnet-low':['helium','low']}}};
 /* si la cuenta no tiene esa familia, la siguiente */
 const FAM_ALT={terra:['terra','sol','luna'],sol:['sol','terra','astra','luna'],astra:['astra','sol','terra','luna'],luna:['luna','terra','sol'],helium:['helium','hydrogen','flash'],hydrogen:['hydrogen','helium','flash'],neon:['neon','carbon','pro','helium','hydrogen','flash'],carbon:['carbon','neon','pro','helium','hydrogen','flash']};
 for(const k in FAM){const v=['auto','defecto',...FAM[k].l.map(x=>x[0])];VALID[k+'AModel']=VALID[k+'FModel']=v;VALID[k+'AEff']=VALID[k+'FEff']=['','low','medium','high','xhigh']}
@@ -967,8 +967,7 @@ function recomendar(m,txt,v={},k=''){const N=x=>x==null||!isFinite(+x)?null:Math
   if(pdf)a=['sonnet','medium','es un documento'];
   else if(det==='transcript')a=['sonnet','low','solo se usa lo que se dice'];
   else if(texto!=null&&texto<2&&min>0&&min<=2&&cpm<30)a=['sonnet','medium','es corto y simple'];
-  else if(texto===3)a=['opus','high','hay código, planillas o texto chico que leer bien'];
-  else a=['sonnet','high',texto===2?'muestra programas o páginas en pantalla':cpm>=30?`tiene edición rápida (${Math.round(cpm)} cortes por minuto)`:cpm>0&&cpm<=6&&min>=8&&largo>1800?'es casi todo alguien hablando':'así no se escapan detalles'];
+  else a=['sonnet','high',texto===3?'hay código, planillas o texto chico que leer bien':texto===2?'muestra programas o páginas en pantalla':cpm>=30?`tiene edición rápida (${Math.round(cpm)} cortes por minuto)`:cpm>0&&cpm<=6&&min>=8&&largo>1800?'es casi todo alguien hablando':'así no se escapan detalles'];
   if(a[1]==='low'&&m.opts?.question)a=['sonnet','medium','hiciste una pregunta puntual'];
   if(!pdf&&(apr===0||largo<1500&&!(apr>=2)))f=['sonnet','low','tiene poco para aprender'];
   else f=['opus','medium',pdf?'es un documento':apr===3?'enseña pasos concretos':'tiene ideas para guardar'];
@@ -990,8 +989,8 @@ Respondé solo un objeto JSON: {"texto": número, "aprender": número}
       if(j&&typeof j==='object')v=j}}
   catch(e){softErr(e);log('No pude hacer la mirada rápida para elegir el modelo: sigo con lo que sé del video.')}
   checkCancel();meta.auto=recomendar(meta,txt,v,ck);pintaMod(meta)}
-/* segunda decisión, ya con todos los cuadros mirados: si apareció código o texto chico que la mirada rápida no vio, sigue el modelo más capaz */
-function subirModelo(meta,fino){const a=meta.auto;if(!a?.a)return;a.fino=fino;const x=recomendar({...meta,opts:{...meta.opts,detail:''}},'',{texto:3},a.k||'').a;if(fino<3||meta.kind==='pdf'||a.a.m===x.m&&a.a.e===x.e)return;a.a={...x,por:'al mirar todos los cuadros apareció código o texto chico'};log('Al mirar todos los cuadros apareció código o texto chico: sigue un modelo más capaz.');pintaMod(meta)}
+/* segunda decisión, ya con todos los cuadros mirados: si apareció código o texto chico que la mirada rápida no vio, sigue con más esfuerzo y mira más momentos de cerca */
+function subirModelo(meta,fino){const a=meta.auto;if(!a?.a)return;a.fino=fino;const x=recomendar({...meta,opts:{...meta.opts,detail:''}},'',{texto:3},a.k||'').a;if(fino<3||meta.kind==='pdf'||a.a.m===x.m&&a.a.e===x.e)return;a.a={...x,por:'al mirar todos los cuadros apareció código o texto chico'};log('Al mirar todos los cuadros apareció código o texto chico: sigue con más esfuerzo.');pintaMod(meta)}
 /* con qué modelo se hace un paso puntual, según el motor */
 const conX=(x,meta)=>{const k=motorDe(meta);if(k)return {fam:x.m,effort:x.e};if(INST)return {model:x.m,effort:x.e};const id=x.m==='sonnet'?'':ULTIMO[x.m]||x.m;return {modelTier:NIVEL(x.m),...(id?{model:id}:{}),...(x.e?{effort:x.e}:{})}};
 /* el repaso: otro modelo compara el informe con TODA la evidencia y suma lo que quedó afuera. Nunca cambia lo ya escrito */
@@ -1178,9 +1177,9 @@ function conModelo(raw){const cl=o=>o.motor||motorDe(S.job?.meta);const op=()=>{
   f.json=(p,o={})=>{if(cl(o))return cliJson(cl(o),p,o);const x={...op(),...o};for(const k in x)if(x[k]===undefined)delete x[k];return raw.json(p,x)};f.limits=()=>raw.limits();return f}
 const opsModelo=(vac,k)=>k?(vac?'<option value="">Según ajustes</option>':'')+`<option value="auto">Automático (recomendado)</option><optgroup label="${FAM[k].g}">${FAM[k].l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup><option value="defecto">El que trae ${CLI[k].p}</option>`:(vac?'<option value="">Según ajustes</option>':'')+'<option value="auto">Automático (recomendado)</option>'+MODELOS.map(([g,l])=>`<optgroup label="${g}">${l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('');
 function pintaEsf(sel,m,ana,vac){const v=sel.value,l=nivelesDe(m,ana);sel.innerHTML=(vac?'<option value="">Según ajustes</option>':'')+l.filter(x=>!vac||x).map(x=>`<option value="${x}">${x?ESF[x]:l.length>1?'Recomendado (el del modelo)':m==='auto'?'Según el video':'No tiene niveles'}</option>`).join('');sel.value=l.includes(v)?v:'';sel.disabled=l.length<2}
-const NOTA_MOD={claude:'En Automático, Vistazo mira de qué se trata y elige: Sonnet para casi todos los análisis, Opus si hay código o texto chico, y Opus para la ficha si el video enseña algo. Más esfuerzo piensa más, tarda más y gasta más de tu plan.',
-  codex:'En Automático, Vistazo mira de qué se trata y elige: Sol para casi todo, Astra si hay código o texto chico, Terra para lo simple y Luna para la ficha si el video enseña poco. Usa la versión más nueva que tenga tu cuenta y descuenta del límite de Codex.',
-  agy:'En Automático, Vistazo mira de qué se trata y elige: Neon para casi todo, con más esfuerzo si hay código o texto chico, y Helium para lo simple. Sin plan Pro o Ultra usa Helium con más esfuerzo. Descuenta de tu cuota de Antigravity. En prueba.'};
+const NOTA_MOD={claude:'En Automático, Vistazo mira de qué se trata y elige: Sonnet para el análisis, con el esfuerzo que pida cada video, y Opus para repasar el informe y para la ficha si el video enseña algo. Más esfuerzo piensa más, tarda más y gasta más de tu plan.',
+  codex:'En Automático, Vistazo mira de qué se trata y elige: Sol para casi todo, Terra para lo simple y Luna para la ficha si el video enseña poco. Usa la versión más nueva que tenga tu cuenta y descuenta del límite de Codex.',
+  agy:'En Automático, Vistazo mira de qué se trata y elige: Neon para casi todo y Helium para lo simple. Sin plan Pro o Ultra usa Helium con más esfuerzo. Descuenta de tu cuota de Antigravity. En prueba.'};
 function pintaMotor(){const k=$('#setEngine').value;document.querySelectorAll('.mcl').forEach(x=>x.classList.toggle('hidden',k==='gemini'));if(k==='gemini')return;$('#modNote').textContent='El análisis mira los cuadros y escribe el informe. La ficha resume lo que enseña. '+NOTA_MOD[k];pintaModelos(k)}
 function pintaModelos(mk){const c=CLI[mk]?mk:'';for(const [k,ana] of [['A',true],['F',false]]){const M=$(`#set${k}Model`),E=$(`#set${k}Eff`),key=c?c+k:k.toLowerCase();M.innerHTML=opsModelo(false,c);M.value=cfg(key+'Model');E.innerHTML=Object.keys(ESF).map(x=>`<option value="${x}"></option>`).join('');E.value=cfg(key+'Eff');pintaEsf(E,M.value,ana)}}
 /* en «Opciones de este video», los modelos son los del motor de ese video */

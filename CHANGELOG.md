@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.12.0
+- Cada carpeta nueva aparece con un símbolo al azar, además del color. Se cambia cuando quieras.
+- Ventana nueva para actualizar: muestra qué trae la versión, el progreso paso a paso y las novedades al volver a abrir.
+- Se aclara que hace falta Claude Pro o un plan superior, que incluye Claude Code.
+
 ## 1.11.3
 - El sonido de inicio se puede apagar en Ajustes.
 

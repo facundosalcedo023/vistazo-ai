@@ -64,7 +64,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Dentro de un video:** informe, chat para preguntar, cuadros, estadísticas, **Renombrar**, cambiar carpeta y creador, **Ver archivos**, **Volver a analizar**, **Copiar para Claude** (copia nombre, id y ruta para pegarlos en Claude Code) y **Exportar**.
 
-**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.
+**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color y un símbolo al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.
 
 **Accesos directos:** un mismo video puede estar en varias carpetas sin ocupar más lugar. El ícono de cadena con un número dice en cuántas está. Quitarlo de una carpeta no lo borra de las otras.
 
@@ -249,7 +249,7 @@ Para que valga en todas las conversaciones, la persona puede pegar esto en las i
 
 Para cuando la persona quiere instalarlo en otra computadora o pasárselo a alguien. Preguntar qué sistema usa y dar **solo** los pasos de ese. La dirección es la del `repo` que figura en `version.json`: acá, `REPO`.
 
-Necesita unos 6 GB libres y un plan de Claude que incluya Claude Code. No hace falta ser administrador.
+Necesita unos 6 GB libres y Claude Pro o un plan superior (desde US$ 20 por mes): Claude Code no viene en el plan gratuito. No hace falta ser administrador.
 
 **Windows 10 u 11**
 1. Entrar a `https://github.com/REPO` > botón verde **Code** > **Download ZIP**.

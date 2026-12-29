@@ -75,19 +75,23 @@ async function preguntar(req,res){const {id,texto,imagenes=[],modelo='',esfuerzo
   p.stdin.on('error',()=>{});p.stdin.end(JSON.stringify({type:'user',message:{role:'user',content:[...imagenes.map(d=>({type:'image',source:{type:'base64',media_type:d.m,data:d.d}})),{type:'text',text:texto}]}})+'\n')}
 /* ---------- actualizaciones desde el repositorio ---------- */
 const REPO=/^[\w.-]+\/[\w.-]+$/.test(VER.repo||'')?VER.repo:null,mayor=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
-async function nueva(){if(!REPO)return {hay:false};const r=await fetch(`https://raw.githubusercontent.com/${REPO}/${VER.rama||'main'}/programa/version.json`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error('GitHub respondió '+r.status);const v=JSON.parse((await r.text()).replace(/^\uFEFF/,''));return {hay:mayor(v.version,VER.version),version:String(v.version||'').slice(0,20),notas:String(v.notas||'').slice(0,600)}}
+const cambios=v=>(Array.isArray(v?.cambios)?v.cambios:[]).slice(0,6).map(x=>String(x).slice(0,220));
+async function nueva(){if(!REPO)return {hay:false};const r=await fetch(`https://raw.githubusercontent.com/${REPO}/${VER.rama||'main'}/programa/version.json`,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error('GitHub respondió '+r.status);const v=JSON.parse((await r.text()).replace(/^\uFEFF/,''));return {hay:mayor(v.version,VER.version),version:String(v.version||'').slice(0,20),notas:String(v.notas||'').slice(0,600),cambios:cambios(v)}}
+/* por dónde va la actualización: la ventana lo consulta mientras espera */
+let avance={e:'',p:0};
 async function copiar(de,a){await fsp.mkdir(a,{recursive:true});for(const e of await fsp.readdir(de,{withFileTypes:true})){const x=path.join(de,e.name),y=path.join(a,e.name);if(e.isDirectory())await copiar(x,y);else if(e.isFile()){const n=await fsp.readFile(x),v=await fsp.readFile(y).catch(()=>null);if(!v||!n.equals(v))await fsp.writeFile(y,n)}}}
 /* saca del programa los archivos que ya no existen en la versión nueva. Solo mira app y programa: los videos, carpetas, claves y ajustes están en otra parte */
 async function limpiar(de,a){for(const e of await fsp.readdir(a,{withFileTypes:true})){const x=path.join(de,e.name),y=path.join(a,e.name);if(/^(motor\.log|\.reinicio)$/.test(e.name))continue;if(!existe(x))await fsp.rm(y,{recursive:true,force:true}).catch(()=>{});else if(e.isDirectory())await limpiar(x,y)}}
-async function actualizar(){const n=await nueva();if(!n.hay)throw new Error('Ya tenés la última versión.');const tmp=await fsp.mkdtemp(path.join(RAIZ,'.actualizacion-'));
-  try{const r=await fetch(`https://codeload.github.com/${REPO}/${WIN?'zip':'tar.gz'}/refs/heads/${VER.rama||'main'}`,{signal:AbortSignal.timeout(180000)});if(!r.ok)throw new Error('GitHub respondió '+r.status);const z=path.join(tmp,'v.zip');await fsp.writeFile(z,Buffer.from(await r.arrayBuffer()));
+let actualizando=null;const actualizar=()=>actualizando||=hacerActualizacion().finally(()=>{actualizando=null});
+async function hacerActualizacion(){avance={e:'bajar',p:2};const n=await nueva();if(!n.hay)throw new Error('Ya tenés la última versión.');const tmp=await fsp.mkdtemp(path.join(RAIZ,'.actualizacion-'));
+  try{const r=await fetch(`https://codeload.github.com/${REPO}/${WIN?'zip':'tar.gz'}/refs/heads/${VER.rama||'main'}`,{signal:AbortSignal.timeout(180000)});if(!r.ok)throw new Error('GitHub respondió '+r.status);const z=path.join(tmp,'v.zip');const tot=+r.headers.get('content-length')||3e6,ps=[];let hay=0;for await(const b of r.body){ps.push(Buffer.from(b));hay+=b.length;avance={e:'bajar',p:Math.round(2+58*Math.min(1,hay/tot))}}await fsp.writeFile(z,Buffer.concat(ps));avance={e:'revisar',p:64};
     await new Promise((ok,mal)=>{const p=spawn(WIN?'tar.exe':'tar',['-xf','v.zip'],{cwd:tmp,windowsHide:true,stdio:'ignore'});p.on('error',mal);p.on('close',c=>c===0?ok():mal(new Error('No pude descomprimir la actualización.')))});
     const d=(await fsp.readdir(tmp,{withFileTypes:true})).find(e=>e.isDirectory());const de=d&&path.join(tmp,d.name);const v=de?leer(path.join(de,'programa','version.json')):{};
     for(const f of ['app/index.html','programa/servidor.mjs','programa/puente.js'])if(!de||!fs.existsSync(path.join(de,f)))throw new Error('La actualización está incompleta. No cambié nada.');if(!mayor(v.version,VER.version))throw new Error('La actualización no es más nueva. No cambié nada.');
-    await copiar(path.join(de,'app'),path.join(RAIZ,'app'));await copiar(path.join(de,'programa'),AQUI);await limpiar(path.join(de,'app'),path.join(RAIZ,'app'));await limpiar(path.join(de,'programa'),AQUI);if(!v.repo)await fsp.writeFile(path.join(AQUI,'version.json'),JSON.stringify({...v,repo:VER.repo},null,2));
+    avance={e:'instalar',p:78};await copiar(path.join(de,'app'),path.join(RAIZ,'app'));await copiar(path.join(de,'programa'),AQUI);await limpiar(path.join(de,'app'),path.join(RAIZ,'app'));await limpiar(path.join(de,'programa'),AQUI);if(!v.repo)await fsp.writeFile(path.join(AQUI,'version.json'),JSON.stringify({...v,repo:VER.repo},null,2));
     const he=path.join(de,'plantilla','analisis','herramientas');if(fs.existsSync(he))await copiar(he,path.join(FICHAS,'herramientas'));
     const nsk=path.join(de,'skill','watch','SKILL.md');if(fs.existsSync(nsk))for(const n of ['watch','vistazo']){const sk=path.join(os.homedir(),'.claude','skills',n,'SKILL.md');if(fs.existsSync(sk)&&/vistazo-instalable/.test(fs.readFileSync(sk,'utf8')))await fsp.writeFile(sk,fs.readFileSync(nsk,'utf8').replace(/\\/g,WIN?'\\':'/').replaceAll('{{RAIZ}}',()=>RAIZ).replace('name: watch','name: '+n))}
-    await fsp.writeFile(MARCA,'1');return {version:v.version}}
+    await fsp.writeFile(MARCA,'1');avance={e:'reiniciar',p:94};return {version:v.version}}
   finally{await fsp.rm(tmp,{recursive:true,force:true}).catch(()=>{})}}
 /* ---------- servidor ---------- */
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -99,7 +103,7 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
   if(u.pathname==='/api/ping')return json(res,{app:APP});
   if(h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])){res.writeHead(403);return res.end()}
   try{
-    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',repo:REPO,ajustes:leer(AJUSTES)};
+    if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES)};
       t=t.replace(/<head[^>]*>/i,m=>m+`<link rel="icon" href="/icono.png"><script>window.__VZ=${JSON.stringify(d).replace(/</g,'\\u003c')}</script><script src="/puente.js"></script>`);res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP,'x-content-type-options':'nosniff','referrer-policy':'no-referrer','cross-origin-resource-policy':'same-origin'});return res.end(t)}
     if(req.method==='GET'&&(u.pathname==='/puente.js'||u.pathname==='/icono.png')){const j=u.pathname==='/puente.js';res.writeHead(200,{'content-type':j?'text/javascript; charset=utf-8':'image/png','cache-control':'no-store','cross-origin-resource-policy':'same-origin'});return res.end(await fsp.readFile(path.join(AQUI,j?'puente.js':'vistazo.png')))}
     if((h['x-vistazo']||u.searchParams.get('t'))!==TOKEN){res.writeHead(403);return res.end()}
@@ -113,7 +117,7 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
     const a=JSON.parse((await cuerpo(req)).toString('utf8')||'{}');
     if(q==='correr')return correr(res,a);if(q==='matar'){matar(vivos.get(a.id));return json(res,{r:null})}
     if(q==='so')return json(res,{r:{platform:process.platform,arch:process.arch,release:os.release(),hostname:os.hostname(),homedir:os.homedir(),tmpdir:os.tmpdir(),username:os.userInfo().username,cpus:os.cpus().length,totalmem:os.totalmem(),uptime:os.uptime()}});
-    if(q==='nueva')return json(res,{r:await nueva()});if(q==='actualizar'){const r=await actualizar();json(res,{r});setTimeout(()=>process.exit(75),400);return}
+    if(q==='avance')return json(res,{r:avance});if(q==='nueva')return json(res,{r:await nueva()});if(q==='actualizar'){const r=await actualizar();json(res,{r});setTimeout(()=>process.exit(75),400);return}
     const [g,f]=q.split('/'),T=g==='fs'?FS:g==='shell'?SHELL:null;if(!T||!Object.hasOwn(T,f)){res.writeHead(404);return res.end()}return json(res,{r:(await T[f](a))??null})
   }catch(e){const c=e.code&&!String(e.message).startsWith(e.code)?e.code+': ':'';if(!res.headersSent)json(res,{x:c+(e.message||e)},500);else res.end()}});
 srv.requestTimeout=0;srv.headersTimeout=60000;srv.timeout=0;

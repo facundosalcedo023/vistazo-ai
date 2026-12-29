@@ -1,0 +1,35 @@
+import asyncio,os
+from playwright.async_api import async_playwright
+CSS='''*{box-sizing:border-box;margin:0}body{width:860px;height:560px;overflow:hidden;background:#0c0d0f;color:#f1efeb;font-family:Inter;position:relative;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 80% at 10% 0,#27282d,transparent),linear-gradient(#17181b,#0c0d0f 75%)}
+.bg:before{content:"";position:absolute;inset:0;background:radial-gradient(46% 70% at 86% 14%,rgba(176,30,30,.72),rgba(96,18,19,.38) 46%,transparent)}
+.bg:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.05) 17px,rgba(255,255,255,.04) 23px,rgba(255,255,255,.09) 24px);-webkit-mask:linear-gradient(90deg,transparent 40%,#000 72%),linear-gradient(#000 40%,transparent 92%);-webkit-mask-composite:source-in}
+h1{position:absolute;left:36px;top:50px;font:600 122px/1 Inter;letter-spacing:-.04em;white-space:nowrap;color:transparent;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.1) 23px,transparent 24px),linear-gradient(90deg,#f4f2ee 0,#efedea 54%,#a3a09f 80%,#5f5958);-webkit-background-clip:text}
+img{position:absolute;right:52px;top:44px;width:178px}
+.p{position:absolute;left:28px;right:28px;top:150px;bottom:28px;border-radius:28px;border:1px solid rgba(255,255,255,.13);border-top-color:rgba(255,255,255,.3);background:linear-gradient(rgba(44,45,51,.93),rgba(19,20,24,.985) 55%);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+h2{position:absolute;left:36px;top:32px;font:700 32px/1.15 Inter;letter-spacing:-.035em}
+.s{position:absolute;left:36px;top:78px;width:660px;font:400 17px/1.5 Inter;color:#c6c6ca}
+.l{position:absolute;left:36px;top:150px;font:600 14px Inter;color:#a9a9ae}
+.box{position:absolute;left:36px;right:36px;top:176px;height:60px;border-radius:16px;background:#0b0c0e;border:1px solid #303238}
+.cam{position:absolute;right:44px;top:184px;width:112px;height:44px;border-radius:12px;background:#2a2c31;border:1px solid #40434a;font:600 15px/42px Inter;text-align:center}
+.b{position:absolute;right:36px;bottom:32px;height:58px;border-radius:29px;background:linear-gradient(#fff,#d9dae0);color:#121316;font:700 18px/58px Inter;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.n{position:absolute;left:36px;bottom:38px;width:400px;font:400 14px/1.5 Inter;color:#96979d}
+.n b{color:#e9e7e3;font-weight:600}
+.ok{position:absolute;left:36px;top:36px;width:64px;height:64px;border-radius:50%;background:#1f6b45;display:grid;place-items:center}.ok.m{background:#8e1a1d}'''
+def pag(h,cuerpo):return f'<style>{CSS}</style><div class=bg></div><h1>Vistazo AI</h1><img src=tri.webp><div class=p>{cuerpo}</div>'
+CK='<svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+X='<svg width=32 height=32 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.8 stroke-linecap=round><path d="M12 6v7.5M12 17.6v.1"/></svg>'
+P={
+'inicio':'<h2>Instalá Vistazo AI</h2><div class=s>Descubrí por qué funciona un video: mirá sus tomas, su ritmo y su estructura.</div><div class=l>Se instala en</div><div class=box></div><div class=cam>Cambiar</div><div class=n><b>Necesitás Claude Pro o un plan superior</b> (desde US$ 20 por mes), que incluye Claude Code. También unos 5 GB libres.</div><div class=b style="width:210px">Instalar</div>',
+'hay':'<h2>Ya tenés Vistazo AI</h2><div class=s>Lo pongo en la última versión. Tus videos, carpetas y ajustes quedan como están.</div><div class=l>Está instalado en</div><div class=box></div><div class=n>Si está abierto, se cierra solo.<br>Esperá a que termine cualquier análisis.</div><div class=b style="width:210px">Actualizar</div>',
+'instalando':'<h2>Instalando…</h2>','actualizando':'<h2>Actualizando…</h2>',
+'listo':f'<div class=ok>{CK}</div><h2 style="top:122px">Vistazo AI quedó instalado</h2><div class=s style="top:172px;width:700px">Lo encontrás en el Escritorio y en el menú Inicio. Al abrirlo, baja solo los programas que necesita (unos 2 GB) y te pide iniciar sesión en Claude, con un plan Pro o superior.</div><div class=b style="width:250px">Abrir Vistazo AI</div>',
+'alDia':f'<div class=ok>{CK}</div><h2 style="top:122px">Vistazo AI está al día</h2><div class=s style="top:172px;width:700px">Tus videos, carpetas y ajustes siguen igual que antes.</div><div class=b style="width:250px">Abrir Vistazo AI</div>',
+'error':f'<div class="ok m">{X}</div><h2 style="top:122px">No se pudo terminar</h2><div class=n>No se borró nada tuyo.<br>Podés volver a probar.</div><div class=b style="width:230px">Volver a probar</div>'}
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();pg=await b.new_page(viewport=dict(width=860,height=560),device_scale_factor=2)
+    for k,v in P.items():
+      open('p.html','w').write('<!doctype html><meta charset=utf8>'+pag('',v));await pg.goto(f'file://{os.getcwd()}/p.html');await pg.wait_for_timeout(250);await pg.screenshot(path=f'{k}.png')
+    await b.close()
+asyncio.run(main())

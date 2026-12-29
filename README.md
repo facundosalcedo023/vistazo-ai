@@ -140,7 +140,7 @@ Claude te pide permiso, lo instala y te guía. En un proyecto de Claude, primero
 ## Qué necesitás
 
 - Windows 10 u 11 de 64 bits, macOS 12 o más nuevo, o un Linux de escritorio como Ubuntu, Fedora, Debian o Mint. No hace falta ser administrador.
-- Una cuenta de Claude con un plan que incluya Claude Code. Los análisis usan tu plan. Si no tenés, sirve una cuenta de ChatGPT con Codex o una de Google con Antigravity (en prueba).
+- **Claude Pro o un plan superior** (desde US$ 20 por mes), que incluye Claude Code. El plan gratuito no alcanza. Los análisis usan tu plan. Si no tenés, sirve una cuenta de ChatGPT con Codex o una de Google con Antigravity (en prueba).
 - Unos 6 GB libres, más lo que pesen tus videos.
 
 ## Dónde queda cada cosa

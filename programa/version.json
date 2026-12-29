@@ -1,6 +1,12 @@
 {
-  "version": "1.11.3",
+  "version": "1.12.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Los videos pedidos desde Claude ya no se pierden al pausar o cerrar Vistazo, y cuando algo va a la Papelera, te avisa."
+  "notas": "Ventana nueva para actualizar, con el progreso y las novedades.",
+  "cambios": [
+    "Las actualizaciones tienen su propia ventana, con el progreso paso a paso.",
+    "Al terminar, te muestra qué cambió.",
+    "Cada carpeta nueva aparece con un símbolo al azar.",
+    "Ahora se aclara que necesitás Claude Pro o un plan superior."
+  ]
 }

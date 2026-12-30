@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.13.1
+
+- Arreglado: al abrir Vistazo dos veces, la segunda ventana quedaba con el aviso «Vistazo ya está abierto en otra ventana» y no se podía usar. Ahora sigue en la ventana nueva y cierra la anterior.
+- Si la otra está instalando o analizando, no se corta: el aviso dice qué está haciendo y cómo encontrarla.
+- Si la otra quedó colgada o es de una versión vieja, la nueva toma el lugar sola.
+
 ## 1.13.0
 
 - En Ajustes hay una tarjeta nueva, «Tus videos y el programa»: guardar una copia de todos los videos, carpetas y fichas, recuperarla y desinstalar Vistazo.

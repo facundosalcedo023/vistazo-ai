@@ -1,11 +1,10 @@
 {
-  "version": "1.13.0",
+  "version": "1.13.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Guardá y recuperá todos tus videos, y desinstalá Vistazo desde Ajustes.",
+  "notas": "Arreglado el aviso «Vistazo ya está abierto en otra ventana».",
   "cambios": [
-    "Guardá una copia de todos tus videos, carpetas y fichas desde Ajustes.",
-    "Recuperá esa copia en otra instalación, sin duplicar nada.",
-    "Desinstalá Vistazo desde Ajustes o desde Windows, y elegí si conservás tus videos."
+    "Si abrís Vistazo dos veces, sigue en la ventana nueva y cierra la anterior.",
+    "Si la otra ventana está instalando o analizando, el aviso te lo dice y no corta nada."
   ]
 }

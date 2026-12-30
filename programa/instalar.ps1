@@ -67,7 +67,7 @@ try {
 
   Write-Host ''; Write-Host '  LISTO. Vistazo AI quedó en tu Escritorio y en el menú Inicio.' -ForegroundColor Green
   if($nueva){ Write-Host '  Ahora se abre y baja sola el resto de los programas (unos 2 GB).' }
-  if(-not $SinAbrir){ Start-Process (Join-Path $env:SystemRoot 'System32\wscript.exe') -ArgumentList ('"' + (Join-Path $prog 'abrir.vbs') + '"'); Start-Sleep 6 }
+  if(-not $SinAbrir){ Write-Host '  Vistazo se abre solo en unos segundos: no hace falta tocar el ícono.'; Start-Process (Join-Path $env:SystemRoot 'System32\wscript.exe') -ArgumentList ('"' + (Join-Path $prog 'abrir.vbs') + '"'); Start-Sleep 6 }
   exit 0
 } catch {
   Write-Host ''; Write-Host ('  No se pudo instalar: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '  No se borró nada tuyo. Podés volver a abrir el instalador.'; Write-Host ''; exit 1

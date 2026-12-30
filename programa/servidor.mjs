@@ -101,21 +101,22 @@ async function hacerActualizacion(){avance={e:'bajar',p:2};const n=await nueva()
   finally{await fsp.rm(tmp,{recursive:true,force:true}).catch(()=>{})}}
 /* ---------- servidor ---------- */
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-let abiertas=0,ultima=Date.now();
+let abiertas=0,ultima=Date.now(),pulso={q:'',t:0},lanzada=0;
+const QUE={analizando:'analizando un video',instalando:'instalando sus programas',trabajando:'trabajando'};
 /* un fallo suelto (un programa que se corta, una conexión que se pierde) no tiene que cerrar Vistazo en medio de un análisis */
 for(const k of ['uncaughtException','unhandledRejection'])process.on(k,e=>log(k,e?.stack||e));
 const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x'),h=req.headers;
   if(h.host!==`127.0.0.1:${puerto}`){res.writeHead(403);return res.end()}
-  if(u.pathname==='/api/ping')return json(res,{app:APP});
+  if(u.pathname==='/api/ping')return json(res,{app:APP,ventanas:abiertas,haciendo:pulso.q,abriendo:!abiertas&&!!lanzada&&Date.now()-lanzada<25000,hace:pulso.t?Date.now()-pulso.t:0});
   if(h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])){res.writeHead(403);return res.end()}
   try{
     if(req.method==='GET'&&u.pathname==='/'){let t=await fsp.readFile(path.join(RAIZ,'app','index.html'),'utf8');const d={sep:path.sep,raiz:RAIZ,mac:MAC,token:TOKEN,base:BASE,fichas:FICHAS,version:VER.version||'0',cambios:cambios(VER),repo:REPO,ajustes:leer(AJUSTES),desinstalar:existe(PIDE_QUITAR)||undefined};if(d.desinstalar)fs.rmSync(PIDE_QUITAR,{force:true});
       t=t.replace(/<head[^>]*>/i,m=>m+`<link rel="icon" href="/icono.png"><script>window.__VZ=${JSON.stringify(d).replace(/</g,'\\u003c')}</script><script src="/puente.js"></script>`);res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP,'x-content-type-options':'nosniff','referrer-policy':'no-referrer','cross-origin-resource-policy':'same-origin'});return res.end(t)}
     /* la ventana vieja termina acá cuando Vistazo sigue en una nueva */
-    if(req.method==='GET'&&u.pathname==='/cerrada'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP});return res.end('<!doctype html><html lang="es"><title>Vistazo AI</title><body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;background:#111214;color:#f3f3f4;font:18px/1.5 Segoe UI,system-ui,sans-serif"><b style="font-size:28px">Vistazo sigue en la otra ventana</b><p>Esta ya la podés cerrar.</p></body></html>')}
+    if(req.method==='GET'&&u.pathname==='/cerrada'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':CSP});return res.end('<!doctype html><html lang="es"><title>Vistazo sigue en otra ventana</title><body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;background:#111214;color:#f3f3f4;font:18px/1.5 Segoe UI,system-ui,sans-serif"><b style="font-size:28px">Vistazo sigue en la otra ventana</b><p>Esta ya la podés cerrar.</p></body></html>')}
     if(req.method==='GET'&&(u.pathname==='/puente.js'||u.pathname==='/icono.png')){const j=u.pathname==='/puente.js';res.writeHead(200,{'content-type':j?'text/javascript; charset=utf-8':'image/png','cache-control':'no-store','cross-origin-resource-policy':'same-origin'});return res.end(await fsp.readFile(path.join(AQUI,j?'puente.js':'vistazo.png')))}
     if((h['x-vistazo']||u.searchParams.get('t'))!==TOKEN){res.writeHead(403);return res.end()}
-    if(u.pathname==='/api/vivo'){res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store'});res.write(': ok\n\n');abiertas++;const i=setInterval(()=>res.write(': .\n\n'),20000);res.on('close',()=>{clearInterval(i);abiertas--;ultima=Date.now()});return}
+    if(u.pathname==='/api/vivo'){res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store'});res.write(': ok\n\n');abiertas++;const i=setInterval(()=>res.write(': .\n\n'),20000);res.on('close',()=>{clearInterval(i);abiertas--;ultima=Date.now();if(!abiertas)pulso={q:'',t:0}});return}
     if(req.method!=='POST'){res.writeHead(404);return res.end()}
     const q=u.pathname.slice(5),arch=()=>casa(decodeURIComponent(h['x-ruta']||''));
     if(cerrando&&/^(fs\/(escribir|agregar|mkdir|rename|copyFile|rm)|ajustes|correr|claude)$/.test(q))throw new Error('Vistazo se está desinstalando.');
@@ -128,17 +129,22 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
     if(q==='so')return json(res,{r:{platform:process.platform,arch:process.arch,release:os.release(),hostname:os.hostname(),homedir:os.homedir(),tmpdir:os.tmpdir(),username:os.userInfo().username,cpus:os.cpus().length,totalmem:os.totalmem(),uptime:os.uptime()}});
     if(q==='copia/info')return json(res,{r:await COPIA.info(a)});if(q==='copia/lista')return json(res,{r:await COPIA.copias()});if(q==='copia/guardar')return json(res,{r:await una(()=>COPIA.guardar({ruta:a.ruta}))});if(q==='copia/recuperar')return json(res,{r:await una(()=>COPIA.recuperar(a))});
     if(q==='desinstalar'){cerrando=true;for(const p of vivos.values())matar(p);try{const r=await una(()=>COPIA.desinstalar(a));json(res,{r});setTimeout(()=>process.exit(0),1200)}catch(e){cerrando=false;throw e}return}
+    if(q==='pulso'){pulso={q:Object.hasOwn(QUE,a.q)?a.q:'',t:Date.now()};return json(res,{r:null})}
     if(q==='avance')return json(res,{r:avance});if(q==='nueva')return json(res,{r:await nueva()});if(q==='actualizar'){const r=await actualizar();json(res,{r});setTimeout(()=>process.exit(75),400);return}
     const [g,f]=q.split('/'),T=g==='fs'?FS:g==='shell'?SHELL:null;if(!T||!Object.hasOwn(T,f)){res.writeHead(404);return res.end()}return json(res,{r:(await T[f](a))??null})
   }catch(e){const c=e.code&&!String(e.message).startsWith(e.code)?e.code+': ':'';if(!res.headersSent)json(res,{x:c+(e.message||e)},500);else res.end()}});
 srv.requestTimeout=0;srv.headersTimeout=60000;srv.timeout=0;
-function ventana(){const u=`http://127.0.0.1:${puerto}/`;if(process.env.VISTAZO_SIN_VENTANA)return;const E=process.env,c=[];for(const b of [E['ProgramFiles(x86)'],E.ProgramFiles,E.LOCALAPPDATA].filter(Boolean))for(const n of ['Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe','BraveSoftware\\Brave-Browser\\Application\\brave.exe'])c.push(path.join(b,n));
+function ventana(){const u=`http://127.0.0.1:${puerto}/`;lanzada=Date.now();if(process.env.VISTAZO_SIN_VENTANA)return;const E=process.env,c=[];for(const b of [E['ProgramFiles(x86)'],E.ProgramFiles,E.LOCALAPPDATA].filter(Boolean))for(const n of ['Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe','BraveSoftware\\Brave-Browser\\Application\\brave.exe'])c.push(path.join(b,n));
   if(MAC)for(const b of ['/Applications',path.join(os.homedir(),'Applications')])for(const n of ['Google Chrome','Microsoft Edge','Brave Browser','Chromium','Vivaldi'])c.push(path.join(b,n+'.app','Contents','MacOS',n));
   else if(!WIN)for(const n of ['google-chrome-stable','google-chrome','chromium','chromium-browser','microsoft-edge-stable','microsoft-edge','brave-browser','vivaldi'])for(const b of [...String(E.PATH||'').split(':').filter(Boolean),'/usr/bin','/snap/bin'])c.push(path.join(b,n));
   const x=c.find(f=>fs.existsSync(f));if(!x){SHELL.abrirUrl({u}).catch(e=>log(e.message));return}
   spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
-async function esVistazo(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/ping`,{signal:AbortSignal.timeout(2500)});return (await r.json()).app===APP}catch{return false}}
-srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}if(await esVistazo()){ventana();setTimeout(()=>process.exit(0),1500);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
+async function esVistazo(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/ping`,{signal:AbortSignal.timeout(2500)}),j=await r.json();return j.app===APP?j:null}catch{return null}}
+/* ya hay una ventana: avisa y lleva a esa. Devuelve true si hay que abrir una nueva (no hay otra, no responde o no se pudo avisar) */
+async function yaAbierto(j){if(j.abriendo)return false;/* la primera tarda en aparecer y se tocó el ícono de nuevo: ya viene */if(!WIN||!j.ventanas)return true;
+  return await new Promise(ok=>{try{const p=spawn('powershell.exe',['-NoProfile','-NonInteractive','-Sta','-ExecutionPolicy','Bypass','-File',path.join(AQUI,'ya-abierto.ps1'),'-Icono',path.join(AQUI,'vistazo.ico'),'-Imagen',path.join(AQUI,'vistazo.png'),...(QUE[j.haciendo]?['-Haciendo',QUE[j.haciendo]]:[]),...(j.hace>90000?['-Colgada']:[])],{windowsHide:true,stdio:['ignore','ignore','pipe']});
+    let e='';p.stderr.on('data',b=>e+=b);p.on('error',x=>{log('ya-abierto',x.message);ok(true)});p.on('close',c=>{if(e)log('ya-abierto',e.slice(0,300));ok(c!==0)})}catch(x){log('ya-abierto',x.message);ok(true)}})}
+srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}const j=await esVistazo();if(j){if(await yaAbierto(j)){ventana();setTimeout(()=>process.exit(0),1500)}else process.exit(0);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
 srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});if(!re)ventana();registrar().catch(()=>{});
   setInterval(()=>{if(!abiertas&&Date.now()-ultima>60000){for(const p of vivos.values())matar(p);log('cerrado');process.exit(0)}},5000)});
 srv.listen(puerto,'127.0.0.1');

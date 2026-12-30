@@ -985,7 +985,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.13.1';
+const VERSION='1.14.0';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -3597,15 +3597,15 @@ async function unaSola(){const L=navigator.locks;if(!L?.request)return;let ok;co
   try{L.request('vistazo-ai',()=>{ok(true);return new Promise(()=>{})}).catch(()=>ok(true))}catch{return}
   if(await Promise.race([tengo,sleep(1500)])){atiende();return}
   /* instalada: abrirlo de nuevo trae Vistazo a esta ventana y cierra la otra. Solo espera si la otra está haciendo algo */
-  let que='';if(window.__VZ){const r=await pideLugar(tengo);if(r==='si'){atiende();return}if(r==='nada'){L.request('vistazo-ai',{steal:true},()=>new Promise(()=>{})).catch(()=>{});atiende();return}que=r}
+  let que='';if(window.__VZ){/* en una PC lenta el permiso tarda: si nadie más lo tiene, no hay otra ventana */try{const q=await Promise.race([L.query(),sleep(1500)]);if(q&&!q.held.some(x=>x.name==='vistazo-ai')&&await Promise.race([tengo,sleep(20000).then(()=>true)])){atiende();return}}catch{}const r=await pideLugar(tengo);if(r==='si'){atiende();return}if(r==='nada'){L.request('vistazo-ai',{steal:true},()=>new Promise(()=>{})).catch(()=>{});atiende();return}que=r}
   const d=document.createElement('div');d.id='otraV';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:14px;padding:32px;text-align:center;background:#111214;color:#f3f3f4';
   d.innerHTML='<b style="font-size:28px;line-height:1.2">Vistazo ya está abierto en otra ventana</b><span style="font-size:17px;line-height:1.5;max-width:520px;color:#c3c4c9">Seguí en esa: ahí continúan tus análisis. Esta la podés cerrar. Si cerrás la otra, esta se activa sola.</span>';
   if(que){d.firstChild.textContent=`Vistazo ya está ${que}`;d.lastChild.textContent='Lo está haciendo en otra ventana. Buscala en la barra de tareas o con Alt + Tab. Cuando la cierres, esta se activa sola.'}
-  document.body.append(d);await tengo;d.remove();atiende()}
+  window.__vzEspera=true;document.title='Vistazo en espera';document.body.append(d);await tengo;d.remove();window.__vzEspera=false;document.title='Vistazo AI';atiende()}
 /* qué está haciendo esta ventana, para no cortarlo */
 function ocupada(){if(S.job||S.starting)return 'analizando un video';if(allBusy||toolBusy)return 'instalando sus programas';const a=document.activeElement;
   if(typeof impBusy!=='undefined'&&impBusy||typeof expBusy!=='undefined'&&expBusy||document.querySelector('#updBox.on .ubs')||S.who&&!S.who.answered||fichaBusy||a&&/^(TEXTAREA|INPUT)$/.test(a.tagName)&&document.hasFocus()&&String(a.value||'').trim())return 'trabajando';return ''}
-function atiende(){if(!window.__VZ||!window.BroadcastChannel)return;const c=new BroadcastChannel('vistazo-ventana');let ido=false;
+function atiende(){if(!window.__VZ)return;window.__vzQue=()=>ocupada().split(' ')[0];if(!window.BroadcastChannel)return;const c=new BroadcastChannel('vistazo-ventana');let ido=false;
   c.onmessage=e=>{if(e.data?.t!=='ceder'||ido)return;const q=ocupada();c.postMessage({t:'dice',id:e.data.id,q});if(q)return;ido=true;close();setTimeout(()=>location.replace('/cerrada'),250)}}
 async function pideLugar(tengo){if(!window.BroadcastChannel)return 'trabajando';const c=new BroadcastChannel('vistazo-ventana'),id=Math.random().toString(36).slice(2);
   const dice=new Promise(r=>{c.onmessage=e=>{if(e.data?.t==='dice'&&e.data.id===id)r(e.data.q||'cede')}});c.postMessage({t:'ceder',id});

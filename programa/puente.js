@@ -31,6 +31,8 @@ try{for(const [k,v] of Object.entries(V.ajustes||{}))if(/^(watch\.|ytUpdAt$)/.te
 {let t=0;const guardaAj=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(watch\.|ytUpdAt$)/.test(k))o[k]=localStorage.getItem(k)}pide('ajustes',o).catch(()=>{})},sI=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){sI.call(this,k,v);if(this===localStorage&&/^(watch\.|ytUpdAt$)/.test(k)){clearTimeout(t);t=setTimeout(guardaAj,600)}};setTimeout(guardaAj,4000)}
 seed('base',V.base);seed('fichaDir',V.fichas);
 new EventSource('/api/vivo?t='+V.token);
+/* cuenta qué está haciendo, para el aviso de «ya está abierto» */
+{const p=()=>{if(window.__vzEspera)return;let q='';try{q=window.__vzQue?.()||''}catch{}pide('pulso',{q}).catch(()=>{})};p();setInterval(p,4000)}
 /* los enlaces se abren en el navegador de siempre, no en esta ventana */
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a&&/^https?:/i.test(a.href)&&!a.href.startsWith(location.origin)){e.preventDefault();pide('shell/abrirUrl',{u:a.href}).catch(()=>{})}},true);
 }

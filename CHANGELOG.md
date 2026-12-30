@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.14.0
+
+- En Windows, si se toca el ícono con Vistazo ya abierto, aparece un aviso que dice qué está haciendo y lleva a esa ventana, aunque esté minimizada. Ya no se abre una segunda.
+- Si la ventana dejó de responder, el aviso ofrece abrirlo de nuevo.
+- Arreglado: en una PC lenta, el cartel «ya está abierto» podía aparecer con una sola ventana, sobre todo la primera vez.
+- Si se toca el ícono dos veces mientras Vistazo todavía está abriendo, se abre una sola ventana.
+
 ## 1.13.1
 
 - Arreglado: al abrir Vistazo dos veces, la segunda ventana quedaba con el aviso «Vistazo ya está abierto en otra ventana» y no se podía usar. Ahora sigue en la ventana nueva y cierra la anterior.

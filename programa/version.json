@@ -1,10 +1,11 @@
 {
-  "version": "1.13.1",
+  "version": "1.14.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Arreglado el aviso «Vistazo ya está abierto en otra ventana».",
+  "notas": "Si Vistazo ya está abierto, te avisa y te lleva a esa ventana.",
   "cambios": [
-    "Si abrís Vistazo dos veces, sigue en la ventana nueva y cierra la anterior.",
-    "Si la otra ventana está instalando o analizando, el aviso te lo dice y no corta nada."
+    "Si tocás el ícono con Vistazo abierto, un aviso te lo dice y te lleva a esa ventana.",
+    "El aviso cuenta qué está haciendo: instalando, analizando o trabajando.",
+    "Si la ventana dejó de responder, podés abrirlo de nuevo desde ahí."
   ]
 }

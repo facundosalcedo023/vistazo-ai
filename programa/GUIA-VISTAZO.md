@@ -56,6 +56,9 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - **En una carpeta:** entrar a la carpeta antes de pegar el link.
 - **Un tramo, momentos puntuales o una pregunta:** abrir **Opciones de este video**.
 - **PDF:** pegar la ruta o el link, o arrastrarlo. Se citan páginas en vez de minutos.
+- **Twitter (X):** pegar el link del tweet. Si tiene video, se analiza el video. Si es de texto o con imágenes, se captura, su texto hace de transcripción y se mira cada imagen. Solo tweets públicos; no trae las respuestas ni el resto de un hilo.
+- **Website:** pegar el link de cualquier página pública. Se captura entera, y se sacan su texto y sus imágenes. Es una sola página, no todo el sitio. Se cita «Pantalla N» en vez de minutos. La captura se recorre con la rueda y un clic acerca; **Abrir imagen PNG** abre la página completa en un solo archivo (`pagina.png`).
+- **¿Video o página?** Vistazo lo decide solo. Si se equivoca: **Opciones de este video** > **Qué hay en el link**.
 - **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
 - **Google Drive:** un archivo compartido con «cualquiera con el enlace» se puede pegar como cualquier link. Si es privado o Drive no deja bajarlo, descargarlo desde el navegador y arrastrarlo a Vistazo.
 - **Ver el progreso:** tocar el video que se está analizando. **Seguir usando la app** no lo interrumpe.
@@ -173,6 +176,7 @@ La persona no necesita recordar comandos: puede escribir `/watch` y lo que quier
 | Varios links juntos | Los pone en la cola y se hacen de a uno | Dejar una tanda preparada |
 | `/watch <canal o lista de YouTube>` | Muestra los videos y pregunta cuáles: últimos, más vistos o todos | Estudiar a un creador completo |
 | `/watch <archivo o PDF de la computadora>` | Lo analiza sin subirlo a ningún sitio. De un PDF cita páginas | Revisar un video propio antes de publicarlo, o leer un libro o una guía |
+| `/watch <link de un website o un tweet>` | Lo analiza y abre la captura y las imágenes. Cita pantallas | Estudiar una landing, una nota o un hilo de ideas |
 | `/watch <link de un curso>` | Lo analiza con el link completo que da **Conseguir el link del curso**. Vence rápido | Convertir clases en apuntes |
 | `/watch <nombre de un video guardado>` | Busca el que ya está y lo mira, sin volver a analizarlo | Retomar un video o preguntarle algo más |
 | Lo que copia **Copiar para Claude** | Va directo a ese video | Cuando hay nombres repetidos |
@@ -218,7 +222,7 @@ La app tiene que estar abierta y con todos los programas instalados. Se escribe 
 | Actualizar Vistazo | `{"actualizar":true}` |
 | Un tramo de cerca | `{"look":"<id>","options":{"start":"0:12","end":"0:15","fps":24}}` |
 
-Opciones de un análisis, solo si la persona las pide: `model` (`auto`, `sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
+Opciones de un análisis, solo si la persona las pide: `model` (`auto`, `sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `tipo` (`video` o `web`, solo si Vistazo se equivoca con lo que hay en el link), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
 
 `state` pasa por `recibido`, `descargando`, `fotogramas`, `transcribiendo` y `analizando`, y termina en `listo` (con `videoId`) o `error`. Para mandar un video y elegir su carpeta, seguir `RAIZ/Análisis/CLAUDE.md`.
 
@@ -299,6 +303,11 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | «Link protegido vencido» (cursos) | El link dura poco. Volver a la lección, darle play y capturarlo de nuevo |
 | Vimeo no abre con el Clip ID | Es privado: usar el marcador **Capturar video**, que copia su clave |
 | Instagram pide iniciar sesión | Usar Firefox con la sesión iniciada, o `cookies.txt`. Las cuentas privadas solo andan si las sigue |
+| «Para ver páginas web hace falta Microsoft Edge, Google Chrome o Brave» | Instalar alguno. En Windows, Edge ya viene |
+| «Este sitio pide comprobar que sos una persona», o la página pide iniciar sesión | Vistazo entra sin cuenta y no se saltea esas pruebas. Abrir la página en el navegador, guardarla como PDF y analizar el PDF |
+| «No pude ver ese tweet» | Está borrado, es de una cuenta privada o pide iniciar sesión. Se puede sacar una captura y pedirle a Claude que la lea |
+| La captura del website sale con partes vacías | Son secciones que aparecen con animaciones. El texto igual se lee. Se puede guardar como PDF |
+| Pegó una página y analizó un video, o al revés | **Opciones de este video** > **Qué hay en el link** |
 | «No tiene un video para bajar» | Es una foto o un carrusel |
 | Falta o falla Deno | Ajustes > **Instalar base** y **Actualizar yt-dlp** |
 | Problema de certificados | Suele ser el antivirus revisando conexiones seguras |

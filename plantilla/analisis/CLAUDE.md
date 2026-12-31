@@ -22,7 +22,7 @@ Vistazo AI escribe sola la ficha de cada video nuevo, venga del chat o de la app
 
 ## Cuando llega un enlace
 
-Vale para YouTube, Skool, Whop, TikTok, Instagram, Pinterest, Loom, Vimeo, otros sitios y rutas de archivos de la PC. No hace falta que la persona escriba nada más.
+Vale para YouTube, Skool, Whop, TikTok, Instagram, Pinterest, Twitter, Loom, Vimeo, tweets, websites, otros sitios y rutas de archivos de la PC. No hace falta que la persona escriba nada más.
 
 1. **Mirar qué es**: `vistazo info "<url>"` y `vistazo carpetas`. Si `info` da un aviso (Skool, Whop, Instagram suelen darlo), seguir igual: la app puede poder. Pasar los links con `?token=` completos.
 2. **Si ya está guardado** (`guardado` con estado `listo`), decirlo y no volver a analizarlo salvo que lo pida. Si no tiene ficha acá, ofrecer hacerla.

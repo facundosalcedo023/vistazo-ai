@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.15.0
+
+- **Twitter (X):** se puede pegar el link de un tweet con video, y se analiza como cualquier otro video.
+- **Tweets de texto o con imágenes:** Vistazo captura el tweet, usa su texto como transcripción y mira cada imagen.
+- **Websites:** con el link de una página pública, la recorre hasta el final, la captura entera en una sola imagen, saca el texto y las imágenes, y escribe el informe.
+- La captura se recorre con la rueda, y un clic acerca con todo el detalle. Las citas «Pantalla 3» del informe llevan a esa parte.
+- Vistazo se da cuenta solo de si un link es de un video o de una página. Se puede elegir a mano en «Opciones de este video» > «Qué hay en el link».
+- Cambio: un link de un sitio que yt-dlp no conoce ahora se analiza como página, aunque tenga un video adentro. Para sacar el video, elegir «Un video».
+
 ## 1.14.0
 
 - En Windows, si se toca el ícono con Vistazo ya abierto, aparece un aviso que dice qué está haciendo y lleva a esa ventana, aunque esté minimizada. Ya no se abre una segunda.

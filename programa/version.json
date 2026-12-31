@@ -1,11 +1,11 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Si Vistazo ya está abierto, te avisa y te lleva a esa ventana.",
+  "notas": "Ahora también analiza videos de Twitter, tweets y websites.",
   "cambios": [
-    "Si tocás el ícono con Vistazo abierto, un aviso te lo dice y te lleva a esa ventana.",
-    "El aviso cuenta qué está haciendo: instalando, analizando o trabajando.",
-    "Si la ventana dejó de responder, podés abrirlo de nuevo desde ahí."
+    "Twitter: pegá un tweet con video y se analiza como cualquier otro.",
+    "Tweets de texto o con imágenes: los captura, los lee y mira cada imagen.",
+    "Websites: captura la página entera, saca su texto y sus imágenes, y escribe el informe."
   ]
 }

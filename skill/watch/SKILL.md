@@ -1,6 +1,6 @@
 ---
 name: watch
-description: Mirar de verdad un video con Vistazo AI. Usar SIEMPRE que la persona pida ver, mirar o analizar un video o nombre Vistazo, con o sin /watch («mirá en Vistazo el video X», «mirate el que está en la carpeta Y»); con un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Skool, Whop), un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
+description: Mirar de verdad un video con Vistazo AI. Usar SIEMPRE que la persona pida ver, mirar o analizar un video o nombre Vistazo, con o sin /watch («mirá en Vistazo el video X», «mirate el que está en la carpeta Y»); con un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Twitter/X, Skool, Whop), un tweet o un website que pida analizar en Vistazo, un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
 ---
 
 <!-- vistazo-instalable -->
@@ -69,7 +69,7 @@ Vistazo ya bajó, transcribió y midió: eso no se repite. Lo que sigue es recor
 2. **Abrir con Read TODAS las imágenes que vio Vistazo, sin saltear ninguna**, en este orden: las tiras `g_` (el comienzo), las de `look`, todas las `m_`, todos los cuadros de `frames`, la miniatura y, si existe, `rea\storyboard.jpg`.
    - De a tandas de 8 a 10, en paralelo, anotando lo que se ve con sus tiempos antes de seguir con la próxima.
    - Con más de 150 cuadros sueltos (detalle Máximo): todas las tiras y 150 cuadros repartidos, y avisarlo.
-   - Varios videos: de a uno, completos. Un PDF: todas las imágenes de sus páginas.
+   - Varios videos: de a uno, completos. Un PDF: todas las imágenes de sus páginas. Un website o un tweet (`kind: web` en `meta.json`): todas las de `web\` (la captura, de arriba a abajo; cada una es una «Pantalla N») y las de `imagenes\` que terminan en `_v.jpg`; se cita [Pantalla N].
    - En una pregunta de seguimiento sobre un video ya mirado entero en esta sesión, abrir solo lo que haga falta.
 3. Comparar cuadro con cuadro y cruzarlo con lo que se dice y lo que suena.
 4. **Control, antes de responder.** Al empezar, contar las imágenes (tiras + look + frames) y armar una lista de tareas con una por tanda. Tachar cada una recién cuando sus imágenes se abrieron y quedaron anotadas. No responder mientras falten. Al terminar, recorrer las notas propias y compararlas con la respuesta: lo que más se pierde es lo que se vio y no se escribió.

@@ -1,6 +1,6 @@
 # Vistazo AI
 
-**Claude mira videos por vos.** Pegás un link, un archivo o un PDF. Vistazo lo baja, lo desarma cuadro por cuadro, transcribe lo que se dice, mide lo que suena y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
+**Claude mira videos por vos.** Pegás un link, un archivo, un tweet, un website o un PDF. Vistazo lo baja, lo desarma cuadro por cuadro, transcribe lo que se dice, mide lo que suena y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
 
 **[Ir a cómo instalarlo](#cómo-instalarlo)**
 
@@ -38,6 +38,11 @@ Convertí clases, tutoriales y charlas en apuntes con tiempos. De cada video nue
 ### Leer PDF
 Sumá libros, guías y apuntes. Vistazo saca el texto, mira los gráficos y las imágenes, y responde citando la página. Quedan en las mismas carpetas que tus videos.
 
+### Analizar websites y tweets
+Pegá el link de una página pública: Vistazo la captura entera, saca su texto y sus imágenes, y te cuenta qué dice, cómo está armada y por qué funciona. Con un tweet hace lo mismo; si tiene video, analiza el video. Hace falta tener Edge, Chrome o Brave (Windows ya trae Edge).
+
+*«¿Cómo ordena las secciones esta landing para que la gente compre?»*
+
 ### Analizar tus propios videos
 Pasale un video antes de publicarlo y pedile una opinión sobre el gancho, el ritmo o la claridad.
 
@@ -48,7 +53,7 @@ Exportá un video o una carpeta completa en un solo archivo. La otra persona lo 
 
 | | |
 |---|---|
-| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Vimeo, Skool, Whop, archivos de tu PC y PDF |
+| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Twitter, Vimeo, Skool, Whop, tweets, websites, archivos de tu PC y PDF |
 | **Analizar** | Un video, varios juntos, un canal o una lista. También un tramo o momentos puntuales |
 | **Nivel de detalle** | Desde solo la transcripción hasta el máximo de cuadros |
 | **Elegir el modelo** | Automático según cada video, con Claude, ChatGPT o Gemini. O el modelo y el esfuerzo que prefieras: uno para los análisis y otro para las fichas |
@@ -184,6 +189,7 @@ Se escribe en Claude Code, con Vistazo abierto. No hace falta memorizarlas: tamb
 | `/watch <link>` | Entender un video sin verlo entero |
 | `/watch <link> ¿qué herramienta usa?` | Buscar un dato puntual, con el minuto |
 | `/watch <link> del 2:10 al 3:40` | Mirar solo una parte y gastar menos |
+| `/watch <link de un website o un tweet>` | Entender qué dice y cómo está hecho |
 | `/watch <canal de YouTube>` | Estudiar a un creador: elegís qué videos |
 | `/watch <archivo o PDF de tu PC>` | Revisar un video tuyo o leer una guía |
 | `/watch <nombre, creador o carpeta>` | Volver a lo que ya tenés guardado |

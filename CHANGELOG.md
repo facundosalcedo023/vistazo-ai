@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.11
+
+- «Funciona con» también muestra PDFs.
+
 ## 1.16.10
 
 - Los PDF se analizan con la inteligencia artificial elegida. Antes iban siempre a Claude y fallaban si no estaba.

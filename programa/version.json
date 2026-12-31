@@ -1,9 +1,10 @@
 {
-  "version": "1.16.10",
+  "version": "1.16.11",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Los PDF también con ChatGPT o Gemini.",
+  "notas": "PDFs a la vista en «Funciona con».",
   "cambios": [
+    "«Funciona con» ahora también muestra PDFs.",
     "Los PDF se analizan con la inteligencia artificial que elegiste, no siempre con Claude."
   ]
 }

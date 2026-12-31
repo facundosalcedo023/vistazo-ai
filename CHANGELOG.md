@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.10
+
+- Los PDF se analizan con la inteligencia artificial elegida. Antes iban siempre a Claude y fallaban si no estaba.
+
 ## 1.16.9
 
 - La inteligencia artificial se elige en tres columnas: Claude, ChatGPT o Gemini, con la cuenta mensual o con clave de API.

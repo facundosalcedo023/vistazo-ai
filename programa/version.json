@@ -1,11 +1,9 @@
 {
-  "version": "1.16.9",
+  "version": "1.16.10",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Elegí Claude, ChatGPT o Gemini, con tu cuenta o con clave.",
+  "notas": "Los PDF también con ChatGPT o Gemini.",
   "cambios": [
-    "En Ajustes elegís Claude, ChatGPT o Gemini en tres columnas, con tu cuenta mensual o con clave de API.",
-    "Claude ya no viene elegido: quien usa ChatGPT o Gemini no lo necesita.",
-    "/watch se agrega solo en Codex y en Antigravity si los tenés instalados."
+    "Los PDF se analizan con la inteligencia artificial que elegiste, no siempre con Claude."
   ]
 }

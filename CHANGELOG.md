@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.1
+
+- El play grande ahora es parte de la interfaz: vidrio rojo con profundidad, con la luz y los colores de los recuadros de la app.
+
 ## 1.16.0
 
 - Logo nuevo: la palabra «vistazo», con un ojo en la «o» que mira de costado, y un play rojo al lado. También cambia el ícono de la app.

@@ -1,11 +1,11 @@
 {
-  "version": "1.16.0",
+  "version": "1.16.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Logo nuevo y un fondo más limpio.",
   "cambios": [
     "Logo nuevo: «vistazo» con un ojo en la «o» y un play rojo.",
     "Fondo liso, sin las líneas verticales.",
-    "El play grande también quedó liso."
+    "El play grande ahora es de vidrio, con profundidad."
   ]
 }

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.15.3
+
+- Los websites se guardan solos con el nombre de la marca o la persona dueña del sitio, como los videos con el del canal. Si ya tenías a ese creador, usa el mismo nombre. Se puede cambiar.
+
 ## 1.15.2
 
 - La captura de un website sale limpia, como la de una extensión de captura completa: los carteles que tapan la página (promos, cookies) se sacan. El de promo se guarda aparte, como imagen y con su texto.

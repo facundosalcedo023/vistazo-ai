@@ -61,18 +61,18 @@ Exportá un video o una carpeta completa en un solo archivo. La otra persona lo 
 | **Preguntar** | Chat sobre cada video, con respuestas que citan el minuto |
 | **Ordenar** | Carpetas y subcarpetas con colores, creador, buscador, y orden a tu gusto arrastrando |
 | **Compartir** | Exportar e importar videos o carpetas completas |
-| **Claude Code** | Comando `/watch` para pedirle a Claude que mire un video, nuevo o guardado |
+| **Claude Code, Codex y Antigravity** | Comando `/watch` (en Codex, `$watch`) para pedirles que miren un video, nuevo o guardado |
 
 ### ¿Y si no uso Claude?
-Por defecto analiza Claude, pero podés elegir otro en **Ajustes > Motor**, con el plan que ya pagás y sin claves:
+No hace falta. Al terminar de instalar, elegís la que ya usás en **Ajustes > Programas**:
 
-| Motor | Qué usa | Estado |
+| Cuál | Con tu cuenta mensual | Con clave de API |
 |---|---|---|
-| **Claude** | Tu plan de Claude, con Claude Code | Recomendado |
-| **ChatGPT** | Tu plan de ChatGPT, con Codex | Nuevo |
-| **Gemini** | Tu cuenta de Google (por ejemplo, Google AI Pro), con Antigravity | En prueba |
+| **Claude** | Tu plan de Claude (Pro o superior), con Claude Code | Claude Console |
+| **ChatGPT** | Tu plan de ChatGPT, con Codex | OpenAI Platform |
+| **Gemini** | Tu cuenta de Google, con Antigravity (en prueba) | Google AI Studio, también la gratuita |
 
-Codex y Antigravity también pueden **ver tus videos guardados** y pedir análisis nuevos: en **Ajustes > Tus videos desde otros programas**, tocá **Conectar con Codex** o **Conectar con Antigravity**.
+`/watch` también anda en **Codex** (se escribe `$watch`) y en **Antigravity**. Si los tenés instalados, se agrega solo al abrir Vistazo.
 
 ## Cómo instalarlo
 
@@ -85,7 +85,7 @@ Elegí tu sistema: **[Windows 10 u 11](#windows-10-u-11)** · **[Mac](#mac-en-pr
 3. **Abrí el instalador:** entrá a la carpeta y hacé doble clic en **Instalar Vistazo**.
 4. **Si Windows dice «Windows protegió su PC»:** tocá **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
 5. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
-6. **Iniciá sesión en Claude:** se abre el navegador, entrás con tu cuenta y tocás **Autorizar**. Es una sola vez. Si no tenés Claude, tocá **Usar ChatGPT** o **Usar Gemini**.
+6. **Elegí tu inteligencia artificial:** Claude, ChatGPT o Gemini. Se despliegan los pasos para conectar tu cuenta o tu clave. Es una sola vez. Si ya usás Claude Code en esa PC, se conecta solo.
 7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
 8. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
 
@@ -145,7 +145,7 @@ Claude te pide permiso, lo instala y te guía. En un proyecto de Claude, primero
 ## Qué necesitás
 
 - Windows 10 u 11 de 64 bits, macOS 12 o más nuevo, o un Linux de escritorio como Ubuntu, Fedora, Debian o Mint. No hace falta ser administrador.
-- **Claude Pro o un plan superior** (desde US$ 20 por mes), que incluye Claude Code. El plan gratuito no alcanza. Los análisis usan tu plan. Si no tenés, sirve una cuenta de ChatGPT con Codex o una de Google con Antigravity (en prueba).
+- **Una inteligencia artificial, la que ya uses:** Claude (Pro o un plan superior), ChatGPT o Gemini, con tu cuenta o con una clave de API. Los análisis usan esa cuenta.
 - Unos 6 GB libres, más lo que pesen tus videos.
 
 ## Dónde queda cada cosa

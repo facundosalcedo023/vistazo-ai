@@ -38,7 +38,7 @@ if ! "$D/deno.exe" --version >/dev/null 2>&1; then mkdir -p "$D"
   if command -v unzip >/dev/null 2>&1; then unzip -qo "$TMPV/deno.zip" -d "$TMPV"; elif command -v bsdtar >/dev/null 2>&1; then bsdtar -xf "$TMPV/deno.zip" -C "$TMPV"; elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$TMPV/deno.zip" "$TMPV"; else falla 'falta el programa unzip. Instalalo y probá de nuevo.'; fi
   mv -f "$TMPV/deno" "$D/deno.exe" && chmod +x "$D/deno.exe" && "$D/deno.exe" --version >/dev/null 2>&1 || falla 'el motor no arranca en esta computadora.'
 fi
-paso '4 de 5 · Sumando el comando /watch a Claude Code'
+paso '4 de 5 · Sumando el comando /watch'
 S="$HOME/.claude/skills"; N=watch
 if [ -f "$S/watch/SKILL.md" ] && ! grep -q vistazo-instalable "$S/watch/SKILL.md"; then N=vistazo; nota 'Ya tenías otro /watch: el de Vistazo queda como /vistazo.'; fi
 mkdir -p "$S/$N"; llenar "$O/skill/watch/SKILL.md" "$TMPV/SKILL.md"; sed "s/^name: watch$/name: $N/" "$TMPV/SKILL.md" > "$S/$N/SKILL.md"

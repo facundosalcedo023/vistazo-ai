@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.16.9
+
+- La inteligencia artificial se elige en tres columnas: Claude, ChatGPT o Gemini, con la cuenta mensual o con clave de API.
+- Ninguna viene elegida al instalar: quien usa ChatGPT o Gemini no necesita Claude. Si ya hay un Claude Code con sesión, se usa ese.
+- Gemini también con clave de Google AI Studio, incluida la gratuita.
+- `/watch` se agrega solo en Codex (`$watch`) y en Antigravity si están en la computadora, y ahí también sirve para actualizar Vistazo.
+
 ## 1.16.8
 
 - Al tocar el ícono aparece enseguida un cartel que dice «Abriendo Vistazo…» (Windows).

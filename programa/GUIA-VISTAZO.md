@@ -142,18 +142,17 @@ Las reglas de Claude salen de comparar modelos con los mismos videos: 7 para el 
 
 Para gastar menos del plan: un modelo más chico (Haiku, Luna o Helium), detalle Eficiente o Solo transcripción, Visión básica, o analizar un tramo.
 
-### Usar ChatGPT o Gemini en lugar de Claude
+### Elegir la inteligencia artificial
 
-Vistazo abre el programa oficial de cada empresa en la computadora, con la sesión de la persona. No hace falta clave ni tener Claude.
+Ninguna viene elegida: alcanza con una, y quien usa ChatGPT o Gemini no necesita Claude. Si al instalar ya hay un Claude Code con la sesión iniciada, se usa ese. Se elige en Ajustes > **Programas** > **Con qué inteligencia artificial analizar**: se toca una opción y se despliegan los pasos.
 
-| Motor | Programa | Qué gasta |
+| Cuál | Con la cuenta mensual | Con clave de API |
 |---|---|---|
-| ChatGPT | Codex, de OpenAI | El uso de Codex del plan de ChatGPT |
-| Gemini | Antigravity, de Google | El uso de Antigravity de la cuenta de Google |
+| Claude | **Con mi plan**: Claude Code, con Claude Pro o un plan superior | Claude Console: se paga lo que se analiza |
+| ChatGPT / Codex | **Con mi plan**: Codex, con el uso que trae el plan de ChatGPT | Clave de platform.openai.com: se paga lo que se analiza |
+| Gemini | **Con mi cuenta (Antigravity)**: el uso que trae la cuenta de Google. En prueba | Clave de Google AI Studio. La gratuita sirve, con límites bajos, y Google puede usar lo que se manda para mejorar sus productos |
 
-1. Ajustes > **Motor** > elegir el motor > **Guardar ajustes**. La primera vez también se puede tocar **Usar ChatGPT** o **Usar Gemini** en el cartel de lo que falta.
-2. Tocar **Instalar Codex** o **Instalar Antigravity**. Se abre una ventana que instala el programa oficial y pide iniciar sesión en el navegador. Si ya está instalado, solo pide la sesión.
-3. Volver a Vistazo. Informe, chat, segunda mirada y fichas salen con ese motor.
+Con la cuenta mensual, Vistazo abre el programa oficial de cada empresa y la persona inicia sesión ahí; si falta, lo instala. En Claude y en Codex, pasar de la cuenta a la clave (o al revés) cambia la cuenta de ese programa en toda la computadora. Las claves no se piden nunca por chat.
 
 - El modo Automático también funciona con ellos: elige modelo y esfuerzo para el análisis y para la ficha (tablas de más abajo). Todo se puede fijar en Ajustes, y el del análisis también en **Opciones de este video**.
 - Vistazo le pregunta a cada programa qué modelos tiene esa cuenta y usa la versión más nueva de la familia. Si no tiene esa familia, usa la más parecida. El modelo exacto queda en `log.txt`.
@@ -203,7 +202,7 @@ Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las no
 
 Los dos pueden ver los videos guardados y pedir análisis nuevos, porque corren en la misma computadora. No depende del motor elegido.
 
-1. Ajustes > **Tus videos desde otros programas** > **Conectar con Codex** o **Conectar con Antigravity**. Instala el comando `watch` en `.agents/skills` (Codex) o `.gemini/config/skills` (Antigravity), dentro de la carpeta de usuario.
+1. Si Codex o Antigravity ya están en la computadora, el comando se pone solo al abrir Vistazo. Si no, Ajustes > **Programas** > **Tus videos desde otros programas** > **Conectar con Codex** o **Conectar con Antigravity**. Instala el comando `watch` en `.agents/skills` (Codex) o `.gemini/config/skills` (Antigravity), dentro de la carpeta de usuario.
 2. Abrir una sesión nueva en ese programa.
 3. En Codex, escribir `$watch` y el pedido; en Antigravity, `/watch` y el pedido. También se puede pedir sin comando: «mirá tal video de Vistazo».
 4. Si el programa pide permiso para leer la carpeta de Vistazo o escribir en `Videos/queue`, aceptarlo. Para no repetirlo, abrir el programa dentro de la carpeta de Vistazo.
@@ -253,7 +252,7 @@ Para que valga en todas las conversaciones, la persona puede pegar esto en las i
 
 Para cuando la persona quiere instalarlo en otra computadora o pasárselo a alguien. Preguntar qué sistema usa y dar **solo** los pasos de ese. La dirección es la del `repo` que figura en `version.json`: acá, `REPO`.
 
-Necesita unos 6 GB libres y Claude Pro o un plan superior (desde US$ 20 por mes): Claude Code no viene en el plan gratuito. No hace falta ser administrador.
+Necesita unos 6 GB libres y una inteligencia artificial, la que ya use la persona: Claude (Pro o superior), ChatGPT o Gemini, con su cuenta o con una clave de API. No hace falta ser administrador.
 
 **Windows 10 u 11**
 1. Entrar a `https://github.com/REPO` > botón verde **Code** > **Download ZIP**.
@@ -270,7 +269,7 @@ Necesita unos 6 GB libres y Claude Pro o un plan superior (desde US$ 20 por mes)
 2. Pegar la misma línea que en Mac, sin `sudo`. Si faltan `curl` o `unzip`: `sudo apt install curl unzip`, o `sudo dnf install curl unzip` en Fedora, y repetir.
 3. Esperar a que diga **LISTO**. Queda en el menú de aplicaciones.
 
-**En los tres, después:** Vistazo se abre solo y baja unos 2 GB. Se abre el navegador para entrar con la cuenta de Claude y tocar **Autorizar**. Cuando diga **¡Ya está todo listo!**, tocar **Entrar a la aplicación**. Para usar `/watch`, abrir una sesión nueva en Claude Code.
+**En los tres, después:** Vistazo se abre solo y baja unos 2 GB. Después se elige la inteligencia artificial y se inicia sesión en el navegador (si ya había un Claude Code con sesión, no hace falta). Cuando diga **¡Ya está todo listo!**, tocar **Entrar a la aplicación**. Para usar `/watch`, abrir una sesión nueva en Claude Code.
 
 ## 7. Problemas y soluciones
 
@@ -285,7 +284,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | El antivirus avisa por `modelscope.cn` y `python.exe` | Pasaba hasta la versión 1.1.4: era el archivo que lee los textos en pantalla. Desde la 1.1.5 se baja de GitHub. Actualizar Vistazo |
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
 | «Vistazo ya está abierto en otra ventana», «ya está instalando» o «ya está analizando» | Hay otra ventana de Vistazo trabajando. En Windows, desde la 1.14.0, un aviso ofrece **Ir a Vistazo**. Si no aparece, buscarla en la barra de tareas o con Alt + Tab. Hasta la versión 1.13.0 aparecía siempre que se abría dos veces: cerrar todas las ventanas de Vistazo, esperar un minuto y abrirlo una sola vez |
-| «Falta iniciar sesión» | Ajustes > **Iniciar sesión en Claude Code**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana. Vistazo lo detecta solo en segundos: no hace falta reiniciar (hasta la versión 1.9.1, tocar ↻ arriba a la derecha) |
+| «Falta iniciar sesión» | Ajustes > **Programas** > **Claude** > **Con mi plan** > **Iniciar sesión con mi plan**. Se abre otra ventana y el navegador: entrar y autorizar. Si muestra un código, copiarlo y pegarlo en esa ventana. Vistazo lo detecta solo en segundos: no hace falta reiniciar (hasta la versión 1.9.1, tocar ↻ arriba a la derecha) |
 | «La ventana ya está abierta» | Seguir en esa ventana, o cerrarla y volver a tocar el botón |
 | En Mac o Linux dice «No se pudo instalar» | El motivo está en la misma línea. Si es por `sudo`, abrir una Terminal común y repetir sin `sudo`. Si falta un programa, instalarlo y repetir. No se borró nada |
 | La app no abre | Esperar un minuto y volver a abrirla. Si sigue igual, abrir el instalador de nuevo: no borra nada |
@@ -317,11 +316,11 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Qué pasa | Qué hacer |
 |---|---|
 | «Llegaste a un límite de uso de Claude» (o de ChatGPT o Gemini) | Esperar a que se renueve el plan y tocar **Reintentar**, o elegir otro motor en Ajustes |
-| «No encontré Codex» o «No encontré Antigravity» | Ajustes > **Instalar**. Si se acaba de instalar, tocar **Iniciar sesión** para que Vistazo lo encuentre |
-| «Codex no tiene la sesión iniciada» (o Antigravity) | Ajustes > **Iniciar sesión** en ese programa |
+| «No encontré Codex» o «No encontré Antigravity» | Ajustes > **Programas** > ChatGPT o Gemini, y tocar **Iniciar sesión**: lo instala si falta |
+| «Codex no tiene la sesión iniciada» (o Antigravity) | Ajustes > **Programas** > ChatGPT o Gemini > **Iniciar sesión** |
 | Codex o Antigravity no reconoce `watch` | Tocar **Conectar** de nuevo en Ajustes y abrir una sesión nueva |
 | «Claude Code no pudo usar el modelo elegido» | Su plan o su versión no lo tienen. Elegir otro en Ajustes, o actualizar Claude Code con `claude update` |
-| «Claude Code no tiene la sesión iniciada» | Ajustes > **Iniciar sesión en Claude Code** |
+| «Claude Code no tiene la sesión iniciada» | Ajustes > **Programas** > **Claude** > **Con mi plan** |
 | «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en Ajustes si dice que no arranca |
 | Cuadros muy separados en un video largo | Analizar un tramo, o usar el detalle Máximo |
 | El informe no habla del movimiento | Si `log.txt` dice «Una parte del movimiento no se pudo mirar», actualizar Vistazo y tocar **Volver a analizar** |

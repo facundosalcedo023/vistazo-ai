@@ -45,9 +45,9 @@ El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala:
 ## Después de instalar
 
 1. Esperar a que la app termine de bajar los programas.
-2. Iniciar sesión en Claude en la ventana que se abre. Es una sola vez y necesita un plan que incluya Claude Code. Si no tiene Claude, puede tocar **Usar ChatGPT** o **Usar Gemini** y usar ese plan. Eso lo hace la persona: no le pidas contraseñas ni códigos.
+2. En **Ajustes > Programas**, elegir la inteligencia artificial que la persona ya usa: Claude, ChatGPT o Gemini, con su cuenta o con una clave de API. No hace falta tener Claude. Si ya hay un Claude Code con la sesión iniciada, se usa solo. La sesión o la clave las pone la persona en la ventana que se abre: no le pidas contraseñas, códigos ni claves.
 3. Tocar **Entrar a la aplicación**.
-4. En Claude Code, abrir una sesión nueva para que aparezca `/watch`.
+4. Abrir una sesión nueva en Claude Code para que aparezca `/watch`. En Codex es `$watch` y en Antigravity `/watch`: se agregan solos al abrir Vistazo si esos programas están en la computadora.
 
 ## Conectarlo a un proyecto de Claude
 

@@ -53,7 +53,7 @@ try {
   }
   & $deno --version | Out-Null; if($LASTEXITCODE -ne 0){ throw 'El motor no arranca. Puede que un antivirus lo haya bloqueado.' }
 
-  Paso '4 de 5 · Sumando el comando /watch a Claude Code'
+  Paso '4 de 5 · Sumando el comando /watch'
   $sk=Join-Path $env:USERPROFILE '.claude\skills'; $n='watch'; $sf=Join-Path $sk 'watch\SKILL.md'
   if((Test-Path $sf) -and -not ([IO.File]::ReadAllText($sf) -match 'vistazo-instalable')){ $n='vistazo'; Nota 'Ya tenías otro /watch: el de Vistazo queda como /vistazo.' }
   New-Item -ItemType Directory -Force -Path (Join-Path $sk $n) | Out-Null

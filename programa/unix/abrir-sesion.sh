@@ -1,6 +1,6 @@
 #!/bin/bash
-# Abre sesion.command en una Terminal, una sola vez. Primer dato: claude (si no se dice nada), codex o agy.
-Q="${1:-claude}"; case "$Q" in claude|codex|agy) ;; *) exit 1;; esac
+# Abre sesion.command en una Terminal, una sola vez. Primer dato: claude (si no se dice nada), consola, codex, codex-clave o agy.
+Q="${1:-claude}"; case "$Q" in claude|consola|codex|codex-clave|agy) ;; *) exit 1;; esac
 A="$(cd "$(dirname "$0")" && pwd)"; M="${TMPDIR:-/tmp}/vistazo-sesion-$Q-$(id -u).pid"
 if [ -f "$M" ] && p="$(cat "$M")" && kill -0 "$p" 2>/dev/null && ps -p "$p" -o command= | grep -q 'sesion.command'; then echo YA-ABIERTA; exit 0; fi
 if [ "$(uname -s)" = Darwin ]; then

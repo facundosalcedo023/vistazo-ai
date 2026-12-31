@@ -34,8 +34,8 @@ function traducir(cmd,args){if(WIN)return [cmd,args];const U=path.join(AQUI,'uni
   if(n==='powershell.exe'){const f=args.includes('-File')?String(va('-File')).split(/[\\/]/).pop():'';
     if(f==='install.ps1')return ['/bin/bash',[path.join(U,'herramientas.sh'),va('-T'),va('-What')]];
     if(f==='rea-run.ps1')return ['/bin/bash',[path.join(U,'rea.sh'),va('-T'),va('-Video'),va('-Out'),args.includes('-Rapido')?'1':'']];
-    if(f==='claude-code-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh')]];
-    if(f==='codex-abrir.ps1'||f==='agy-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh'),f.split('-')[0]]];
+    if(f==='claude-code-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh'),args.includes('consola')?'consola':'claude']];
+    if(f==='codex-abrir.ps1'||f==='agy-abrir.ps1')return ['/bin/bash',[path.join(U,'abrir-sesion.sh'),args.includes('clave')?'codex-clave':f.split('-')[0]]];
     if(/shell:Downloads/.test(args.join(' ')))return ['/bin/sh',['-c','d="$(xdg-user-dir DOWNLOAD 2>/dev/null)"; [ -n "$d" ] && [ "$d" != "$HOME" ] || d=""; for x in "$d" "$HOME/Downloads" "$HOME/Descargas"; do [ -n "$x" ] && [ -d "$x" ] && { d="$x"; break; }; done; printf "%s\\n" "$d"']];
     throw new Error('ENOTSUP: eso solo existe en Windows')}
   return [cmd,args]}

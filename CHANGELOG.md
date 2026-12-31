@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.16.5
+
+- Al mirar un website guardado, la rueda primero centra el recuadro, después recorre la página y, al llegar al final, sigue bajando por la app. Hacia arriba, lo mismo.
+- Las carpetas se ven cerradas. Al pasar el cursor se abren y asoman los papeles.
+
 ## 1.16.4
 
 - El título grande del inicio también lleva el ojo en la «o».

@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.16.8
+
+- Al tocar el ícono aparece enseguida un cartel que dice «Abriendo Vistazo…» (Windows).
+- La ventana de Vistazo ya no carga extensiones del navegador: un bloqueador de anuncios podía abrir ahí su propia página.
+- Si se toca el ícono dos veces mientras abre, ya no aparece el aviso de «ya está abierto».
+- Logos de Gemini, Groq y OpenAI en las claves.
+
 ## 1.16.7
 
 - Ajustes está en tres pestañas: Programas, Ajustes por defecto, y Claves y privacidad.

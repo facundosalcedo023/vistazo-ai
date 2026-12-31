@@ -1,10 +1,11 @@
 {
-  "version": "1.16.7",
+  "version": "1.16.8",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Ajustes más claros, en tres pestañas.",
+  "notas": "Abre más claro y sin extensiones ajenas.",
   "cambios": [
-    "Ajustes tiene tres pestañas y cada opción explica para qué sirve.",
-    "Todos los desplegables se abren y se cierran con la misma animación."
+    "Al tocar el ícono aparece enseguida «Abriendo Vistazo…».",
+    "La ventana de Vistazo ya no carga extensiones del navegador, como los bloqueadores de anuncios.",
+    "Si se toca el ícono dos veces mientras abre, ya no aparece el aviso de «ya está abierto»."
   ]
 }

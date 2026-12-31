@@ -1,10 +1,9 @@
-import asyncio,os
+import asyncio
 from playwright.async_api import async_playwright
 CSS='''*{box-sizing:border-box;margin:0}body{width:860px;height:560px;overflow:hidden;background:#0c0d0f;color:#f1efeb;font-family:Inter;position:relative;-webkit-font-smoothing:antialiased}
 .bg{position:absolute;inset:0;background:radial-gradient(60% 80% at 10% 0,#27282d,transparent),linear-gradient(#17181b,#0c0d0f 75%)}
 .bg:before{content:"";position:absolute;inset:0;background:radial-gradient(46% 70% at 86% 14%,rgba(176,30,30,.72),rgba(96,18,19,.38) 46%,transparent)}
-.bg:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.05) 17px,rgba(255,255,255,.04) 23px,rgba(255,255,255,.09) 24px);-webkit-mask:linear-gradient(90deg,transparent 40%,#000 72%),linear-gradient(#000 40%,transparent 92%);-webkit-mask-composite:source-in}
-h1{position:absolute;left:36px;top:50px;font:600 122px/1 Inter;letter-spacing:-.04em;white-space:nowrap;color:transparent;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.1) 23px,transparent 24px),linear-gradient(90deg,#f4f2ee 0,#efedea 54%,#a3a09f 80%,#5f5958);-webkit-background-clip:text}
+h1{position:absolute;left:36px;top:50px;font:600 122px/1 Inter;letter-spacing:-.04em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,#f4f2ee 0,#efedea 54%,#a3a09f 80%,#5f5958);-webkit-background-clip:text}
 img{position:absolute;right:52px;top:44px;width:178px}
 .p{position:absolute;left:28px;right:28px;top:150px;bottom:28px;border-radius:28px;border:1px solid rgba(255,255,255,.13);border-top-color:rgba(255,255,255,.3);background:linear-gradient(rgba(44,45,51,.93),rgba(19,20,24,.985) 55%);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 h2{position:absolute;left:36px;top:32px;font:700 32px/1.15 Inter;letter-spacing:-.035em}
@@ -26,10 +25,15 @@ P={
 'listo':f'<div class=ok>{CK}</div><h2 style="top:122px">Vistazo AI quedó instalado</h2><div class=s style="top:172px;width:700px">Lo encontrás en el Escritorio y en el menú Inicio. Al abrirlo, baja solo los programas que necesita (unos 2 GB) y te pide iniciar sesión en Claude, con un plan Pro o superior.</div><div class=b style="width:250px">Abrir Vistazo AI</div>',
 'alDia':f'<div class=ok>{CK}</div><h2 style="top:122px">Vistazo AI está al día</h2><div class=s style="top:172px;width:700px">Tus videos, carpetas y ajustes siguen igual que antes.</div><div class=b style="width:250px">Abrir Vistazo AI</div>',
 'error':f'<div class="ok m">{X}</div><h2 style="top:122px">No se pudo terminar</h2><div class=n>No se borró nada tuyo.<br>Podés volver a probar.</div><div class=b style="width:230px">Volver a probar</div>'}
+import os
+if os.environ.get('PUB'):
+  P['inicio']=P['inicio'].replace('<b>Necesitás Claude Pro o un plan superior</b> (desde US$ 20 por mes), que incluye Claude Code. También unos 5 GB libres.','<b>Necesitás tu propia cuenta:</b> un plan Claude Pro o superior (recomendado), o una clave de API de Claude, OpenAI o Google con saldo. Y unos 5 GB libres.')
+  P['hay']=P['hay'].replace('Tus videos, carpetas','Tus análisis, carpetas');P['alDia']=P['alDia'].replace('Tus videos, carpetas','Tus análisis, carpetas')
+  P['listo']=P['listo'].replace('y te pide iniciar sesión en Claude, con un plan Pro o superior','y te pide iniciar sesión en la cuenta que uses para analizar')
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch();pg=await b.new_page(viewport=dict(width=860,height=560),device_scale_factor=2)
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=await b.new_page(viewport=dict(width=860,height=560),device_scale_factor=2)
     for k,v in P.items():
-      open('p.html','w').write('<!doctype html><meta charset=utf8>'+pag('',v));await pg.goto(f'file://{os.getcwd()}/p.html');await pg.wait_for_timeout(250);await pg.screenshot(path=f'{k}.png')
+      open('p.html','w').write('<!doctype html><meta charset=utf8>'+pag('',v));await pg.goto('file:///home/claude/inst/p.html');await pg.wait_for_timeout(250);await pg.screenshot(path=f'{k}.png')
     await b.close()
 asyncio.run(main())

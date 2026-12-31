@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.16.0
+
+- Logo nuevo: la palabra «vistazo», con un ojo en la «o» que mira de costado, y un play rojo al lado. También cambia el ícono de la app.
+- El fondo de las pantallas y el play grande quedaron lisos, sin líneas verticales.
+- Menús, recuadros, colores, letra y animaciones siguen igual.
+
 ## 1.15.3
 
 - Los websites se guardan solos con el nombre de la marca o la persona dueña del sitio, como los videos con el del canal. Si ya tenías a ese creador, usa el mismo nombre. Se puede cambiar.

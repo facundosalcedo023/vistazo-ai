@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.16.7
+
+- Ajustes está en tres pestañas: Programas, Ajustes por defecto, y Claves y privacidad.
+- Cada opción de Ajustes por defecto explica para qué sirve.
+- Todos los desplegables se abren y se cierran con la misma animación.
+
 ## 1.16.6
 
 - Mientras se instalan los programas aparece una pantalla de espera, con los pasos y el avance. Al terminar, lleva a Ajustes.

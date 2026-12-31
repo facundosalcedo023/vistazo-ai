@@ -691,6 +691,26 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
 @media(prefers-reduced-motion:reduce){#instV,#instV.sale,#instV.listo .instOk{animation:none}#instV .bar i{transition:none}}
 /* sin textos de la terminal */
 #toolLog{display:none!important}#instMsg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:14.5px;color:#a7a8ae}#instMsg:empty{display:none}#instMsg.ok{color:var(--okc)}#instMsg.mal{color:#ff8b83}#instMsg button{min-height:36px;padding:0 15px;border-radius:999px;font-size:13.5px}
+/* Ajustes: pestañas */
+#ajT{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:22px 24px 0;padding:5px;border-radius:18px;background:rgba(20,21,25,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);backdrop-filter:blur(20px)}
+#ajT i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 18px)/3);border-radius:14px;background:#efede9;transform:translateX(calc(var(--aj,0)*(100% + 4px)));transition:transform .62s var(--spring)}
+#ajT button{position:relative;min-height:46px;padding:6px 10px;border:0;border-radius:14px;background:none;box-shadow:none;color:#b3b4ba;font-size:15px;font-weight:600;line-height:1.2;white-space:normal;transition:color .25s}#ajT button:hover{color:#fff}#ajT button[aria-selected=true]{color:#111215}
+#vTools .grid2.ajp{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;margin-top:18px}#vTools .grid2.ajp>.card{grid-area:auto!important}#vTools .grid2.ajp>.fuera{display:none}
+@container (min-width:861px){#toolList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}}
+/* cada ajuste con su explicación */
+#ajD h4.ajg{margin:34px 0 2px;font-size:19px;font-weight:650;letter-spacing:-.03em}#ajD h4.ajg:first-of-type{margin-top:16px}
+#ajD .ogrid{display:block}#ajD .field,#ajD .field.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-rows:auto auto;gap:0 40px;align-content:center;align-items:center;margin:0;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.07)}#ajD .field.hidden,#ajD .field[hidden]{display:none}
+#ajD>h3{display:none}#ajD .ajg:first-of-type{margin-top:0!important}#ajD .note.wide{margin:14px 0!important}#ajD .field>span:first-child{align-self:end;grid-column:1;margin:0;font-size:15.5px;font-weight:600;color:var(--ink)}#ajD .field>.aye{align-self:start;grid-column:1;margin-top:4px;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted);max-width:66ch}#ajD .field>.aye b{font-weight:600;color:#d2d2d6}
+#ajD .field>:is(select,input,.stepr,.dbk,.tools-row,#dfQue){grid-column:2;width:100%}#ajD .field>:is(select,input,.stepr,.dbk){grid-row:1/span 2;margin:0}#ajD .field>#dfQue{margin-top:8px}#ajD .field>#dfQue select{width:100%}#ajD .field>.note{grid-column:1/-1}
+#ajD .modn{margin:14px 0 4px}#ajD .tools-row{margin-top:24px}
+@container (max-width:680px){#ajD .field,#ajD .field.wide{grid-template-columns:minmax(0,1fr);row-gap:0}#ajD .field>:is(select,input,.stepr,.dbk,.tools-row,#dfQue){grid-column:1;grid-row:auto;margin-top:12px}#ajT button{font-size:13.5px}#ajT{margin-inline:0}}
+/* desplegables fluidos */
+details.mueve{overflow:clip}.xkeys.cierra summary::after{transform:none}.iapi details.cierra>summary::after{rotate:0deg}details.tx.cierra summary::after,details.ckg.cierra summary::after{transform:rotate(45deg) translate(-3px,-3px)}
+@keyframes selIn{from{opacity:0;transform:translateY(var(--dy,-16px)) scale(.965);clip-path:inset(0 0 96% 0 round 18px)}35%{opacity:1}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0 round 18px)}}
+@keyframes selInA{from{opacity:0;transform:translateY(16px) scale(.965);clip-path:inset(96% 0 0 0 round 18px)}35%{opacity:1}to{opacity:1;transform:none;clip-path:inset(-12% 0 0 0 round 18px)}}
+@keyframes selOut{to{opacity:0;transform:translateY(-10px) scale(.975);clip-path:inset(0 0 60% 0 round 18px)}}
+#selM{animation:selIn .62s var(--spring) both}#selM.up{animation-name:selInA}#selM.closing{animation:selOut .22s cubic-bezier(.45,0,.15,1) both}
+@media(prefers-reduced-motion:reduce){#ajT i{transition:none}#selM,#selM.up,#selM.closing{animation:none}}
 
 .cpo{display:flex;gap:13px;align-items:flex-start;margin-top:12px;padding:15px 17px;border-radius:17px;background:rgba(255,255,255,.045);border:1px solid var(--gline);cursor:pointer;font-size:16px;line-height:1.4}.cpo:has(:checked){border-color:#ee3e34;background:rgba(238,62,52,.1)}.cpo input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:#ee3e34}.cpo small{display:block;margin-top:3px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .cpc{display:block;margin-top:14px}.cpc span{display:block;margin-bottom:7px;font-size:14px;color:var(--muted)}.cpc input{width:100%;min-height:48px;padding:0 15px;border-radius:14px;font-size:15px;color:#fff;background:#0d0e10;border:1px solid var(--gline)}.cpc input:focus-visible{outline:2px solid #ee3e34;outline-offset:1px}
@@ -873,7 +893,13 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
         <div class="card stats hidden" id="deepCard"></div>
         <div class="card ficha hidden" id="fichaCard"><div class="fh"><b>Ficha</b><span class="mono" id="fichaSt"></span><button class="ghost" id="fichaRedo">Escribir ficha</button><button class="ghost" id="fichaOpen">Abrir archivo</button></div><div class="md" id="fichaBody"></div></div>
         <div class="cols">
-          <div class="card"><div class="md" id="report"></div></div>
+          <div class="card" id="copiaCard">
+          <h3>Tus videos y el programa</h3>
+          <p class="note">Guardá todo lo que hay en Mis videos (videos, carpetas, análisis y fichas) en una carpeta aparte, y recuperalo cuando quieras.</p>
+          <div class="tools-row"><button class="primary" id="copGuardar">Guardar una copia</button><button id="copRecuperar">Recuperar una copia</button><button id="desBtn">Desinstalar Vistazo</button></div>
+          <p class="note" id="copNota" role="status"></p>
+        </div>
+        <div class="card"><div class="md" id="report"></div></div>
           <div class="card chat">
             <h3 id="chatH">Preguntale al video</h3>
             <div class="msgs" id="msgs"></div>
@@ -901,8 +927,9 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
       <div class="req hidden"></div>
       <div class="listo hidden" id="listoBox"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#35b37e"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>¡Ya está todo listo!</h3><p>Todos los programas quedaron instalados. Ya podés analizar tu primer video.</p></div><button class="primary" id="listoBtn">Entrar a la aplicación</button></div>
       </div>
-      <div class="grid2">
-        <div class="card">
+      <div id="ajT" role="tablist" aria-label="Partes de Ajustes"><i aria-hidden="true"></i><button type="button" role="tab" aria-selected="true" aria-controls="ajP">Programas</button><button type="button" role="tab" aria-selected="false" aria-controls="ajP" tabindex=-1>Ajustes por defecto</button><button type="button" role="tab" aria-selected="false" aria-controls="ajP" tabindex=-1>Claves y privacidad</button></div>
+      <div class="grid2 ajp" id="ajP">
+        <div class="card" data-aj="0">
           <h3>Programas</h3>
           <div id="toolList"></div>
           <div class="tools-row" style="margin-top:14px">
@@ -920,28 +947,35 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
           <div class="tools-row"><button data-skill="codex">Conectar con Codex</button><button data-skill="agy">Conectar con Antigravity</button></div>
           <pre class="log hidden" id="toolLog"></pre>
         </div>
-        <div class="card">
+        <div class="card fuera" id="ajD" data-aj="1">
           <h3>Ajustes por defecto</h3>
-          <label class="field"><span>Carpeta de Vistazo</span><input type="text" id="setBase"></label>
           <div class="ogrid two">
-            <label class="field wide"><span>Motor</span><select id="setEngine"><option value="claude">Claude</option><option value="codex">ChatGPT, con Codex</option><option value="agy">Gemini, con Antigravity (en prueba)</option><option value="gemini">Gemini con clave: mira el video completo</option></select></label>
-            <label class="field mcl"><span>Modelo de los análisis</span><select id="setAModel"></select></label><label class="field mcl"><span>Esfuerzo de los análisis</span><select id="setAEff"></select></label>
-            <label class="field mcl"><span>Modelo de las fichas</span><select id="setFModel"></select></label><label class="field mcl"><span>Esfuerzo de las fichas</span><select id="setFEff"></select></label>
+            <h4 class="ajg">General</h4>
+          <label class="field"><span>Carpeta de Vistazo</span><small class="aye">Dónde quedan tus videos, los análisis y los programas.</small><input type="text" id="setBase"></label>
+            <label class="field wide"><span>Motor</span><small class="aye">La inteligencia artificial que mira tus videos.</small><select id="setEngine"><option value="claude">Claude</option><option value="codex">ChatGPT, con Codex</option><option value="agy">Gemini, con Antigravity (en prueba)</option><option value="gemini">Gemini con clave: mira el video completo</option></select></label>
+            <label class="field mcl"><span>Modelo de los análisis</span><small class="aye">Qué versión mira el video y escribe el informe. <b>Automático</b> elige sola según el video.</small><select id="setAModel"></select></label><label class="field mcl"><span>Esfuerzo de los análisis</span><small class="aye">Cuánto piensa antes de escribir. Con más esfuerzo tarda y gasta más.</small><select id="setAEff"></select></label>
+            <label class="field mcl"><span>Modelo de las fichas</span><small class="aye">Qué versión escribe la ficha, que es el resumen de lo que enseña el video.</small><select id="setFModel"></select></label><label class="field mcl"><span>Esfuerzo de las fichas</span><small class="aye">Lo mismo que arriba, pero para la ficha.</small><select id="setFEff"></select></label>
             <p class="note wide modn mcl" id="modNote"></p>
-            <label class="field"><span>Detalle</span><select id="setDetail"><option value="transcript">Solo transcripción</option><option value="efficient">Eficiente (hasta 50)</option><option value="balanced">Equilibrado (hasta 100)</option><option value="token-burner">Máximo (sin tope)</option></select></label>
-            <label class="field"><span>Resolución</span><select id="setRes"><option value="512">512 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></label>
-            <label class="field"><span>Si no hay subtítulos</span><select id="setWhisper"><option value="local">Whisper en tu PC</option><option value="groq">Groq (nube)</option><option value="openai">OpenAI (nube)</option><option value="none">No transcribir</option></select></label>
-            <label class="field"><span>Visión y oído</span><select id="setVision"><option value="full">Completos: movimiento continuo, sonidos y segunda mirada</option><option value="off">Básicos: solo fotogramas sueltos (gasta menos)</option></select></label>
-            <label class="field"><span>Ficha de cada video nuevo</span><select id="setFicha"><option value="auto">Automática al terminar cada análisis</option><option value="off">Desactivada</option></select></label>
-            <label class="field"><span>Carpeta de las fichas</span><input type="text" id="setFichaDir" spellcheck="false" placeholder="D:\Vistazo AI\Análisis"></label>
-            <label class="field"><span>Desarme toma por toma</span><select id="setDeep"><option value="auto">Automático en videos de hasta 10 min</option><option value="always">Siempre</option><option value="off">Solo cuando toco el botón</option></select></label>
-            <label class="field"><span>Idioma hablado</span><select id="setLang"><option value="auto">Detectar solo</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select></label>
-            <label class="field"><span>Idioma de subtítulos</span><input type="text" id="setSub" placeholder="auto"></label>
-            <label class="field wide"><span>Segundos entre videos de YouTube</span><div class="stepr"><button type="button" data-gap="-5" aria-label="Menos segundos">−</button><input type="number" id="setYtGap" min="0" max="300" step="5"><button type="button" data-gap="5" aria-label="Más segundos">+</button></div></label>
-            <div class="field wide dfb"><span>Al eliminar una carpeta</span><label class="dbk"><input type="checkbox" id="dfAsk"><span>Preguntarme qué hacer<small>Solo por los videos que no están en otra carpeta. Se guarda al tocarlo.</small></span></label><div class="hidden" id="dfQue"><select id="dfSel" aria-label="Qué hacer con los videos que están solo en esa carpeta"><option value="subir">Conservarlos en la carpeta de arriba</option><option value="borrar">Mandarlos a la Papelera</option></select></div></div>
-            <div class="field wide dfb"><span>Al abrir Vistazo</span><label class="dbk"><input type="checkbox" id="setSound"><span>Reproducir el sonido de inicio<small>Se guarda al tocarlo.</small></span></label></div>
-            <label class="field"><span>Cuenta si el sitio la pide</span><select id="setCookies"><option value="">Ninguna (nunca usar una cuenta)</option><option value="file">Archivo cookies.txt (recomendado, cualquier navegador)</option><option value="firefox">Firefox</option><option value="opera-gx">Opera GX</option><option value="opera">Opera</option><option value="brave">Brave</option><option value="chrome">Chrome (suele fallar)</option><option value="edge">Edge (suele fallar)</option></select></label>
-            <label class="field"><span>Cuándo usar la cuenta</span><select id="setCookieMode"><option value="error">Solo si el sitio lo pide (recomendado)</option><option value="always">Siempre</option></select></label>
+            <label class="field" id="gmodelF"><span>Modelo de Gemini</span><small class="aye">El nombre de la versión de Gemini que se usa con tu clave.</small><input type="text" id="setGModel"></label>
+            <h4 class="ajg">Cómo mira el video</h4>
+            <label class="field"><span>Detalle</span><small class="aye">Cuántas imágenes del video mira. <b>Equilibrado</b> sirve para casi todo. <b>Máximo</b> mira todas las que encuentra: ve más, pero tarda y gasta más. <b>Solo transcripción</b> no mira imágenes, lee lo que se dice.</small><select id="setDetail"><option value="transcript">Solo transcripción</option><option value="efficient">Eficiente (hasta 50)</option><option value="balanced">Equilibrado (hasta 100)</option><option value="token-burner">Máximo (sin tope)</option></select></label>
+            <label class="field"><span>Resolución</span><small class="aye">El tamaño de cada imagen. <b>512</b> alcanza casi siempre. Subilo a <b>1024</b> si en el video hay letra chica o código.</small><select id="setRes"><option value="512">512 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></label>
+            <label class="field"><span>Visión y oído</span><small class="aye"><b>Completos</b> también sigue el movimiento, reconoce música y ruidos, y vuelve a mirar lo importante. <b>Básicos</b> mira solo imágenes sueltas y gasta menos.</small><select id="setVision"><option value="full">Completos: movimiento continuo, sonidos y segunda mirada</option><option value="off">Básicos: solo fotogramas sueltos (gasta menos)</option></select></label>
+            <label class="field"><span>Desarme toma por toma</span><small class="aye">Separa el video en cada toma y mide los cortes, el ritmo y el sonido. Sirve para aprender cómo está editado. Hace que el análisis tarde más.</small><select id="setDeep"><option value="auto">Automático en videos de hasta 10 min</option><option value="always">Siempre</option><option value="off">Solo cuando toco el botón</option></select></label>
+            <h4 class="ajg">Lo que se dice</h4>
+            <label class="field"><span>Si no hay subtítulos</span><small class="aye">Si el video no trae subtítulos, un programa escucha y escribe lo que se dice. <b>Whisper en tu PC</b> es gratis. Groq y OpenAI lo hacen por internet y necesitan su clave.</small><select id="setWhisper"><option value="local">Whisper en tu PC</option><option value="groq">Groq (nube)</option><option value="openai">OpenAI (nube)</option><option value="none">No transcribir</option></select></label>
+            <label class="field"><span>Idioma hablado</span><small class="aye">El idioma en que hablan. <b>Detectar solo</b> funciona casi siempre. Elegilo a mano si la transcripción salió en otro idioma.</small><select id="setLang"><option value="auto">Detectar solo</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select></label>
+            <label class="field"><span>Idioma de subtítulos</span><small class="aye">Qué subtítulos usar cuando el video trae varios. Dejalo vacío para que elija solo, o escribí <b>es</b> para español o <b>en</b> para inglés.</small><input type="text" id="setSub" placeholder="auto"></label>
+            <h4 class="ajg">Las fichas</h4>
+            <label class="field"><span>Ficha de cada video nuevo</span><small class="aye">La ficha es un resumen ordenado de lo que enseña el video, para repasarlo después sin leer todo el informe.</small><select id="setFicha"><option value="auto">Automática al terminar cada análisis</option><option value="off">Desactivada</option></select></label>
+            <label class="field"><span>Carpeta de las fichas</span><small class="aye">En qué carpeta de tu PC se guardan las fichas.</small><input type="text" id="setFichaDir" spellcheck="false" placeholder="D:\Vistazo AI\Análisis"></label>
+            <h4 class="ajg">YouTube y la app</h4>
+            <label class="field wide"><span>Segundos entre videos de YouTube</span><small class="aye">Cuánto espera entre un video y el siguiente. Evita que YouTube te frene por pedir muchos seguidos. Conviene no bajarlo.</small><div class="stepr"><button type="button" data-gap="-5" aria-label="Menos segundos">−</button><input type="number" id="setYtGap" min="0" max="300" step="5"><button type="button" data-gap="5" aria-label="Más segundos">+</button></div></label>
+            <div class="field wide dfb"><span>Al eliminar una carpeta</span><small class="aye">Qué pasa con los videos que estaban solo en esa carpeta.</small><label class="dbk"><input type="checkbox" id="dfAsk"><span>Preguntarme qué hacer<small>Solo por los videos que no están en otra carpeta. Se guarda al tocarlo.</small></span></label><div class="hidden" id="dfQue"><select id="dfSel" aria-label="Qué hacer con los videos que están solo en esa carpeta"><option value="subir">Conservarlos en la carpeta de arriba</option><option value="borrar">Mandarlos a la Papelera</option></select></div></div>
+            <div class="field wide dfb"><span>Al abrir Vistazo</span><small class="aye">El sonido corto que se escucha cuando abre la app.</small><label class="dbk"><input type="checkbox" id="setSound"><span>Reproducir el sonido de inicio<small>Se guarda al tocarlo.</small></span></label></div>
+            
+            <h4 class="ajg">Si un sitio pide iniciar sesión</h4><label class="field"><span>Cuenta si el sitio la pide</span><small class="aye">Solo por si YouTube o Instagram piden iniciar sesión. Por defecto no se usa ninguna cuenta.</small><select id="setCookies"><option value="">Ninguna (nunca usar una cuenta)</option><option value="file">Archivo cookies.txt (recomendado, cualquier navegador)</option><option value="firefox">Firefox</option><option value="opera-gx">Opera GX</option><option value="opera">Opera</option><option value="brave">Brave</option><option value="chrome">Chrome (suele fallar)</option><option value="edge">Edge (suele fallar)</option></select></label>
+            <label class="field"><span>Cuándo usar la cuenta</span><small class="aye">En qué momento usar esa cuenta, si elegiste una.</small><select id="setCookieMode"><option value="error">Solo si el sitio lo pide (recomendado)</option><option value="always">Siempre</option></select></label>
             <p class="note wide" style="margin:-4px 0 14px">Por defecto la app no usa ninguna cuenta. Esto es por si YouTube o Instagram piden iniciar sesión. Cada persona pone la suya: no viaja si compartís la app.</p>
             <details class="ckg" id="ckGuide"><summary><span><b>¿Te apareció un error porque YouTube quiere saber si sos un robot?</b><small>Esta es la solución, paso a paso</small></span></summary><div class="ckb">
               <p>YouTube a veces frena las descargas y pide que inicies sesión. Se arregla dándole a Vistazo la sesión de tu cuenta, en un archivo llamado <b>cookies.txt</b>. Se hace en unos minutos.</p>
@@ -958,12 +992,11 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
               <p class="note"><b>Si vuelve a pasar:</b> esperá unas horas o subí los «Segundos entre videos de YouTube». Si el archivo venció, repetí desde el paso 3. Para Instagram es igual, pero entrando a instagram.com y sin el paso 4.</p>
               <p class="note"><b>Cuidado:</b> ese archivo abre tu cuenta sin contraseña. No se lo mandes a nadie y borralo de Descargas después de cargarlo.</p></div></details>
             <div class="field hidden" id="ckBox"><span>Archivo cookies.txt</span><div class="tools-row"><button id="ckLoad" type="button">Cargar cookies.txt…</button><button id="ckDel" type="button">Quitar</button><input type="file" id="ckIn" accept=".txt,text/plain" hidden></div><span class="note" id="ckSt"></span><span class="note">Ese archivo es tu sesión: queda solo en tu carpeta de Vistazo. No se lo pases a nadie.</span></div>
-            <label class="field" id="gmodelF"><span>Modelo de Gemini</span><input type="text" id="setGModel"></label>
           </div>
           <div class="tools-row"><button class="primary" id="saveSet">Guardar ajustes</button></div>
           <p class="note mono" id="setNote"></p>
         </div>
-        <div class="card">
+        <div class="card fuera" data-aj="2">
           <h3>Claves</h3>
           <div class="noneed"><span class="nk">✓</span><div><b>Con Claude no necesitás ninguna clave.</b><span>Claude mira los fotogramas y escribe el análisis con tu cuenta de Claude, y Whisper transcribe en tu PC. Así funciona hoy todo lo que analizás.</span></div></div>
           <details class="xkeys"><summary><span>Extras opcionales con tu propia clave</span><span class="mono" id="kCount"></span></summary>
@@ -974,13 +1007,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
             <div class="tools-row"><button class="primary" id="saveKeys">Guardar claves</button><button id="clearKeys">Borrar claves</button></div>
           </details>
         </div>
-        <div class="card" id="copiaCard">
-          <h3>Tus videos y el programa</h3>
-          <p class="note">Guardá todo lo que hay en Mis videos (videos, carpetas, análisis y fichas) en una carpeta aparte, y recuperalo cuando quieras.</p>
-          <div class="tools-row"><button class="primary" id="copGuardar">Guardar una copia</button><button id="copRecuperar">Recuperar una copia</button><button id="desBtn">Desinstalar Vistazo</button></div>
-          <p class="note" id="copNota" role="status"></p>
-        </div>
-        <div class="card">
+        <div class="card fuera" data-aj="2">
           <h3>Privacidad</h3>
           <p class="note">Con <b>Claude</b>, el video se procesa en tu PC y solo se mandan a Claude los fotogramas y el texto. Con <b>Gemini</b>, los links de YouTube se mandan a Google y los demás videos se suben a Google y se borran después de la respuesta. Con <b>Groq/OpenAI</b> se sube solo el audio. Con <b>Whisper en tu PC</b>, el audio no sale de tu máquina.</p>
         </div>
@@ -1023,7 +1050,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.16.6';
+const VERSION='1.16.7';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -1397,7 +1424,7 @@ const ready=()=>!missing().length;
 function needTools(){if(ready())return true;go('tools');flash('Antes de analizar hay que instalar todos los programas. Tocá «Instalar todo».');return false}
 let allBusy=false,allFail=[];
 function renderReq(){const L=missing(),lock=L.length>0;$('#vHome').classList.toggle('locked',lock);
-  const only=L.length===1&&L[0][0]==='cc',lbl=allBusy?'Instalando…':only&&S.ccHasta?'Abrir la ventana de nuevo':allFail.length?'Reintentar lo que falta':only?(cliCfg()?(S.cli[cliCfg()]?.exe?'Iniciar sesión en ':'Instalar ')+CLI[cliCfg()].p:S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code'):'Instalar todo',otros=L.some(x=>x[0]==='cc')&&!allBusy?`<p class="otros">${cliCfg()?'<button type="button" data-mot="claude">Usar Claude</button>':'¿No tenés Claude? <button type="button" data-mot="codex">Usar ChatGPT</button> <button type="button" data-mot="agy">Usar Gemini</button>'}</p>`:'';
+  if(lock&&!S.ajLock)ajTab(0);S.ajLock=lock;const only=L.length===1&&L[0][0]==='cc',lbl=allBusy?'Instalando…':only&&S.ccHasta?'Abrir la ventana de nuevo':allFail.length?'Reintentar lo que falta':only?(cliCfg()?(S.cli[cliCfg()]?.exe?'Iniciar sesión en ':'Instalar ')+CLI[cliCfg()].p:S.cc?'Iniciar sesión en Claude Code':'Instalar Claude Code'):'Instalar todo',otros=L.some(x=>x[0]==='cc')&&!allBusy?`<p class="otros">${cliCfg()?'<button type="button" data-mot="claude">Usar Claude</button>':'¿No tenés Claude? <button type="button" data-mot="codex">Usar ChatGPT</button> <button type="button" data-mot="agy">Usar Gemini</button>'}</p>`:'';
   for(const el of document.querySelectorAll('.req')){el.classList.toggle('hidden',!lock&&!allBusy);el.innerHTML=`<div><h3>${lock?`Falta${L.length===1?'':'n'} ${L.length} programa${L.length===1?'':'s'} para poder analizar`:'Terminando…'}</h3><p>Son obligatorios: sin ellos el análisis sale incompleto. Se instalan una sola vez, en ${esc(T())}.</p><ul>${L.map(x=>`<li class="${S.instNow===x[0]?'now':allFail.includes(x[0])?'bad':''}">${esc(x[1])}${S.instNow===x[0]?' · instalando…':allFail.includes(x[0])?' · no se pudo':''}</li>`).join('')}</ul>${S.ccHasta&&only&&!allBusy?'<p class="espera" role="status">Esperando que entres en la ventana que se abrió. Vistazo lo detecta solo, no hace falta reiniciar.</p>':''}${otros}</div><button class="primary" data-all ${allBusy||toolBusy?'disabled':''}>${lbl}</button>`}
   const fin=!lock&&!allBusy&&!!S.primera;if(fin&&$('#listoBox').classList.contains('hidden')&&S.view==='tools')$('#main').scrollTop=0;$('#listoBox').classList.toggle('hidden',!fin);
   if(!lock&&S.wasLocked){S.wasLocked=false;flash('Está todo instalado. Ya podés analizar.');updBan();setTimeout(()=>{runLocalQ();pollQueue()},500)}else if(lock)S.wasLocked=true;instPinta()}
@@ -2778,7 +2805,7 @@ function inlineRename(h,btn,value,save){if(h.parentElement.querySelector('.tin')
   w.querySelectorAll('button')[0].onclick=ok;w.querySelectorAll('button')[1].onclick=close;i.onkeydown=e=>{if(e.key==='Enter')ok();if(e.key==='Escape')close()}}
 /* listas desplegables: todos los <select>, con el estilo de la app */
 let selCtx=null;
-function selClose(){if(!selCtx)return;const {m,s}=selCtx;selCtx=null;s.removeAttribute('data-abierta');m.classList.add('closing');setTimeout(()=>m.remove(),140)}
+function selClose(){if(!selCtx)return;const {m,s}=selCtx;selCtx=null;s.removeAttribute('data-abierta');m.classList.add('closing');setTimeout(()=>m.remove(),220)}
 function selAt(i,scr=true){const c=selCtx;if(!c||!c.os[i]||c.os[i].disabled)return;c.i=i;c.rows.forEach((r,j)=>r.classList.toggle('at',j===i));c.m.setAttribute('aria-activedescendant','selo'+i);if(scr)c.rows[i].scrollIntoView({block:'nearest'})}
 function selPick(i){const c=selCtx;if(!c||!c.os[i]||c.os[i].disabled)return;const s=c.s,cambia=s.selectedIndex!==i;selClose();s.focus({preventScroll:true});if(cambia){s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}}
 function selOpen(s){selClose();document.querySelectorAll('#selM').forEach(x=>x.remove());const os=[...s.options];if(!os.length)return;
@@ -3519,7 +3546,7 @@ $('#ckIn').onchange=async()=>{const f=$('#ckIn').files?.[0];$('#ckIn').value='';
 $('#ckDel').onclick=async()=>{try{await D.shell.trashItem(CKF());flash('Archivo quitado (fue a la Papelera de reciclaje).')}catch(e){flash('No pude quitarlo: '+e.message)}updCk()};
 $('#retryAll').onclick=()=>retryVideos(S.lib.filter(m=>m.status==='error'&&inLoc(m,S.folder)).map(m=>m.id));
 $('#pauseGo').onclick=resumeQ;$('#updPill').onclick=()=>S.newV?verUpd():doUpdate();$('#pauseSet').onclick=()=>openCkGuide();$('#jobErrCk').onclick=()=>openCkGuide();$('#ckLoad2').onclick=()=>$('#ckIn').click();
-function openCkGuide(){go('tools');const g=$('#ckGuide');g.open=true;setTimeout(()=>g.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'}),80)}
+function openCkGuide(){go('tools');ajTab(1);const g=$('#ckGuide');g.open=true;setTimeout(()=>g.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'}),80)}
 $('#jobErrRetry').onclick=async()=>{const id=S.lastErrId;if(!id){go('home');return}await loadLib();go('home');retryVideos([id])};
 $('#crumbs').onclick=e=>{if(e.target.closest('#crumbExp')){exportFolder(S.folder);return}const cp=e.target.closest('#crumbCopy');if(cp){copyTxt(['Mis videos',...fpath(S.folder).map(f=>f.name)].join(' / '),cp,'Copiar ruta');return}const c=e.target.closest('.crumb');if(c){S.folder=c.dataset.f||null;$('#q').value='';renderLib()}};
 $('#sortBtn').onclick=e=>{e.stopPropagation();$('#sortMenu').classList.contains('open')?closeSortMenu():openSortMenu()};
@@ -3766,8 +3793,18 @@ function capTog(o){const c=$('#capCard'),n=c.firstElementChild,v=o??!capOn;if(v=
   capAn=[c.animate({height:[h0+'px',(v?h:0)+'px'],marginTop:[h0?'14px':'0px',v?'14px':'0px']},t),n.animate({opacity:[op,v?1:0]},{duration:v?260:240,fill:'both'}),n.animate({transform:v?[`translateY(-26px) scale(.955,${h0?1:.86})`,'none']:['none','translateY(-14px) scale(.98)']},t)];
   if(v)n.querySelectorAll('.capg section').forEach((x,i)=>capAn.push(x.animate({transform:['translateY(-34px) scale(.94)','none'],opacity:[0,1]},{duration:820,delay:70+i*85,easing:CAPSP,fill:'backwards'})));
   const mine=capAn;capAn[0].finished.then(()=>{if(capAn!==mine)return;mine.forEach(a=>a.cancel());capAn=null;c.classList.toggle('hidden',!v)}).catch(()=>{})}
+/* ---------- todos los desplegables con la misma animación ---------- */
+function desplega(d,v){const s=d.querySelector(':scope>summary');v=v??(!d.open||d.classList.contains('cierra'));if(v===(d.open&&!d.classList.contains('cierra')))return v;const h0=d.getBoundingClientRect().height,op=d._an?+getComputedStyle(d._an[1]?.effect?.target||d).opacity:d.open?1:0;d._an?.forEach(a=>a.cancel());d._an=null;d.classList.remove('cierra','mueve');
+  if(RM()){d.open=v;return v}d.open=false;const hc=d.getBoundingClientRect().height;d.open=true;const h1=v?d.getBoundingClientRect().height:hc,t={duration:v?760:380,easing:v?CAPSP:'cubic-bezier(.45,0,.15,1)',fill:'both'},bs=getComputedStyle(d).boxSizing==='border-box'?0:h1-parseFloat(getComputedStyle(d).height);
+  d.classList.add('mueve');d.classList.toggle('cierra',!v);const A=[d.animate({height:[h0-bs+'px',h1-bs+'px']},t)];for(const x of d.children)if(x!==s)A.push(x.animate({opacity:[op,v?1:0]},{duration:v?260:240,fill:'both'}),x.animate({transform:v?['translateY(-22px) scale(.975)','none']:['none','translateY(-14px) scale(.98)']},t));
+  d._an=A;A[0].finished.then(()=>{if(d._an!==A)return;A.forEach(a=>a.cancel());d._an=null;d.classList.remove('mueve','cierra');if(!v)d.open=false}).catch(()=>{});return v}
+document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!s||e.defaultPrevented||e.target.closest('a,button,input'))return;const d=s.parentElement;if(d?.tagName!=='DETAILS')return;e.preventDefault();desplega(d)});
+/* ---------- pestañas de Ajustes ---------- */
+let ajN=0;function ajTab(n,foco){const g=$('#ajP'),T=[...document.querySelectorAll('#ajT button')],de=ajN;ajN=n;$('#ajT').style.setProperty('--aj',n);T.forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});if(foco)T[n].focus();
+  const P=[...g.children];P.forEach(c=>c.classList.toggle('fuera',+c.dataset.aj!==n));if(de===n||RM())return;P.filter(c=>+c.dataset.aj===n).forEach((c,i)=>c.animate({opacity:[0,1],transform:[`translateX(${n>de?34:-34}px) scale(.985)`,'none']},{duration:620,delay:i*60,easing:CAPSP,fill:'backwards'}))}
+document.querySelectorAll('#ajT button').forEach((b,i)=>{b.onclick=()=>ajTab(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();ajTab((ajN+d+3)%3,true)}}});
 $('#triAj').src=$('#vHome .tri').src;$('#capBtn').onclick=()=>capTog();
-$('#optsBtn').onclick=()=>{const o=$('#opts'),g=o.querySelector('.ogrid');o.open=!o.open;$('#optsBtn').setAttribute('aria-expanded',o.open);if(o.open&&!RM())g.animate({opacity:[0,1],transform:['translateY(-18px) scale(.97)','none']},{duration:700,easing:CAPSP})};
+$('#optsBtn').onclick=()=>$('#optsBtn').setAttribute('aria-expanded',desplega($('#opts')));
 $('#capCopy').onclick=async()=>{const t='javascript:'+encodeURIComponent(CAP_BM);try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){flash('No pude copiarlo. Probá de nuevo.');return}}
   const b=$('#capCopy');b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar el marcador',2500);flash('Marcador copiado. Ahora pegalo como dirección de un marcador nuevo.')};
 $('#fichaRedo').onclick=async()=>{const m=S.cur;if(!m)return;S.ccChecked=false;await patchMeta(m.id,m.dir,{ficha:'pendiente',fichaErr:null});queueFicha(m.id);showFicha(vidOf(m.id));flash('Le pedí la ficha a Claude Code. Tarda unos minutos.')};

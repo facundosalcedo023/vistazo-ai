@@ -1,10 +1,10 @@
 {
-  "version": "1.16.6",
+  "version": "1.16.7",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Pantalla de espera al instalar.",
+  "notas": "Ajustes más claros, en tres pestañas.",
   "cambios": [
-    "Mientras se instalan los programas aparece una pantalla de espera, con los pasos y el avance.",
-    "Ajustes ya no muestra los textos internos de cada instalación."
+    "Ajustes tiene tres pestañas y cada opción explica para qué sirve.",
+    "Todos los desplegables se abren y se cierran con la misma animación."
   ]
 }

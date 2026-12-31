@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.16.2
+
+- Logo nuevo: la V de Vistazo acostada, que forma un play con otro más chico adentro. Reemplaza al del ojo, también en el ícono.
+- Vuelve la textura de líneas en el fondo. El play sigue liso.
+
 ## 1.16.1
 
 - El play grande ahora es parte de la interfaz: vidrio rojo con profundidad, con la luz y los colores de los recuadros de la app.

@@ -3,6 +3,7 @@ from playwright.async_api import async_playwright
 CSS='''*{box-sizing:border-box;margin:0}body{width:860px;height:560px;overflow:hidden;background:#0c0d0f;color:#f1efeb;font-family:Inter;position:relative;-webkit-font-smoothing:antialiased}
 .bg{position:absolute;inset:0;background:radial-gradient(60% 80% at 10% 0,#27282d,transparent),linear-gradient(#17181b,#0c0d0f 75%)}
 .bg:before{content:"";position:absolute;inset:0;background:radial-gradient(46% 70% at 86% 14%,rgba(176,30,30,.72),rgba(96,18,19,.38) 46%,transparent)}
+.bg:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.05) 17px,rgba(255,255,255,.04) 23px,rgba(255,255,255,.09) 24px);-webkit-mask:linear-gradient(90deg,transparent 40%,#000 72%),linear-gradient(#000 40%,transparent 92%);-webkit-mask-composite:source-in}
 h1{position:absolute;left:36px;top:50px;font:600 122px/1 Inter;letter-spacing:-.04em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,#f4f2ee 0,#efedea 54%,#a3a09f 80%,#5f5958);-webkit-background-clip:text}
 img{position:absolute;right:44px;top:28px;width:200px}
 .p{position:absolute;left:28px;right:28px;top:150px;bottom:28px;border-radius:28px;border:1px solid rgba(255,255,255,.13);border-top-color:rgba(255,255,255,.3);background:linear-gradient(rgba(44,45,51,.93),rgba(19,20,24,.985) 55%);box-shadow:0 30px 80px rgba(0,0,0,.5)}

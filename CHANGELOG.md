@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.15.1
+
+- Los links de YouTube, TikTok, Instagram, Pinterest, Twitter, Skool, Whop y otros sitios de video nunca se analizan como website, ni eligiéndolo a mano.
+- Si el link es de un perfil, un tablero o una búsqueda, Vistazo lo avisa y dice qué pegar, en vez de dar error más tarde.
+- Si una página pide iniciar sesión, no se analiza: se corta con un aviso claro. Lo mismo si se abre vacía o si el link baja un archivo.
+- Un link que abre un PDF o un video sin decirlo en su dirección se analiza como lo que es.
+
 ## 1.15.0
 
 - **Twitter (X):** se puede pegar el link de un tweet con video, y se analiza como cualquier otro video.

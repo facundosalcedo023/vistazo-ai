@@ -58,7 +58,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - **PDF:** pegar la ruta o el link, o arrastrarlo. Se citan páginas en vez de minutos.
 - **Twitter (X):** pegar el link del tweet. Si tiene video, se analiza el video. Si es de texto o con imágenes, se captura, su texto hace de transcripción y se mira cada imagen. Solo tweets públicos; no trae las respuestas ni el resto de un hilo.
 - **Website:** pegar el link de cualquier página pública. Se captura entera, y se sacan su texto y sus imágenes. Es una sola página, no todo el sitio. Se cita «Pantalla N» en vez de minutos. La captura se recorre con la rueda y un clic acerca; **Abrir imagen PNG** abre la página completa en un solo archivo (`pagina.png`).
-- **¿Video o página?** Vistazo lo decide solo. Si se equivoca: **Opciones de este video** > **Qué hay en el link**.
+- **¿Video o página?** Vistazo lo decide solo. Los links de redes y sitios de video (YouTube, TikTok, Instagram, Pinterest, Twitter, Skool, Whop, Loom, Vimeo y otros) nunca se toman como website. Un canal o una lista de YouTube abre la pantalla para elegir sus videos. Con el resto, si se equivoca: **Opciones de este video** > **Qué hay en el link**. Las páginas que piden iniciar sesión no se analizan.
 - **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
 - **Google Drive:** un archivo compartido con «cualquiera con el enlace» se puede pegar como cualquier link. Si es privado o Drive no deja bajarlo, descargarlo desde el navegador y arrastrarlo a Vistazo.
 - **Ver el progreso:** tocar el video que se está analizando. **Seguir usando la app** no lo interrumpe.
@@ -304,7 +304,8 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | Vimeo no abre con el Clip ID | Es privado: usar el marcador **Capturar video**, que copia su clave |
 | Instagram pide iniciar sesión | Usar Firefox con la sesión iniciada, o `cookies.txt`. Las cuentas privadas solo andan si las sigue |
 | «Para ver páginas web hace falta Microsoft Edge, Google Chrome o Brave» | Instalar alguno. En Windows, Edge ya viene |
-| «Este sitio pide comprobar que sos una persona», o la página pide iniciar sesión | Vistazo entra sin cuenta y no se saltea esas pruebas. Abrir la página en el navegador, guardarla como PDF y analizar el PDF |
+| «Este sitio pide comprobar que sos una persona» o «Esa página pide iniciar sesión» | Vistazo solo analiza páginas públicas: entra sin cuenta y no se saltea esas pruebas. Abrir la página en el navegador, guardarla como PDF y analizar el PDF |
+| «Es un perfil…» o «Ese link no es de un video…» | Pegar el link del video, el reel, el pin o el tweet, no el del perfil |
 | «No pude ver ese tweet» | Está borrado, es de una cuenta privada o pide iniciar sesión. Se puede sacar una captura y pedirle a Claude que la lea |
 | La captura del website sale con partes vacías | Son secciones que aparecen con animaciones. El texto igual se lee. Se puede guardar como PDF |
 | Pegó una página y analizó un video, o al revés | **Opciones de este video** > **Qué hay en el link** |

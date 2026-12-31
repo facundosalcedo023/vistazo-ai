@@ -1473,7 +1473,7 @@ async function fichaOn(){return cfg('ficha')!=='off'&&!!FD()&&await D.fs.exists(
 async function scanFichas(force){if(S.fichaMap&&!force)return S.fichaMap;const map={};
   const walk=async(d,depth)=>{let es=[];try{es=await D.fs.readdir(d)}catch{return}await Promise.all(es.map(async e=>{const p=J(d,e.name);
     if(e.isDirectory){if(depth<10)await walk(p,depth+1);return}if(!/\.md$/i.test(e.name)||/^INDICE\.md$/i.test(e.name))return;
-    try{const t=(await D.fs.readFile(p,'utf8')).slice(0,3000);const m=t.match(/Vistazo:\*\*\s*`([^`]+)`/)||t.match(/`(\d{8}-\d{6}-[a-z0-9]{3,6})`/);if(m)map[m[1].trim()]=p}catch{}}))};
+    try{const t=(await D.fs.readFile(p,'utf8')).slice(0,3000);const ln=t.match(/Vistazo:\*\*[^\n]*/)?.[0]||'',ids=[...ln.matchAll(/`([^`]+)`/g)].map(x=>x[1].trim());if(!ids.length){const m=t.match(/`(\d{8}-\d{6}-[a-z0-9]{3,6})`/);if(m)ids.push(m[1])}for(const x of ids)map[x]=p}catch{}}))};
   if(await D.fs.exists(FAP()).catch(()=>false))await walk(FAP(),0);return S.fichaMap=map}
 /* ¿la sesión de Claude Code está iniciada? true, false o null si no se pudo saber */
 async function ccSesion(cc){try{const [c,a]=/\.(cmd|bat)$/i.test(cc)?['cmd.exe',['/d','/c',cc,'auth','status']]:[cc,['auth','status']];const r=await Promise.race([run(c,a,{side:true}),sleep(20000).then(()=>null)]);if(r){const o=r.out+r.err;return /"loggedIn"\s*:\s*true/.test(o)?true:/"loggedIn"\s*:\s*false|not logged in/i.test(o)?false:null}}catch{}return null}
@@ -1536,7 +1536,7 @@ async function writeFicha(m,cc){const dir=m.dir,map=await scanFichas(true);
 ${m.kind==='web'?`Ojo: es ${esTw(m)?'un tweet':'una página web'}, no un video. En el encabezado poné «${esTw(m)?'Tweet':'Website'}» en vez de la duración${esTw(m)?'':' y citá [Pantalla N] en vez de [MM:SS]'}. transcript.txt tiene todo el texto y frames.txt describe la captura y las imágenes.${esTw(m)?' La ficha tiene que ser corta, según lo que diga el tweet.':''}\n\n`:''}${m.kind==='pdf'?'Ojo: es un PDF (libro o documento), no un video. En el encabezado poné la cantidad de páginas en vez de la duración, y citá [p. N] en vez de [MM:SS]. transcript.txt tiene el texto con marcas «=== Página N ===» y frames.txt describe sus gráficos e imágenes.\n\n':''}Archivos del video (leelos completos con Read): ${J(dir,'analysis.md')} y ${J(dir,'transcript.txt')}; ${J(dir,'frames.txt')} si importa lo que se ve.
 
 1. Antes de escribir, buscá con Grep en Aprendizajes si ya hay una ficha con \`${m.id}\`. Si existe, no escribas nada y respondé «ya existía».
-2. Guardala en Aprendizajes/${carpeta}/${hoy} · <título sin los caracteres que Windows no acepta>.md (creá la carpeta si falta).
+2. Guardala en Aprendizajes/${carpeta}/${hoy} · <título sin los caracteres que Windows no acepta>.md (creá la carpeta si falta). Si ya hay una ficha del mismo enlace con otro id, no hagas otra: actualizala con lo nuevo y sumá \`${m.id}\` en su línea «Vistazo:», sin sacar el id que tenía. Si solo coincide el título y el enlace es otro, agregale (2) al nombre.
 3. Antes de seguir, controlala: recorré de nuevo el informe (también «Detalles que completan el informe») y la transcripción de principio a fin, y por cada idea, paso, prompt, ajuste, cifra y advertencia que sirva para aplicar lo que enseña, fijate si está en la ficha. Completá lo que falte, sin repetir ni rellenar, y sacá lo que no tenga respaldo.
 4. Sumá su fila arriba de todo en la tabla de Aprendizajes/INDICE.md, sin tocar las demás filas.
 

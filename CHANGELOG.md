@@ -3,6 +3,7 @@
 ## 1.15.3
 
 - Los websites se guardan solos con el nombre de la marca o la persona dueña del sitio, como los videos con el del canal. Si ya tenías a ese creador, usa el mismo nombre. Se puede cambiar.
+- Si analizás dos veces el mismo link, la ficha compartida aparece bien en los dos.
 
 ## 1.15.2
 

@@ -1,12 +1,12 @@
 {
-  "version": "1.15.1",
+  "version": "1.15.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Twitter, tweets y websites, con avisos claros cuando un link no se puede analizar.",
   "cambios": [
+    "La captura de un website sale entera y sin carteles que la tapen.",
     "Twitter: pegá un tweet con video y se analiza como cualquier otro.",
     "Tweets de texto o con imágenes: los captura, los lee y mira cada imagen.",
-    "Websites: captura la página entera, saca su texto y sus imágenes, y escribe el informe.",
-    "Si el link es de un perfil o la página pide iniciar sesión, te avisa y te dice qué hacer."
+    "Websites: captura la página entera, saca su texto y sus imágenes, y escribe el informe."
   ]
 }

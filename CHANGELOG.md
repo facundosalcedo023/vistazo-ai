@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.15.2
+
+- La captura de un website sale limpia, como la de una extensión de captura completa: los carteles que tapan la página (promos, cookies) se sacan. El de promo se guarda aparte, como imagen y con su texto.
+- Se ven también las partes que la página muestra recién al bajar.
+- Los textos y las fotos de menús cerrados ya no se mezclan con lo que se ve.
+
 ## 1.15.1
 
 - Los links de YouTube, TikTok, Instagram, Pinterest, Twitter, Skool, Whop y otros sitios de video nunca se analizan como website, ni eligiéndolo a mano.

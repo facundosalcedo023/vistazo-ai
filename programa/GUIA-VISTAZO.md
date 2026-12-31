@@ -281,7 +281,7 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 |---|---|
 | «Windows protegió su PC» | **Más información** > **Ejecutar de todas formas**. El instalador no tiene firma paga |
 | «Primero descomprimí el ZIP» | Clic derecho en el ZIP > **Extraer todo**, y abrir el instalador desde la carpeta extraída |
-| Un programa dice «no se pudo» | Revisar internet y que haya al menos 3 GB libres, y tocar **Reintentar lo que falta**. El motivo está en el recuadro de texto de Herramientas, y se borra con cada intento |
+| Un programa dice «no se pudo» | Revisar internet y que haya al menos 3 GB libres, y tocar **Reintentar lo que falta**. Al lado del aviso está **Copiar el detalle**, con el motivo |
 | El antivirus avisa por `modelscope.cn` y `python.exe` | Pasaba hasta la versión 1.1.4: era el archivo que lee los textos en pantalla. Desde la 1.1.5 se baja de GitHub. Actualizar Vistazo |
 | El antivirus bloqueó algo | Mirar su historial y qué archivo fue. No recomendar apagarlo |
 | «Vistazo ya está abierto en otra ventana», «ya está instalando» o «ya está analizando» | Hay otra ventana de Vistazo trabajando. En Windows, desde la 1.14.0, un aviso ofrece **Ir a Vistazo**. Si no aparece, buscarla en la barra de tareas o con Alt + Tab. Hasta la versión 1.13.0 aparecía siempre que se abría dos veces: cerrar todas las ventanas de Vistazo, esperar un minuto y abrirlo una sola vez |

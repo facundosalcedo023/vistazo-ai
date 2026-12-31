@@ -1,11 +1,10 @@
 {
-  "version": "1.16.5",
+  "version": "1.16.6",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Logo nuevo.",
+  "notas": "Pantalla de espera al instalar.",
   "cambios": [
-    "Logo nuevo: «vistazo» con un ojo en la «o» y un play propio al lado.",
-    "El play grande es de vidrio, con profundidad.",
-    "Vuelven las líneas del fondo."
+    "Mientras se instalan los programas aparece una pantalla de espera, con los pasos y el avance.",
+    "Ajustes ya no muestra los textos internos de cada instalación."
   ]
 }

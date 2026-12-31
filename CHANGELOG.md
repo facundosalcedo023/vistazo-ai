@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.16.6
+
+- Mientras se instalan los programas aparece una pantalla de espera, con los pasos y el avance. Al terminar, lleva a Ajustes.
+- Ajustes ya no muestra los textos internos de cada instalación: solo si está instalando, si quedó listo o si falló.
+
 ## 1.16.5
 
 - Al mirar un website guardado, la rueda primero centra el recuadro, después recorre la página y, al llegar al final, sigue bajando por la app. Hacia arriba, lo mismo.

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.3
+
+- El menú lleva la marca completa: la palabra «vistazo», con un ojo en la «o», y el play al lado.
+
 ## 1.16.2
 
 - Logo nuevo: la V de Vistazo acostada, que forma un play con otro más chico adentro. Reemplaza al del ojo, también en el ícono.

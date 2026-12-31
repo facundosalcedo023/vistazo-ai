@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.4
+
+- El título grande del inicio también lleva el ojo en la «o».
+
 ## 1.16.3
 
 - El menú lleva la marca completa: la palabra «vistazo», con un ojo en la «o», y el play al lado.

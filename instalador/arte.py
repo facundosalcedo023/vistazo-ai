@@ -16,7 +16,8 @@ h2{position:absolute;left:36px;top:32px;font:700 32px/1.15 Inter;letter-spacing:
 .n{position:absolute;left:36px;bottom:38px;width:400px;font:400 14px/1.5 Inter;color:#96979d}
 .n b{color:#e9e7e3;font-weight:600}
 .ok{position:absolute;left:36px;top:36px;width:64px;height:64px;border-radius:50%;background:#1f6b45;display:grid;place-items:center}.ok.m{background:#8e1a1d}'''
-def pag(h,cuerpo):return f'<style>{CSS}</style><div class=bg></div><h1>Vistazo AI</h1><img src=tri.webp><div class=p>{cuerpo}</div>'
+OJO='''<style>.vzo{display:inline-block;width:.735em;height:.558em;vertical-align:-.011em;margin:0 .012em 0 .018em;overflow:visible}</style><svg class="vzo" viewBox="2486 -527 709 538" aria-hidden="true"><path fill="#f2f0ec" fill-rule="evenodd" d="M2537.7 -527.0A354.6 354.6 0 1 0 3143.5 -527.0ZM2833.5 -378.1a131.2 131.2 0 1 0 262.4 0a131.2 131.2 0 1 0 -262.4 0Z"/></svg>'''
+def pag(h,cuerpo):return f'<style>{CSS}</style><div class=bg></div><h1>Vistaz{OJO} AI</h1><img src=tri.webp><div class=p>{cuerpo}</div>'
 CK='<svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 X='<svg width=32 height=32 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.8 stroke-linecap=round><path d="M12 6v7.5M12 17.6v.1"/></svg>'
 P={

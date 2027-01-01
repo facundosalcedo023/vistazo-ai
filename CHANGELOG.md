@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.17.0
+
+- **Notion:** arrastrá el ZIP de «Exportar > HTML» y Vistazo guarda todas las páginas con el aspecto de Notion: portadas, íconos, columnas, galerías y bases de datos.
+- Las subpáginas se abren tocando las tarjetas y los links, o desde la lista del costado.
+- El informe trae el mapa de páginas, las bases de datos completas y los pasos para rearmarlo.
+- En **Opciones de este video** se elige si el fondo va oscuro o claro.
+
 ## 1.16.26
 
 - Inicio: el ojo se mueve con más calma, llegan ondas de sonido y el play salta como un resorte.

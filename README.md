@@ -1,6 +1,6 @@
 # Vistazo AI
 
-**Claude mira videos por vos.** Pegás un link, un archivo, un tweet, un website o un PDF. Vistazo lo baja, lo desarma cuadro por cuadro, transcribe lo que se dice, mide lo que suena y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
+**Claude mira videos por vos.** Pegás un link, un archivo, un tweet, un website, un Notion o un PDF. Vistazo lo baja, lo desarma cuadro por cuadro, transcribe lo que se dice, mide lo que suena y te arma un informe con tiempos. Todo queda guardado y ordenado en tu PC.
 
 **[Ir a cómo instalarlo](#cómo-instalarlo)**
 
@@ -43,6 +43,11 @@ Pegá el link de una página pública: Vistazo la captura entera, saca su texto 
 
 *«¿Cómo ordena las secciones esta landing para que la gente compre?»*
 
+### Guardar y entender un Notion
+En Notion tocá ••• > **Exportar** > **HTML**, con **Incluir subpáginas**, y arrastrá el ZIP a Vistazo. Quedan todas sus páginas con el diseño original, para recorrerlas como en Notion, y un informe con el mapa, las bases de datos y cómo rearmarlo.
+
+*«¿Cómo está armado el seguimiento de hábitos de esta plantilla?»*
+
 ### Analizar tus propios videos
 Pasale un video antes de publicarlo y pedile una opinión sobre el gancho, el ritmo o la claridad.
 
@@ -53,7 +58,7 @@ Exportá un video o una carpeta completa en un solo archivo. La otra persona lo 
 
 | | |
 |---|---|
-| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Twitter, Vimeo, Skool, Whop, tweets, websites, archivos de tu PC y PDF |
+| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Twitter, Vimeo, Skool, Whop, tweets, websites, Notion, archivos de tu PC y PDF |
 | **Analizar** | Un video, varios juntos, un canal o una lista. También un tramo o momentos puntuales |
 | **Nivel de detalle** | Desde solo la transcripción hasta el máximo de cuadros |
 | **Elegir el modelo** | Automático según cada video, con Claude, ChatGPT o Gemini. O el modelo y el esfuerzo que prefieras: uno para los análisis y otro para las fichas |

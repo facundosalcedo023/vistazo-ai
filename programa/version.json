@@ -1,12 +1,12 @@
 {
-  "version": "1.16.26",
+  "version": "1.17.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Nueva pantalla de inicio.",
+  "notas": "Ahora también Notion.",
   "cambios": [
-    "El ojo del inicio se mueve más natural, y el play salta cuando le llega un sonido.",
-    "Al abrir se ve una sola pantalla de carga, no dos.",
-    "La ventana siempre aparece, y adelante, al tocar el ícono.",
-    "Ícono nuevo: el play de Vistazo sobre el fondo oscuro de la app."
+    "Arrastrá el ZIP de un Notion (Exportar > HTML) y queda con su diseño: portadas, íconos, galerías y bases.",
+    "Las subpáginas se recorren como en Notion: tocando las tarjetas o desde la lista del costado.",
+    "El informe trae el mapa de páginas, las bases de datos y cómo rearmarlo.",
+    "El ojo del inicio se mueve más natural, y el play salta cuando le llega un sonido."
   ]
 }

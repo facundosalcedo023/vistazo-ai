@@ -2,7 +2,10 @@
 using System;using System.Diagnostics;using System.Drawing;using System.Drawing.Drawing2D;using System.Drawing.Text;using System.IO;using System.IO.Compression;using System.Net;using System.Reflection;using System.Runtime.InteropServices;using System.Text;using System.Text.RegularExpressions;using System.Threading;using System.Windows.Forms;
 [assembly:AssemblyTitle("Instalador de Vistazo AI")][assembly:AssemblyProduct("Vistazo AI")][assembly:AssemblyVersion("1.0.0.0")]
 static class Programa{
-  [STAThread] static void Main(){bool uno;using(new Mutex(true,"VistazoAI-Instalador",out uno)){if(!uno){MessageBox.Show("El instalador de Vistazo AI ya está abierto.","Vistazo AI");return;}
+  /* instalar.ps1 lo abre con --local <su ruta> --aviso <archivo>: se instala lo que ya está bajado, y el resultado queda en ese archivo */
+  public static string Local,Aviso;public static void Avisar(string t){if(Aviso!=null)try{File.WriteAllText(Aviso,t,new UTF8Encoding(false));}catch{}}
+  [STAThread] static void Main(string[] a){for(int i=0;i+1<a.Length;i++){if(a[i]=="--local"&&File.Exists(a[i+1]))Local=a[i+1];if(a[i]=="--aviso")Aviso=a[i+1];}
+    bool uno;using(new Mutex(true,"VistazoAI-Instalador",out uno)){if(!uno){MessageBox.Show("El instalador de Vistazo AI ya está abierto.","Vistazo AI");return;}
     Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new Ventana());}}
 }
 class Ventana:Form{
@@ -18,7 +21,7 @@ class Ventana:Form{
     float d;using(var g=Graphics.FromHwnd(IntPtr.Zero))d=g.DpiX;var ar=Screen.PrimaryScreen.WorkingArea;k=Math.Min(d/96f,Math.Min(ar.Width*.95f/W,ar.Height*.95f/H));
     Text="Instalar Vistazo AI";FormBorderStyle=FormBorderStyle.None;AutoScaleMode=AutoScaleMode.None;StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(X(W),X(H));BackColor=Color.FromArgb(12,13,15);DoubleBuffered=true;KeyPreview=true;
     try{if(WIN)Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
-    letra=WIN?"Segoe UI":"Inter";raiz=Instalado();ya=raiz!=null;if(!ya)raiz=Mejor();Ir(ya?"hay":"inicio");
+    letra=WIN?"Segoe UI":"Inter";raiz=Instalado();ya=raiz!=null;if(!ya)raiz=Mejor();Ir(ya?"hay":"inicio");if(Programa.Local!=null)PASOS[0]="Preparando los archivos";Shown+=(o,e)=>{Programa.Avisar("ABIERTO");Activate();};
     reloj.Tick+=(o,e)=>{cuadro++;if(pant=="instalando"||pant=="actualizando"){ve+=(meta-ve)*.06;if(meta<99&&ve<meta+6)ve+=.004;Invalidate(R(28,150,804,382));}};reloj.Start();
   }
   protected override void OnHandleCreated(EventArgs e){base.OnHandleCreated(e);bool r=false;if(WIN)try{int v=2;r=DwmSetWindowAttribute(Handle,33,ref v,4)==0;}catch{}if(!r)using(var p=Redondo(new RectangleF(0,0,ClientSize.Width,ClientSize.Height),X(16)))Region=new Region(p);}
@@ -33,8 +36,14 @@ class Ventana:Form{
     return b!=null?Path.Combine(b,"Vistazo AI"):Path.Combine(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Vistazo AI"),"Datos");}
   /* prueba creando una carpeta vacía y borrándola */
   static bool Puedo(string d){try{if(Directory.Exists(Path.Combine(d,"Vistazo AI")))return true;var t=Path.Combine(d,".vistazo-"+Guid.NewGuid().ToString("N").Substring(0,8));Directory.CreateDirectory(t);Directory.Delete(t);return true;}catch{return false;}}
+  /* carpetas donde los programas no andarían bien */
+  static string Sirve(string p){if(!WIN)return null;try{if(p.StartsWith(@"\\")||new DriveInfo(Path.GetPathRoot(p)).DriveType==DriveType.Network)return "Esa carpeta está en la red. Elegí un disco de esta PC.";}catch{return "No pude leer ese disco. Elegí otra carpeta.";}
+    if(Regex.IsMatch(p,@"[\[\]%!^&;`${}]"))return "El nombre de esa carpeta tiene un símbolo que puede traer problemas. Elegí una que tenga solo letras, números y espacios.";
+    if(p.Length>100)return "Esa carpeta está muy adentro y Windows no soporta rutas tan largas. Elegí una más cerca del disco, por ejemplo D:\\.";
+    foreach(var v in new[]{"OneDrive","OneDriveConsumer","OneDriveCommercial"}){var o=Environment.GetEnvironmentVariable(v);if(!string.IsNullOrEmpty(o)&&(p+"\\").StartsWith(o.TrimEnd(new[]{'\\'})+"\\",StringComparison.OrdinalIgnoreCase))return "Esa carpeta se sincroniza con OneDrive y subiría los programas y los videos a la nube. Elegí otra.";}
+    return null;}
   string Libre(){try{return (new DriveInfo(Path.GetPathRoot(raiz)).AvailableFreeSpace/1073741824.0).ToString("0")+" GB libres";}catch{return "";}}
-  void Cambiar(){using(var f=new FolderBrowserDialog{Description="Elegí dónde instalar Vistazo AI. Se crea una carpeta «Vistazo AI» adentro."}){try{f.SelectedPath=Path.GetPathRoot(raiz);}catch{}if(f.ShowDialog(this)!=DialogResult.OK)return;var p=f.SelectedPath;
+  void Cambiar(){using(var f=new FolderBrowserDialog{Description="Elegí dónde instalar Vistazo AI. Se crea una carpeta «Vistazo AI» adentro."}){try{f.SelectedPath=Path.GetPathRoot(raiz);}catch{}if(f.ShowDialog(this)!=DialogResult.OK)return;var p=f.SelectedPath;var no=Sirve(p);if(no!=null){MessageBox.Show(this,no,"Vistazo AI");return;}
       if(!EsVistazo(p)&&!string.Equals(Path.GetFileName(p.TrimEnd('\\','/')),"Vistazo AI",StringComparison.OrdinalIgnoreCase)){if(!Puedo(p)){MessageBox.Show(this,"No tengo permiso para escribir ahí. Elegí otra carpeta.","Vistazo AI");return;}p=Path.Combine(p,"Vistazo AI");}
       raiz=p;ya=EsVistazo(raiz);Ir(ya?"hay":"inicio");}}
   /* ---- pantallas ---- */
@@ -66,17 +75,17 @@ class Ventana:Form{
   protected override void OnFormClosing(FormClosingEventArgs e){if(trabajando&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;MessageBox.Show(this,"Falta poco. Esperá a que termine para no dejar la instalación a medias.","Vistazo AI");}base.OnFormClosing(e);}
   void Principal(){if(pant=="listo"||pant=="alDia"){Abrir();return;}if(trabajando)return;
     if(!ya)try{if(WIN&&new DriveInfo(Path.GetPathRoot(raiz)).AvailableFreeSpace<5L*1073741824&&MessageBox.Show(this,"Hay menos de 5 GB libres en ese disco y puede no alcanzar. ¿Instalar igual?","Vistazo AI",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;}catch{}
-    trabajando=true;paso=0;meta=2;ve=0;error="";Ir(ya?"actualizando":"instalando");new Thread(Trabajo){IsBackground=true}.Start();}
+    Programa.Avisar("ABIERTO");trabajando=true;paso=0;meta=2;ve=0;error="";Ir(ya?"actualizando":"instalando");new Thread(Trabajo){IsBackground=true}.Start();}
   void Abrir(){try{var a=Path.Combine(Path.Combine(raiz,"programa"),"abrir.vbs");if(WIN)Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"wscript.exe"),"\""+a+"\""){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(a)});}catch(Exception x){MessageBox.Show(this,"No pude abrirlo: "+x.Message+"\nAbrilo desde el ícono del Escritorio.","Vistazo AI");}Close();}
   /* ---- trabajo ---- */
   void UI(MethodInvoker f){try{if(IsHandleCreated)BeginInvoke(f);}catch{}}
   void Trabajo(){string t=Path.Combine(Path.GetTempPath(),"vistazo-"+Guid.NewGuid().ToString("N").Substring(0,10)),mal=null;
-    try{ServicePointManager.SecurityProtocol|=(SecurityProtocolType)3072;Directory.CreateDirectory(t);string z=Path.Combine(t,"v.zip"),ps=null;Bajar(z);
-      ZipFile.ExtractToDirectory(z,t);foreach(var d in Directory.GetDirectories(t)){var c=Path.Combine(Path.Combine(d,"programa"),"instalar.ps1");if(File.Exists(c))ps=c;}if(ps==null)throw new Exception("La descarga vino incompleta. Probá de nuevo.");
+    try{ServicePointManager.SecurityProtocol|=(SecurityProtocolType)3072;Directory.CreateDirectory(t);string z=Path.Combine(t,"v.zip"),ps=Programa.Local;if(ps==null){Bajar(z);
+      ZipFile.ExtractToDirectory(z,t);foreach(var d in Directory.GetDirectories(t)){var c=Path.Combine(Path.Combine(d,"programa"),"instalar.ps1");if(File.Exists(c))ps=c;}if(ps==null)throw new Exception("La descarga vino incompleta. Probá de nuevo.");}
       UI(()=>{meta=34;});mal=Correr(ps);
     }catch(WebException){mal="No pude bajar Vistazo. Revisá tu conexión a internet y probá de nuevo.";}catch(Exception x){mal=x.Message;}
     finally{try{Directory.Delete(t,true);}catch{}}
-    if(mal==null){UI(()=>{paso=PASOS.Length;meta=100;ve=Math.Max(ve,92);});Thread.Sleep(900);UI(()=>{trabajando=false;Ir(ya?"alDia":"listo");});}else UI(()=>{trabajando=false;error=mal;Ir("error");});}
+    if(mal==null){UI(()=>{paso=PASOS.Length;meta=100;ve=Math.Max(ve,92);});Thread.Sleep(900);Programa.Avisar("LISTO\n"+raiz);UI(()=>{trabajando=false;Ir(ya?"alDia":"listo");});if(Programa.Local!=null){Thread.Sleep(1800);UI(Abrir);}}else{Programa.Avisar("ERROR\n"+mal);UI(()=>{trabajando=false;error=mal;Ir("error");});}}
   void Bajar(string z){var u=PRUEBA!=null?PRUEBA+"/v.zip":ZIP;var q=(HttpWebRequest)WebRequest.Create(u);q.UserAgent="Vistazo-Instalador";q.Timeout=30000;q.ReadWriteTimeout=60000;
     using(var r=q.GetResponse())using(var s=r.GetResponseStream())using(var f=File.Create(z)){var b=new byte[65536];long n=0,tot=r.ContentLength>0?r.ContentLength:3000000;int c;while((c=s.Read(b,0,b.Length))>0){f.Write(b,0,c);n+=c;double p=2+28.0*Math.Min(1.0,(double)n/tot);UI(()=>{meta=p;});}if(r.ContentLength>0&&n<r.ContentLength)throw new Exception("La descarga se cortó. Probá de nuevo.");}}
   string Correr(string ps){string fallo=null;var i=new ProcessStartInfo{FileName=PRUEBA!=null?Environment.GetEnvironmentVariable("VISTAZO_PRUEBA_PS"):Path.Combine(Environment.SystemDirectory,@"WindowsPowerShell\v1.0\powershell.exe"),Arguments="-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \""+ps+"\" -Destino \""+raiz.TrimEnd(new[]{'\\'})+"\" -SinAbrir",UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8};

@@ -32,6 +32,8 @@ Mac y Linux (en prueba; con el usuario de siempre, sin `sudo`). En Linux hacen f
 curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
 ```
 
+En Windows, la primera vez se abre una ventana para elegir el disco y la carpeta. Avisale que la mire, elija y toque **Instalar**, y corré la línea con un tiempo de espera largo (10 minutos). Si ya te dijo dónde lo quiere, o si trabajás en Mac o Linux, pasá la carpeta en la variable `VISTAZO_CARPETA` y no pregunta nada. Ejemplos: `$env:VISTAZO_CARPETA='E:\Vistazo AI'` antes de la línea en PowerShell, o `| VISTAZO_CARPETA="$HOME/Vistazo AI" bash` al final de la de Mac y Linux. La carpeta no se cambia después sin reinstalar: los programas y los videos van ahí.
+
 El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala: hace falta después. La app se abre sola y sigue bajando programas.
 
 **Si no es su computadora** (un proyecto, la web, el celular, o una terminal que es una máquina virtual de Linux dentro de su PC con Windows): no lo instales ahí. Decile que desde esa conversación no podés instalar programas en su PC y dale a elegir:

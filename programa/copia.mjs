@@ -80,7 +80,7 @@ $prog=Join-Path $Raiz 'programa'
 Set-Content -LiteralPath (Join-Path $prog '.quitando') -Value '1'
 if($win){
   $ws=New-Object -ComObject WScript.Shell; $sacados=@()
-  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ foreach($l in @(Get-ChildItem -LiteralPath $e -Filter 'Vistazo*.lnk' -File)){ if($ws.CreateShortcut($l.FullName).Arguments.IndexOf(($prog + '\'),[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l.FullName -Force; $sacados+=$l.FullName } } }
+  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ foreach($l in @(Get-ChildItem -LiteralPath $e -Filter 'Vistazo*.lnk' -File)){ $y=$ws.CreateShortcut($l.FullName); if(($y.TargetPath + ' ' + $y.Arguments).IndexOf(($prog + '\'),[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l.FullName -Force; $sacados+=$l.FullName } } }
   try{ Add-Type -Namespace VZ -Name Esc -MemberDefinition '[DllImport("shell32.dll",CharSet=CharSet.Unicode)] public static extern void SHChangeNotify(int e,uint f,string a,IntPtr b);'; foreach($x in $sacados){ [VZ.Esc]::SHChangeNotify(4,0x1005,$x,[IntPtr]::Zero) } }catch{}
 }
 # el logo de espera y cualquier otro arranque a medias

@@ -99,10 +99,11 @@ Elegí tu sistema: **[Windows 10 u 11](#windows-10-u-11)** · **[Mac](#mac-en-pr
 2. **Descomprimilo:** andá a Descargas, clic derecho sobre el archivo > **Extraer todo** > **Extraer**.
 3. **Abrí el instalador:** entrá a la carpeta y hacé doble clic en **Instalar Vistazo**.
 4. **Si Windows dice «Windows protegió su PC»:** tocá **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
-5. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
-6. **Elegí tu inteligencia artificial:** Claude, ChatGPT o Gemini. Se despliegan los pasos para conectar tu cuenta o tu clave. Es una sola vez. Si ya usás Claude Code en esa PC, se conecta solo.
-7. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
-8. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
+5. **Elegí dónde instalarlo:** aparece el disco con más lugar. Para usar otro, tocá **Cambiar**. Después tocá **Instalar**.
+6. **Esperá:** Vistazo se abre solo y baja los programas que usa (unos 2 GB) en esa misma carpeta. Puede tardar un rato.
+7. **Elegí tu inteligencia artificial:** Claude, ChatGPT o Gemini. Se despliegan los pasos para conectar tu cuenta o tu clave. Es una sola vez. Si ya usás Claude Code en esa PC, se conecta solo.
+8. **Listo:** cuando diga **¡Ya está todo listo!**, tocá **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
+9. **Para usar `/watch`:** abrí una sesión nueva en Claude Code. Si no aparece, cerrá Claude por completo y volvé a abrirlo.
 
 **Sin bajar el ZIP:** abrí **PowerShell** desde el menú Inicio, pegá esta línea y apretá Enter. Después seguí desde el paso 5.
 
@@ -165,7 +166,7 @@ Claude te pide permiso, lo instala y te guía. En un proyecto de Claude, primero
 
 ## Dónde queda cada cosa
 
-En Windows, el instalador elige el disco interno con más lugar. En Mac y Linux usa tu carpeta personal. Crea una sola carpeta:
+Donde elijas al instalarlo. Si no elegís, en Windows va al disco interno con más lugar, y en Mac y Linux a tu carpeta personal. Los programas y los videos van juntos, en una sola carpeta:
 
 ```
 Vistazo AI\

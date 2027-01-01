@@ -1,5 +1,17 @@
 # Cambios
 
+## 1.29.0
+
+- **Windows:** Vistazo ahora es una aplicación propia, `Vistazo AI.exe`. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.
+- **Elegís dónde instalarlo:** la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.
+- La animación de entrada va pareja desde el primer momento, aunque la PC esté ocupada, y la primera vez abre más rápido.
+- Mientras se instalan los programas se ve «vistazo» con el ojo animado, en lugar del play.
+- **Tu ojo:** elegís el tamaño de la pupila, y cada control vuelve a su valor original con **Predeterminado**. Los colores que armás con «Otro color» se guardan solos. Mientras lo armás se mueve el de la prueba y el del perfil queda quieto.
+- **Spotify:** si el podcast no está en el directorio público, encuentra mejor el mismo episodio en el YouTube de su autor, y ya no lo confunde con otro de la misma serie.
+- Los mensajes del asistente apuntan a su ojo y ya no se cortan a la mitad.
+- El título grande ya no queda tapado: «Vistazo AI» se apoya justo sobre la línea del cuadro. También en Ajustes, en el instalador y en los avisos de versión nueva.
+- Recuerda el tamaño y el lugar de la ventana, y si la cerrás en medio de un análisis, pregunta antes.
+
 ## 1.28.1
 
 - **Spotify:** en Windows 10, los links de podcast fallaban con «Spotify no mostró los datos». Ya se pueden analizar. Lo mismo con los comentarios de TikTok.

@@ -15,7 +15,7 @@ public class YaAbierto:Form{
   [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
   delegate bool Cada(IntPtr h,IntPtr l);
   [DllImport("user32.dll")] static extern bool EnumWindows(Cada c,IntPtr l);
-  static readonly string[] NAV={"msedge","chrome","brave","firefox","opera","vivaldi","chromium"};
+  static readonly string[] NAV={"msedge","chrome","brave","firefox","opera","vivaldi","chromium","vistazo ai"};
   /* la ventana de Vistazo es la de un navegador; así no se confunde con otra app que se llame igual */
   static IntPtr Buscar(){IntPtr r=IntPtr.Zero,o=IntPtr.Zero;EnumWindows(delegate(IntPtr h,IntPtr l){
       bool se=IsWindowVisible(h);if(!se){StringBuilder c=new StringBuilder(80);GetClassName(h,c,80);if(!c.ToString().StartsWith("Chrome_WidgetWin_"))return true;}StringBuilder s=new StringBuilder(300);GetWindowText(h,s,300);string t=s.ToString();

@@ -11,6 +11,12 @@ If Not f.FileExists(f.GetParentFolderName(d) & "\Videos\tools\deno\deno.exe") Th
   MsgBox "Falta una parte de Vistazo. Volve a abrir el instalador.", 48, "Vistazo AI"
 Else
   On Error Resume Next
+  ' la ventana propia. Si Windows no la deja abrir, sigue de la forma anterior
+  If f.FileExists(d & "\Vistazo AI.exe") Then
+    Err.Clear
+    s.Run """" & d & "\Vistazo AI.exe""", 1, False
+    If Err.Number = 0 Then WScript.Quit
+  End If
   s.Run "powershell.exe -NoProfile -NonInteractive -Sta -ExecutionPolicy Bypass -File """ & d & "\abriendo.ps1""", 0, False
   On Error GoTo 0
   s.Run "cmd.exe /d /c """"" & d & "\arrancar.cmd""""", 0, False

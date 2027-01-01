@@ -19,6 +19,27 @@ try {
   # donde: lo ya instalado, o lo pedido, o el disco interno con mas lugar
   $raiz=$Destino; $nueva=$true
   if(-not $raiz -and (Test-Path $marca)){ try { $r=(Get-Content -Raw -Encoding UTF8 $marca | ConvertFrom-Json).raiz; if($r -and (Test-Path (Join-Path $r 'programa\servidor.mjs'))){ $raiz=$r } } catch {} }
+  if(-not $raiz -and $env:VISTAZO_CARPETA){ $raiz=$env:VISTAZO_CARPETA }
+  # instalacion nueva: una ventana deja elegir el disco y la carpeta, y sigue ella. Si no se puede abrir, sigue aca con el disco de mas lugar
+  $gui=Join-Path $origen 'instalador\Instalar-Vistazo-AI.exe'
+  if(-not $raiz -and -not $SinAbrir -and [Environment]::UserInteractive -and (Test-Path -LiteralPath $gui)){
+    $av=Join-Path ([IO.Path]::GetTempPath()) ('vistazo-aviso-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.txt'); $q=$null; $t=''
+    function Aviso{ try { [IO.File]::ReadAllText($av) } catch { '' } }
+    try {
+      try { Unblock-File -LiteralPath $gui } catch {}
+      $i=New-Object Diagnostics.ProcessStartInfo; $i.FileName=$gui; $i.Arguments='--local "' + $PSCommandPath + '" --aviso "' + $av + '"'; $i.UseShellExecute=$false
+      $q=[Diagnostics.Process]::Start($i)
+      for($n=0; $n -lt 100 -and -not $q.HasExited -and -not (Aviso); $n++){ Start-Sleep -Milliseconds 200 }
+      if((Aviso) -and -not $q.HasExited){ Write-Host ''; Write-Host '  Se abrió una ventana de Vistazo. Elegí ahí dónde instalarlo y tocá Instalar.' -ForegroundColor Yellow }
+      elseif(-not $q.HasExited){ $q.Kill() }
+      while(-not $q.HasExited -and (Aviso) -notlike 'LISTO*'){ Start-Sleep -Milliseconds 400 }
+      $t=Aviso; if($t -like 'LISTO*'){ $null=$q.WaitForExit(15000) }
+    } catch {}
+    Remove-Item -LiteralPath $av -Force -ErrorAction SilentlyContinue
+    if($t -like 'LISTO*'){ Nota ('Carpeta: ' + $t.Substring(5).Trim()); Write-Host ''; Write-Host '  LISTO. Vistazo AI quedó en tu Escritorio y en el menú Inicio.' -ForegroundColor Green; exit 0 }
+    if($t -like 'ERROR*'){ throw $t.Substring(5).Trim() }
+    if($t){ throw 'cerraste la ventana antes de instalar.' }
+  }
   if(-not $raiz){
     $d=[IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady -and $_.DriveFormat -in 'NTFS','ReFS' } | Sort-Object AvailableFreeSpace -Descending
     foreach($x in $d){ $p=Join-Path $x.RootDirectory.FullName 'Vistazo AI'; try { New-Item -ItemType Directory -Force -Path $p | Out-Null; $t=Join-Path $p '.prueba'; [IO.File]::WriteAllText($t,'x'); Remove-Item -Force $t; $raiz=$p; break } catch {} }
@@ -32,6 +53,8 @@ try {
 
   Paso '2 de 5 · Creando las carpetas'
   $prog=Join-Path $raiz 'programa'; $vid=Join-Path $raiz 'Videos'; $ana=Join-Path $raiz 'Análisis'
+  # si esta abierto, se cierra: Windows no deja cambiar un programa en uso
+  Get-Process -Name 'Vistazo AI' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq (Join-Path $prog 'Vistazo AI.exe') } | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 600 }
   Get-CimInstance Win32_Process -Filter "Name='deno.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like ('*' + (Join-Path $prog 'servidor.mjs') + '*') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
   foreach($x in $prog,(Join-Path $raiz 'app'),(Join-Path $vid 'videos'),(Join-Path $vid 'queue'),(Join-Path $vid 'inbox'),(Join-Path $vid 'tools'),(Join-Path $vid 'exportados'),(Join-Path $ana 'Aprendizajes')){ New-Item -ItemType Directory -Force -Path $x | Out-Null }
   Copy-Item -Recurse -Force (Join-Path $origen 'app\*') (Join-Path $raiz 'app')

@@ -38,6 +38,9 @@ Convertí clases, tutoriales y charlas en apuntes con tiempos. De cada video nue
 ### Leer PDF
 Sumá libros, guías y apuntes. Vistazo saca el texto, mira los gráficos y las imágenes, y responde citando la página. Quedan en las mismas carpetas que tus videos.
 
+### Saber si un video vale para vos
+Completá tu **Perfil** y cada análisis te dice dos cosas por separado: **qué valor tiene para vos** (si te sirve, qué tan bueno es y qué tan original, comparado con otros del mismo tema) y **qué tanto se pegó** (cuánto superó a lo normal de su canal). El perfil queda en tu PC.
+
 ### Analizar websites y tweets
 Pegá el link de una página pública: Vistazo la captura entera, saca su texto y sus imágenes, y te cuenta qué dice, cómo está armada y por qué funciona. Con un tweet hace lo mismo; si tiene video, analiza el video. Hace falta tener Edge, Chrome o Brave (Windows ya trae Edge).
 

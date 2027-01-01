@@ -62,6 +62,7 @@ En la carpeta del video:
 | `strips\*.jpg` y `strips\tiras.json` | Tiras de cuadros seguidos. En cada una: `t0` es el segundo en que empieza, `dt` cada cuánto hay un cuadro y `c` cuántos cuadros tiene. Se leen de izquierda a derecha y de arriba a abajo |
 | `look\*.jpg` y `look\cerca.json` | Momentos vistos de cerca |
 | `frames\*.jpg` | Fotogramas sueltos (sus tiempos, en `meta.json`) |
+| `valor.md` | Si está: qué valor tiene para esta persona, calidad y originalidad frente a otros del tema. Su perfil está en `BASE\perfil.json` |
 
 Vistazo ya bajó, transcribió y midió: eso no se repite. Lo que sigue es recorrer todo ese material, igual que lo hizo el modelo que escribió el informe.
 

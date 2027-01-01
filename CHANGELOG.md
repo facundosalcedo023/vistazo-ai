@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.21.0
+
+- **Perfil**, nuevo en el menú: en qué estás, tus proyectos, tus números, qué sabés y qué no te sirve. Podés contarlo con tus palabras y la inteligencia artificial lo ordena. Queda en tu PC y no se exporta.
+- **Qué valor tiene para vos**, análisis nuevo y aparte de las vistas: cuánto te sirve, qué tan bueno es el contenido y qué tan original es la idea. Compara con tu perfil, con lo que ya guardaste y con otros videos del mismo tema en YouTube. Dice si conviene mirarlo entero, por partes, leer el informe o saltearlo, y qué hacer con eso.
+- Marcá si un video te sirvió: Vistazo lo usa para acertar mejor.
+- **Qué tanto se pegó** ahora compara cada video con los 10 que el canal publicó justo antes, y a los nuevos con lo que se espera a su edad. Calibrado contra vidIQ: en la misma muestra, la diferencia típica bajó de 38 % a 13 %.
+- La interacción se compara con videos reales de YouTube, y «Actualizar métricas» muestra las vistas por hora de ese momento.
+
 ## 1.20.1
 
 - **Conectar con Codex** y **Conectar con Antigravity** ahora muestran si quedó conectado, comprueban que el programa esté en la PC y dan los pasos para usarlo, con un pedido de prueba para copiar. Antes decían «Listo» y el botón quedaba igual.

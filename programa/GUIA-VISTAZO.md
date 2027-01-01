@@ -72,6 +72,13 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Creador:** durante el análisis aparece en gris el nombre de la cuenta. Si no se escribe otro, se guarda ese.
 
+**Perfil** (menú de la izquierda): quién es la persona, su objetivo, proyectos, números que mira, nivel por tema, qué le interesa y qué no le sirve. Lo puede contar con sus palabras y tocar **Ordenar en mi perfil**. Se guarda solo en `RAIZ/Videos/perfil.json`; no se exporta. Claude puede leerlo para responder mejor, y cambiarlo solo si la persona lo pide.
+
+**Dos análisis distintos en cada video:**
+
+- **Qué valor tiene para vos:** tres puntajes de 0 a 100. *Valor para vos* (si sirve para lo que hace, si lo puede aplicar, si es nuevo, si mueve sus números), *Calidad del contenido* (profundidad, pruebas, pasos, relleno, claridad) y *Originalidad* (la idea frente a otros del tema). 50 es lo normal en el tema. Compara con el perfil, con los videos parecidos de la biblioteca (por contenido) y con hasta 18 de YouTube (por título, descripción y capítulos). No mira vistas. Es un criterio de la inteligencia artificial, no una medición. Se hace solo si el Perfil está completo; en videos viejos, botón **Ver qué valor tiene**. Archivos: `valor.md` y `valor.json`. Se apaga en Ajustes por defecto > **Valor de cada video para vos**.
+- **Qué tanto se pegó:** vistas contra lo normal del canal. El outlier es cuántas veces supera a la mediana de los 10 videos anteriores a ese; si tiene menos de 45 días, se lo compara con lo esperado a su edad. 1× es lo normal. Está calibrado contra vidIQ con 42 videos de 3 canales: difiere 13 % en general, y más en videos de hace más de un año. Los videos analizados antes de la 1.21 usan el método anterior hasta tocar **Actualizar métricas**.
+
 **Dentro de un video:** informe, chat para preguntar, cuadros, estadísticas, **Renombrar**, cambiar carpeta y creador, **Ver archivos**, **Volver a analizar**, **Copiar para Claude** (copia nombre, id y ruta para pegarlos en Claude Code) y **Exportar**.
 
 **Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color y un símbolo al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.

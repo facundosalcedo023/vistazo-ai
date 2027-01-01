@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.22.0
+
+- **Podcasts de Spotify:** pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.
+- **Canales** vuelve a leer los Shorts. YouTube cambió dónde muestra las vistas y por eso decía que no encontraba videos.
+- **Soltar un PDF, un video o un audio** en la ventana ya lo analiza: aparece su tarjeta en la carpeta, sin tocar **Analizar**.
+- **Exportar** ya no incluye lo tuyo: ni tu perfil, ni el valor para vos, ni tus notas, ni tu chat, ni la respuesta a tu pregunta.
+- Al **importar** un video o una carpeta, Vistazo calcula solo cuánto te sirve a vos, con tu perfil.
+- **Perfil** renovado: foto, nombre, cuánto falta completar y todo repartido en cinco partes.
+- Este cartel ahora cuenta lo que cambió de verdad, versión por versión. Antes repetía siempre lo mismo.
+- **Guardar una copia** incluye tu perfil y tu foto.
+
 ## 1.21.0
 
 - **Perfil**, nuevo en el menú: en qué estás, tus proyectos, tus números, qué sabés y qué no te sirve. Podés contarlo con tus palabras y la inteligencia artificial lo ordena. Queda en tu PC y no se exporta.

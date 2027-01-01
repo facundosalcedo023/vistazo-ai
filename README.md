@@ -38,6 +38,11 @@ Convertí clases, tutoriales y charlas en apuntes con tiempos. De cada video nue
 ### Leer PDF
 Sumá libros, guías y apuntes. Vistazo saca el texto, mira los gráficos y las imágenes, y responde citando la página. Quedan en las mismas carpetas que tus videos.
 
+### Escuchar podcasts por vos
+Pegá el link de un episodio de Spotify y te queda transcripto, con su informe y los minutos que importan. Con el link del podcast completo, elegís qué episodios. Funciona con los que su autor también publica fuera de Spotify.
+
+*«De los últimos 20 episodios, analizá los que hablen de precios.»*
+
 ### Saber si un video vale para vos
 Completá tu **Perfil** y cada análisis te dice dos cosas por separado: **qué valor tiene para vos** (si te sirve, qué tan bueno es y qué tan original, comparado con otros del mismo tema) y **qué tanto se pegó** (cuánto superó a lo normal de su canal). El perfil queda en tu PC.
 
@@ -57,13 +62,13 @@ En Notion tocá ••• > **Exportar** > **HTML**, con **Incluir subpáginas**
 Pasale un video antes de publicarlo y pedile una opinión sobre el gancho, el ritmo o la claridad.
 
 ### Trabajar en equipo
-Exportá un video o una carpeta completa en un solo archivo. La otra persona lo arrastra a su Vistazo y ve todo el análisis, sin volver a hacerlo.
+Exportá un video o una carpeta completa en un solo archivo. La otra persona lo arrastra a su Vistazo y ve todo el análisis, sin volver a hacerlo. Tu perfil, tus notas y tu chat no van, y a la otra persona Vistazo le calcula cuánto le sirve a ella.
 
 ## Todo lo que podés hacer
 
 | | |
 |---|---|
-| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Twitter, Vimeo, Skool, Whop, tweets, websites, Notion, archivos de tu PC y PDF |
+| **De dónde** | YouTube, Shorts, TikTok, Instagram, Pinterest, Twitter, Vimeo, Skool, Whop, podcasts de Spotify, tweets, websites, Notion, archivos de tu PC y PDF |
 | **Analizar** | Un video, varios juntos, un canal o una lista. También un tramo o momentos puntuales |
 | **Nivel de detalle** | Desde solo la transcripción hasta el máximo de cuadros |
 | **Elegir el modelo** | Automático según cada video, con Claude, ChatGPT o Gemini. O el modelo y el esfuerzo que prefieras: uno para los análisis y otro para las fichas |

@@ -66,13 +66,15 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
   - Solo mira: no inicia sesión, no manda formularios y corta los envíos. No ve adentro de una animación 3D, un video o un canvas, ni lo que pasa en el servidor. Analiza una página por vez; del resto del sitio muestra la lista.
 - **Notion:** en Notion, ••• > **Exportar** > formato **HTML**, contenido **Todo**, con **Incluir subpáginas** y **Crea carpetas para subpáginas** activados. El ZIP se arrastra a Vistazo tal cual, sin descomprimirlo, a la ventana o sobre una carpeta: se importa solo, sin tocar **Analizar**. El paso a paso está en la app, en **Mis videos**, tocando **Notion** en la fila «Funciona con». Se capturan todas las páginas con el aspecto de Notion (en `meta.json`, `kind: web` y `sub: notion`; `web.paginas` dice qué capturas son de cada una). Las subpáginas se abren tocando las tarjetas y los links, o desde la lista del costado. Una base de datos se ve como galería si la mayoría de sus filas tiene imagen; si no, como tabla: la exportación no dice qué vista tenía. No vienen los botones, las otras vistas ni los cálculos de las fórmulas. Los archivos en Markdown o CSV no sirven, porque no guardan el diseño. El ZIP original queda como `notion.zip` en la carpeta del análisis. El fondo, oscuro o claro, se elige en **Opciones de este video**. Un link público de Notion también se puede pegar, pero trae una sola página y Notion a veces pide comprobar que es una persona: Vistazo no se saltea eso, y ahí va el ZIP.
 - **¿Video o página?** Vistazo lo decide solo. Los links de redes y sitios de video (YouTube, TikTok, Instagram, Pinterest, Twitter, Skool, Whop, Loom, Vimeo y otros) nunca se toman como website. Un canal o una lista de YouTube abre la pantalla para elegir sus videos. Con el resto, si se equivoca: **Opciones de este video** > **Qué hay en el link**. Las páginas que piden iniciar sesión no se analizan. Como creador queda la marca o la persona dueña del sitio. La captura sale entera y sin los carteles que tapan la página; si había una promo, queda como imagen `imagenes/e_001.jpg` y su texto al final de `transcript.txt`.
+- **Podcasts de Spotify:** pegar el link de un episodio. Con el link de un podcast completo, la persona escribe cuáles quiere y la app los elige. El audio de Spotify está protegido y no se toca: Vistazo busca el mismo episodio en el directorio público de podcasts y lo toma de donde lo publica su autor. Si el podcast publica su transcripción, la usa. Los que solo están en Spotify no se pueden: no buscar otra forma de sacarlos; si están en YouTube, pegar ese link. La música tampoco. Solo se escucha: aunque en Spotify tenga video, no hay cuadros.
+- **Soltar archivos en la ventana:** un PDF, un video o un audio se analiza solo, en la carpeta donde se suelta. Si antes se escribió una pregunta en **Opciones de este video**, la responde.
 - **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
 - **Google Drive:** un archivo compartido con «cualquiera con el enlace» se puede pegar como cualquier link. Si es privado o Drive no deja bajarlo, descargarlo desde el navegador y arrastrarlo a Vistazo.
 - **Ver el progreso:** tocar el video que se está analizando. **Seguir usando la app** no lo interrumpe.
 
 **Creador:** durante el análisis aparece en gris el nombre de la cuenta. Si no se escribe otro, se guarda ese.
 
-**Perfil** (menú de la izquierda): quién es la persona, su objetivo, proyectos, números que mira, nivel por tema, qué le interesa y qué no le sirve. Lo puede contar con sus palabras y tocar **Ordenar en mi perfil**. Se guarda solo en `RAIZ/Videos/perfil.json`; no se exporta. Claude puede leerlo para responder mejor, y cambiarlo solo si la persona lo pide.
+**Perfil** (menú de la izquierda): quién es la persona, su objetivo, proyectos, números que mira, nivel por tema, qué le interesa y qué no le sirve. Lo puede contar con sus palabras y tocar **Ordenar en mi perfil**. También puede poner su nombre y una foto: quedan en la PC y no se le mandan a la inteligencia artificial. Está repartido en cinco partes y arriba dice qué falta. Se guarda solo en `RAIZ/Videos/perfil.json` y `perfil-foto.jpg`; no se exporta. Claude puede leerlo para responder mejor, y cambiarlo solo si la persona lo pide.
 
 **Dos análisis distintos en cada video:**
 
@@ -92,7 +94,8 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - El de una carpeta se llama `Carpeta - Nombre.vistazo`; el de un video lleva solo el título. Al importar, la carpeta se crea con su nombre original.
 - El archivo `.vistazo` queda en `exportados` y se copia a Descargas. Una carpeta de más de 4 GB queda solo en `exportados`. Un video solo no puede pasar los 4 GB.
 - Importar: entrar a la carpeta de destino y tocar **Importar**, o arrastrar el archivo a la ventana. Si el video ya existe, no se duplica: se agrega un acceso directo en esa carpeta. Las carpetas vuelven con su color, sus subcarpetas y su orden.
-- No viajan las claves, las cookies ni las rutas de la computadora.
+- No viajan las claves, las cookies ni las rutas de la computadora. Tampoco lo que es de cada persona: perfil, valor para vos, notas, chat y la respuesta a su pregunta. Para llevarse todo lo propio está **Guardar una copia**.
+- Apenas se importa un video o una carpeta, la app calcula el **valor para vos** con el perfil de quien importa. Hace falta tener el Perfil empezado. Va de a uno; si se cierra la app o se llega al límite del plan, sigue después. Se apaga en Ajustes > **Valor de cada video para vos**.
 
 **Actualizar:** se le puede pedir a Claude (sección 6). Si no, al abrirse, la app se fija si hay una versión nueva y muestra **Actualizar** en la barra de la izquierda, abajo (hasta la versión 1.1.5, arriba a la derecha). También se puede bajar el instalador de nuevo y abrirlo. En Mac y Linux, sin el botón, se actualiza pegando en la Terminal la misma línea con la que se instaló. Se conservan videos, carpetas, claves, ajustes y fichas.
 
@@ -324,6 +327,8 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | «Ese ZIP de Notion está en Markdown y CSV» | Exportarlo de nuevo eligiendo el formato **HTML** |
 | La captura del website sale con partes vacías | Son secciones que aparecen con animaciones. El texto igual se lee. Se puede guardar como PDF |
 | Pegó una página y analizó un video, o al revés | **Opciones de este video** > **Qué hay en el link** |
+| «Parece que solo se escucha en Spotify» | El autor no lo publica afuera. Si está en YouTube, pegar ese link |
+| Canales: «YouTube no mandó sus vistas» | Probar en unos minutos y **Actualizar yt-dlp**. Hasta la versión 1.21 pasaba siempre con los Shorts: actualizar Vistazo |
 | «No tiene un video para bajar» | Es una foto o un carrusel |
 | Falta o falla Deno | Ajustes > **Instalar base** y **Actualizar yt-dlp** |
 | Problema de certificados | Suele ser el antivirus revisando conexiones seguras |
@@ -369,6 +374,7 @@ Si nada de esto alcanza: contar el mensaje exacto y qué se probó, y sugerir ab
 
 - Claude no escucha el audio: el sonido le llega medido y por escrito, y puede tener errores.
 - No analiza con otras inteligencias artificiales que Claude, ChatGPT y Gemini. Para usar otra, **Ver archivos** abre la carpeta del video y la persona sube lo que quiera.
+- No saca audio de Spotify: busca el episodio donde lo publica su autor.
 - No baja videos con protección anticopia ni cursos a los que la persona no tiene acceso.
 - No edita ni publica videos.
 - `/watch` no funciona en el chat de la web ni en el celular. En un proyecto, ver la sección 6.
@@ -378,7 +384,7 @@ Si nada de esto alcanza: contar el mensaje exacto y qué se probó, y sugerir ab
 
 Todo está en Ajustes → **Tus videos y el programa**. Lo hace la persona desde la app: no borres carpetas de Vistazo a mano ni con comandos.
 
-- **Guardar una copia:** duplica los videos, carpetas, análisis y fichas en otra carpeta. No copia claves ni la sesión.
+- **Guardar una copia:** duplica los videos, carpetas, análisis, fichas y el perfil en otra carpeta. No copia claves ni la sesión.
 - **Recuperar una copia:** suma lo que falta, sin pisar ni duplicar. La copia sigue en su lugar.
 - **Desinstalar Vistazo:** por defecto mueve los videos a «Vistazo AI - Mis videos», al lado de la carpeta de Vistazo, comprueba que estén todos y después quita el programa. Si la persona elige borrarlos, lo tiene que confirmar. No toca Claude Code.
 - En Windows también se desinstala desde Configuración → Aplicaciones → Aplicaciones instaladas.

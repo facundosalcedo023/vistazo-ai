@@ -1,6 +1,6 @@
 ---
 name: watch
-description: Mirar de verdad un video con Vistazo AI. Usar SIEMPRE que la persona pida ver, mirar o analizar un video o nombre Vistazo, con o sin /watch («mirá en Vistazo el video X», «mirate el que está en la carpeta Y»); con un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Twitter/X, Skool, Whop), un tweet o un website que pida analizar en Vistazo, un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
+description: Mirar de verdad un video con Vistazo AI. Usar SIEMPRE que la persona pida ver, mirar o analizar un video o nombre Vistazo, con o sin /watch («mirá en Vistazo el video X», «mirate el que está en la carpeta Y»); con un link (YouTube, Vimeo, TikTok, Instagram, Pinterest, Twitter/X, Skool, Whop, un podcast de Spotify), un tweet o un website que pida analizar en Vistazo, un archivo, un PDF, el nombre de un video guardado, un creador, una carpeta, o lo que copia el botón de Vistazo (nombre, carpeta, ruta e id). También para actualizar Vistazo AI dicho de cualquier forma (actualizá, actualizar Vistazo, ponelo al día, bajá la última versión, ¿hay versión nueva?), o si pregunta cómo usarlo o tiene un error con la app.
 ---
 
 <!-- vistazo-instalable -->

@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.19.0
+
+- **Cómo está hecho un website.** Al analizar una página, Vistazo también la desarma: con qué la construyeron (con la prueba de cada cosa), colores, letras, medidas y botones, cómo está armada cada sección, qué se mueve y con qué curva, qué pasa con el mouse encima, cómo queda en tablet y celular y cuánto pesa.
+- El informe suma la explicación y una receta para rearmar algo propio con el mismo método.
+- Dos botones nuevos: **Copiar guía para rearmarlo**, para pegar en Claude Code, y **Copiar medidas en CSS**.
+- Los websites que ya tenías analizados tienen el botón **Ver cómo está hecho**.
+- La tarjeta para guardar una copia y desinstalar volvió a su lugar en **Ajustes**.
+
 ## 1.18.0
 
 - **Notion** se importa soltando el ZIP en la ventana o sobre una carpeta. Aparece su tarjeta y se completa solo, sin tocar **Analizar**.

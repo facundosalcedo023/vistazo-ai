@@ -43,6 +43,8 @@ Pegá el link de una página pública: Vistazo la captura entera, saca su texto 
 
 *«¿Cómo ordena las secciones esta landing para que la gente compre?»*
 
+De cada website también te dice **cómo está hecho**: tecnología con su prueba, colores, letras y medidas, estructura, animaciones, versión de celular y peso. Con **Copiar guía para rearmarlo** te llevás el método a Claude Code para hacer algo tuyo. No copia la marca, los textos, las imágenes ni el código del sitio.
+
 ### Guardar y entender un Notion
 En Notion tocá ••• > **Exportar** > **HTML**, con **Incluir subpáginas**, y arrastrá el ZIP a Vistazo. Quedan todas sus páginas con el diseño original, para recorrerlas como en Notion, y un informe con el mapa, las bases de datos y cómo rearmarlo.
 
@@ -235,6 +237,6 @@ Usalo para estudiar y con contenido al que tenés acceso. Los videos son de sus 
 
 ## Créditos
 
-Basado en [claude-video](https://github.com/bradautomates/claude-video) (MIT). Usa yt-dlp, ffmpeg, Deno, Whisper, sherpa-onnx, Poppler y rea-video, que se bajan de sus páginas oficiales. Los símbolos de las carpetas son del [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736) de 480 Design ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) y de [MingCute](https://github.com/Richard9394/MingCute) (Apache 2.0). Ver `licencias`.
+Basado en [claude-video](https://github.com/bradautomates/claude-video) (MIT). Usa yt-dlp, ffmpeg, Deno, Whisper, sherpa-onnx, Poppler y rea-video, que se bajan de sus páginas oficiales. El desarme de websites sigue ideas de [REA](https://github.com/morluto/rea), [REA-Web](https://github.com/Atharvsinh-codez/REA-Web) y [Dembrandt](https://github.com/dembrandt/dembrandt) (MIT). Los símbolos de las carpetas son del [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736) de 480 Design ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) y de [MingCute](https://github.com/Richard9394/MingCute) (Apache 2.0). Ver `licencias`.
 
 Vistazo AI es un proyecto independiente, no es un producto de Anthropic.

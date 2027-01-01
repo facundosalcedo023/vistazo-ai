@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.17.2
+
+- Si cerrás Vistazo y lo volvés a abrir enseguida, la ventana aparece igual. Antes podía quedarse en el logo.
+
 ## 1.17.1
 
 - **Desinstalar** ahora comprueba que el desinstalador arrancó antes de cerrar Vistazo. Antes, en Windows, podía quedarse en «se está quitando» sin borrar nada.

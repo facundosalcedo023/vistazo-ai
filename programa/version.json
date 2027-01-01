@@ -1,17 +1,26 @@
 {
-  "version": "1.22.0",
+  "version": "1.23.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Podcasts de Spotify: pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.",
+  "notas": "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
   "cambios": [
-    "Podcasts de Spotify: pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.",
-    "Canales vuelve a leer los Shorts. YouTube cambió dónde muestra las vistas y por eso decía que no encontraba videos.",
-    "Soltar un PDF, un video o un audio en la ventana ya lo analiza: aparece su tarjeta en la carpeta, sin tocar Analizar.",
-    "Exportar ya no incluye lo tuyo: ni tu perfil, ni el valor para vos, ni tus notas, ni tu chat, ni la respuesta a tu pregunta.",
-    "Al importar un video o una carpeta, Vistazo calcula solo cuánto te sirve a vos, con tu perfil.",
-    "Perfil renovado: foto, nombre, cuánto falta completar y todo repartido en cinco partes."
+    "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
+    "Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. Qué valor tiene para vos ahora dice qué páginas conviene leer.",
+    "Copiar transcripción: un botón que la copia entera, en videos, PDF y websites.",
+    "Importar acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.",
+    "Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas."
   ],
   "historia": [
+    {
+      "v": "1.23.0",
+      "c": [
+        "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
+        "Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. Qué valor tiene para vos ahora dice qué páginas conviene leer.",
+        "Copiar transcripción: un botón que la copia entera, en videos, PDF y websites.",
+        "Importar acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.",
+        "Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas."
+      ]
+    },
     {
       "v": "1.22.0",
       "c": [
@@ -116,12 +125,6 @@
       "v": "1.16.26",
       "c": [
         "Inicio: el ojo se mueve con más calma, llegan ondas de sonido y el play salta como un resorte."
-      ]
-    },
-    {
-      "v": "1.16.25",
-      "c": [
-        "Después de actualizar, el inicio ya no se ve dos veces enteras."
       ]
     }
   ]

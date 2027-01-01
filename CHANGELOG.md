@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.23.0
+
+- **Los PDF se ven como son:** la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.
+- Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. **Qué valor tiene para vos** ahora dice qué páginas conviene leer.
+- **Copiar transcripción:** un botón que la copia entera, en videos, PDF y websites.
+- **Importar** acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.
+- Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas.
+
 ## 1.22.0
 
 - **Podcasts de Spotify:** pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.

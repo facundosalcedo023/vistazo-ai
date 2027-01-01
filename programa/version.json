@@ -1,10 +1,11 @@
 {
-  "version": "1.17.0",
+  "version": "1.17.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Ahora también Notion.",
   "cambios": [
     "Arrastrá el ZIP de un Notion (Exportar > HTML) y queda con su diseño: portadas, íconos, galerías y bases.",
+    "Desinstalar funciona bien en Windows: antes podía quedarse en «se está quitando».",
     "Las subpáginas se recorren como en Notion: tocando las tarjetas o desde la lista del costado.",
     "El informe trae el mapa de páginas, las bases de datos y cómo rearmarlo.",
     "El ojo del inicio se mueve más natural, y el play salta cuando le llega un sonido."

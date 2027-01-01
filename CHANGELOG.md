@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.17.1
+
+- **Desinstalar** ahora comprueba que el desinstalador arrancó antes de cerrar Vistazo. Antes, en Windows, podía quedarse en «se está quitando» sin borrar nada.
+
 ## 1.17.0
 
 - **Notion:** arrastrá el ZIP de «Exportar > HTML» y Vistazo guarda todas las páginas con el aspecto de Notion: portadas, íconos, columnas, galerías y bases de datos.

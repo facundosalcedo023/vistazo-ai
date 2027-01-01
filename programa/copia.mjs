@@ -45,14 +45,31 @@ export function crear({RAIZ,BASE,FICHAS,VER,WIN,MAC,di}){
   /* quitar el programa: lo hace un script aparte, cuando Vistazo ya se cerró */
   async function desinstalar({conservar,ruta,confirmo}={}){if(!conservar&&confirmo!=='BORRAR')throw new Error('Falta confirmar que querés borrar los videos.');
     if(RAIZ===path.parse(RAIZ).root||!await hay(path.join(RAIZ,'programa','servidor.mjs')))throw new Error('No reconozco la carpeta de Vistazo.');
-    const g=conservar?await guardar({ruta,mover:true}):null;di('quitar',96);const t=await fsp.mkdtemp(path.join(os.tmpdir(),'vistazo-quitar-'));let p;
-    if(WIN||process.env.VISTAZO_PWSH){const f=path.join(t,'quitar.ps1');await fsp.writeFile(f,'\uFEFF'+PS1);p=spawn(process.env.VISTAZO_PWSH||'powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',f,'-Raiz',RAIZ,'-Espera',String(process.pid),'-Modo',conservar?'guardar':'borrar','-Nombre',NOMBRE,'-Copia',g?.ruta||'-'],{cwd:os.tmpdir(),detached:true,windowsHide:true,stdio:'ignore'})}
-    else{const f=path.join(t,'quitar.sh');await fsp.writeFile(f,SH);p=spawn('/bin/bash',[f,RAIZ,String(process.pid),conservar?'guardar':'borrar',MAC?'mac':'linux'],{cwd:os.tmpdir(),detached:true,stdio:'ignore'})}
+    const t=await fsp.mkdtemp(path.join(os.tmpdir(),'vistazo-quitar-')),F=n=>path.join(t,n),pinta=(n,x)=>fsp.writeFile(F(n),x),espera=async ms=>{for(const f=Date.now()+ms;Date.now()<f;){if(await hay(F('listo')))return true;await dormir(200)}return false};let g=null,p;
+    if(WIN||process.env.VISTAZO_PWSH){const f=F('quitar.ps1'),dato=copia=>pinta('datos.json',JSON.stringify({raiz:RAIZ,espera:process.pid,modo:conservar?'guardar':'borrar',nombre:NOMBRE,copia:copia||'-'}));await fsp.writeFile(f,'\uFEFF'+PS1);await dato();
+      /* PowerShell pedido suelto y sin ventana puede no arrancar y Windows no avisa. Se abre por el mismo camino que abre Vistazo, y no se toca nada hasta que confirma que está andando */
+      await pinta('quitar.vbs',['Dim s, d','Set s = CreateObject("WScript.Shell")','d = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)','s.Run "powershell.exe -NoProfile -NonInteractive -Sta -ExecutionPolicy Bypass -File """ & d & "\\quitar.ps1""", 0, False',''].join('\r\n'));
+      const va=(c,a,x={})=>{const q=spawn(c,a,{cwd:os.tmpdir(),windowsHide:true,stdio:'ignore',...x});q.on('error',()=>{});q.unref()};di('quitar',2);
+      const formas=process.env.VISTAZO_PWSH?[()=>va(process.env.VISTAZO_PWSH,['-NoProfile','-File',f])]:[()=>va('wscript.exe',[F('quitar.vbs')]),()=>va(process.env.ComSpec||'cmd.exe',['/d','/s','/c',`"start "" /min powershell.exe -NoProfile -NonInteractive -Sta -ExecutionPolicy Bypass -WindowStyle Hidden -File "${f}""`],{windowsVerbatimArguments:true})];
+      let ok=false;for(const x of formas){x();if(ok=await espera(20000))break}
+      if(!ok){await pinta('no','1').catch(()=>{});throw new Error('Windows no dejó arrancar el desinstalador, así que no se borró nada. Reiniciá la computadora y probá de nuevo.')}
+      try{g=conservar?await guardar({ruta,mover:true}):null;di('quitar',96);await dato(g?.ruta);await pinta('ya','1')}catch(e){await pinta('no','1').catch(()=>{});throw e}return g||{}}
+    else{g=conservar?await guardar({ruta,mover:true}):null;di('quitar',96);const f=path.join(t,'quitar.sh');await fsp.writeFile(f,SH);p=spawn('/bin/bash',[f,RAIZ,String(process.pid),conservar?'guardar':'borrar',MAC?'mac':'linux'],{cwd:os.tmpdir(),detached:true,stdio:'ignore'})}
     p.on('error',()=>{});p.unref();return g||{}}
   return {info,guardar,copias,recuperar,desinstalar,NOMBRE}}
-const PS1=String.raw`param([string]$Raiz,[int]$Espera,[string]$Modo,[string]$Nombre,[string]$Copia)
-# Quita Vistazo de esta PC. Solo borra carpetas que creo Vistazo, por su nombre exacto.
+const PS1=String.raw`# Quita Vistazo de esta PC. Solo borra carpetas que creo Vistazo, por su nombre exacto.
 $ErrorActionPreference='SilentlyContinue'
+function Datos { Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'datos.json') | ConvertFrom-Json }
+function Hay($n){ Test-Path -LiteralPath (Join-Path $PSScriptRoot $n) }
+if(Hay 'listo'){ exit 0 }
+Set-Content -LiteralPath (Join-Path $PSScriptRoot 'listo') -Value $PID
+$D=Datos; $Espera=[int]$D.espera
+# no toca nada hasta que Vistazo confirma que los videos ya estan a salvo
+while(-not (Hay 'ya')){
+  if((Hay 'no') -or -not (Get-Process -Id $Espera)){ Start-Sleep -Milliseconds 300; if(-not (Hay 'ya')){ Remove-Item -LiteralPath $PSScriptRoot -Recurse -Force; exit 1 } }
+  Start-Sleep -Milliseconds 250
+}
+$D=Datos; $Raiz=[string]$D.raiz; $Modo=[string]$D.modo; $Nombre=[string]$D.nombre; $Copia=[string]$D.copia
 $sep=[IO.Path]::DirectorySeparatorChar; $win=($sep -eq '\')
 $Raiz=[IO.Path]::GetFullPath($Raiz).TrimEnd($sep)
 if($Raiz.Length -lt 4 -or $Raiz -eq [IO.Path]::GetPathRoot($Raiz).TrimEnd($sep) -or $Raiz -eq [Environment]::GetFolderPath('UserProfile') -or -not (Test-Path -LiteralPath (Join-Path (Join-Path $Raiz 'programa') 'servidor.mjs'))){ exit 1 }
@@ -92,7 +109,7 @@ if($win){
   Add-Type -AssemblyName System.Windows.Forms
   $t=$Nombre + ' se desinstaló.'; if($Modo -ne 'borrar'){ $t+=[Environment]::NewLine + [Environment]::NewLine + 'Tus videos y carpetas están en:' + [Environment]::NewLine + $Copia }
   if(Test-Path -LiteralPath $Raiz){ $t+=[Environment]::NewLine + [Environment]::NewLine + 'Quedaron archivos en ' + $Raiz + '. Fijate qué son antes de borrarlos.' }
-  [Windows.Forms.MessageBox]::Show($t,$Nombre,'OK','Information') | Out-Null
+  $w=New-Object Windows.Forms.Form -Property @{TopMost=$true;ShowInTaskbar=$false;Opacity=0}; $w.Show(); [Windows.Forms.MessageBox]::Show($w,$t,$Nombre,'OK','Information') | Out-Null; $w.Close()
 }
 Remove-Item -LiteralPath $PSScriptRoot -Recurse -Force
 `;

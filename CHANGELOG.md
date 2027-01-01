@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.24.0
+
+- **Tu ojo:** en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.
+- El ojo de la pantalla principal **sigue el cursor** y parpadea.
+- Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia.
+
 ## 1.23.0
 
 - **Los PDF se ven como son:** la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.

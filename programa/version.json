@@ -1,16 +1,22 @@
 {
-  "version": "1.23.0",
+  "version": "1.24.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
+  "notas": "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
   "cambios": [
-    "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
-    "Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. Qué valor tiene para vos ahora dice qué páginas conviene leer.",
-    "Copiar transcripción: un botón que la copia entera, en videos, PDF y websites.",
-    "Importar acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.",
-    "Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas."
+    "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
+    "El ojo de la pantalla principal sigue el cursor y parpadea.",
+    "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
   ],
   "historia": [
+    {
+      "v": "1.24.0",
+      "c": [
+        "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
+        "El ojo de la pantalla principal sigue el cursor y parpadea.",
+        "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
+      ]
+    },
     {
       "v": "1.23.0",
       "c": [
@@ -119,12 +125,6 @@
         "Las subpáginas se abren tocando las tarjetas y los links, o desde la lista del costado.",
         "El informe trae el mapa de páginas, las bases de datos completas y los pasos para rearmarlo.",
         "En Opciones de este video se elige si el fondo va oscuro o claro."
-      ]
-    },
-    {
-      "v": "1.16.26",
-      "c": [
-        "Inicio: el ojo se mueve con más calma, llegan ondas de sonido y el play salta como un resorte."
       ]
     }
   ]

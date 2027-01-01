@@ -210,8 +210,8 @@ Todo lo que ya juntó Vistazo: lee enteros el informe, la transcripción, las no
 
 Los dos pueden ver los videos guardados y pedir análisis nuevos, porque corren en la misma computadora. No depende del motor elegido.
 
-1. Si Codex o Antigravity ya están en la computadora, el comando se pone solo al abrir Vistazo. Si no, Ajustes > **Programas** > **Tus videos desde otros programas** > **Conectar con Codex** o **Conectar con Antigravity**. Instala el comando `watch` en `.agents/skills` (Codex) o `.gemini/config/skills` (Antigravity), dentro de la carpeta de usuario.
-2. Abrir una sesión nueva en ese programa.
+1. Si Codex o Antigravity ya están en la computadora, el comando se pone solo al abrir Vistazo. Si no, Ajustes > **Programas** > **Tus videos desde otros programas** > **Conectar con Codex** o **Conectar con Antigravity**. Instala el comando `watch` en `.agents/skills` (Codex) o `.gemini/config/skills` (Antigravity), dentro de la carpeta de usuario. Si está la edición anterior de Antigravity, también en `.gemini/antigravity/skills`. El botón dice **conectado ✓** cuando el comando está puesto; al tocarlo muestra los pasos.
+2. Cerrar ese programa del todo, abrirlo y empezar una conversación nueva. En Antigravity de terminal, `/skills reload`.
 3. En Codex, escribir `$watch` y el pedido; en Antigravity, `/watch` y el pedido. También se puede pedir sin comando: «mirá tal video de Vistazo».
 4. Si el programa pide permiso para leer la carpeta de Vistazo o escribir en `Videos/queue`, aceptarlo. Para no repetirlo, abrir el programa dentro de la carpeta de Vistazo.
 
@@ -327,7 +327,8 @@ Primero leer el mensaje exacto, después `log.txt` del video y, si es de la app 
 | «Llegaste a un límite de uso de Claude» (o de ChatGPT o Gemini) | Esperar a que se renueve el plan y tocar **Reintentar**, o elegir otro motor en Ajustes |
 | «No encontré Codex» o «No encontré Antigravity» | Ajustes > **Programas** > ChatGPT o Gemini, y tocar **Iniciar sesión**: lo instala si falta |
 | «Codex no tiene la sesión iniciada» (o Antigravity) | Ajustes > **Programas** > ChatGPT o Gemini > **Iniciar sesión** |
-| Codex o Antigravity no reconoce `watch` | Tocar **Conectar** de nuevo en Ajustes y abrir una sesión nueva |
+| Codex o Antigravity no reconoce `watch` | Actualizar Vistazo y Antigravity, tocar el botón de nuevo en Ajustes, cerrar el programa del todo y empezar una conversación nueva. En Antigravity de terminal, `/skills reload`. Si sigue, abrir en Antigravity la carpeta de Vistazo |
+| «No encontré Antigravity en esta PC» | No está instalado, o nunca se abrió. Abrirlo una vez y tocar el botón de nuevo |
 | «Claude Code no pudo usar el modelo elegido» | Su plan o su versión no lo tienen. Elegir otro en Ajustes, o actualizar Claude Code con `claude update` |
 | «Claude Code no tiene la sesión iniciada» | Ajustes > **Programas** > **Claude** > **Con mi plan** |
 | «Sin transcripción» | El video no tiene habla o falló Whisper. Ver `log.txt` y reinstalar Whisper en Ajustes si dice que no arranca |

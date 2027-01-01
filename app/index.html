@@ -155,6 +155,7 @@ pre.log{background:var(--film);color:#c9cbcf;border:1px solid var(--line);border
 .pc[draggable=true]{cursor:grab}
 .pc .fl{color:var(--red)}
 .jobwrap{max-width:980px;margin:3vh auto 0;text-align:center}
+.skok{border-color:rgba(127,199,154,.4)!important;color:#9ad8b0!important}.skout{display:none}.skout.bien,.skout.ojo{display:block;margin-top:16px;padding:18px 20px;border-radius:14px;background:rgba(9,10,12,.42);box-shadow:inset 0 0 0 1px rgba(127,199,154,.3)}.skout.ojo{box-shadow:inset 0 0 0 1px rgba(241,160,108,.4)}.skout>b{font-size:17px}.skout p{margin:8px 0 0}.skout ol{margin:12px 0 0;padding-left:20px;display:grid;gap:9px}.skout code{overflow-wrap:anywhere}.skout li button{min-height:34px;padding:0 14px;margin-left:8px;font-size:14px}
 .spin{width:72px;height:72px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--red);margin:0 auto 20px;animation:rot .9s linear infinite}
 .spin.sm{width:20px;height:20px;border-width:3px;margin:0;flex:none}
 .spin.stop{animation:none;border-color:var(--red)}
@@ -998,7 +999,7 @@ details.mueve{overflow:clip}.xkeys.cierra summary::after{transform:none}.iapi de
           <div id="instMsg" role="status"></div><p class="note" id="toolHelp"></p>
           <h4 class="otroh">Tus videos desde otros programas</h4>
           <p class="note">Instala el comando <b>/watch</b> para que Codex o Antigravity, en esta PC, puedan mirar tus videos guardados y pedir análisis nuevos.</p>
-          <div class="tools-row"><button data-skill="codex">Conectar con Codex</button><button data-skill="agy">Conectar con Antigravity</button></div>
+          <div class="tools-row"><button data-skill="codex">Conectar con Codex</button><button data-skill="agy">Conectar con Antigravity</button></div><div id="skOut" class="skout" role="status"></div>
           <pre class="log hidden" id="toolLog"></pre>
         </div>
         <div class="card fuera" id="ajD" data-aj="1">
@@ -1109,7 +1110,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.20.0';
+const VERSION='1.20.1';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -1364,12 +1365,25 @@ Si pide actualizar Vistazo, dicho como sea («actualizá», «ponelo al día», 
 
 Primero lo que preguntó, con tiempos, separando lo que se ve de lo que se supone. Cerrar con una línea que diga cuántas imágenes se miraron de cuántas. Si no se pudieron abrir, decirlo en la primera línea.
 ${FD()?`\nPara «¿qué aprendimos sobre…?»: empezar por \`${J(FAP(),'INDICE.md')}\` y abrir las fichas que correspondan.\n`:''}`}
+/* carpetas extra de ediciones anteriores de Antigravity: solo si esa edición está en la PC */
+const SK_MAS={codex:[],agy:[['.gemini','antigravity'],['.gemini','antigravity-ide']]};
+const SK_PC={codex:[['.codex']],agy:[['.gemini','antigravity'],['.gemini','antigravity-cli'],['.gemini','antigravity-ide'],['AppData','Local','Programs','Antigravity'],['AppData','Local','Programs','Antigravity IDE'],['AppData','Roaming','Antigravity'],['AppData','Local','agy']]};
+const hayR=(...p)=>D.fs.exists(J(...p)).catch(()=>false);
+async function skHay(k){const h=S.home||await D.os.homedir();for(const x of SK_PC[k])if(await hayR(h,...x))return true;if(D.os?.platform&&k==='agy')for(const x of ['/Applications/Antigravity.app','/Applications/Antigravity IDE.app','/usr/share/antigravity'])if(await hayR(x))return true;try{return !!await findCli(k,true)}catch{return false}}
+/* escribe el comando en una carpeta y lo vuelve a leer para estar seguro */
+async function skPone(b){let n='watch';const f=x=>J(b,x,'SKILL.md'),aj=await readText(f('watch')).catch(()=>'');if(aj&&!aj.includes('vistazo-instalable'))n='vistazo';const t=skillMd(n);if(await readText(f(n)).catch(()=>'')!==t){await D.fs.mkdir(J(b,n),{recursive:true});await D.fs.writeFile(f(n),t,'utf8');if(await readText(f(n)).catch(()=>'')!==t)throw new Error('no pude guardar el comando en '+J(b,n))}return n}
 const SK_SENAL={codex:[['.codex']],agy:[['.gemini','antigravity'],['.gemini','antigravity-cli'],['.gemini','antigravity-ide']]};
 async function skillsSolas(){const h=S.home||await D.os.homedir(),ya=ls.get('skills',[]);for(const k in SK_DIR){let hay=ya.includes(k);for(const x of SK_SENAL[k])hay=hay||await D.fs.exists(J(h,...x)).catch(()=>false);if(hay)await ponerSkill(k)}}
-async function ponerSkill(k,avisa){try{const h=S.home||await D.os.homedir(),b=J(h,...SK_DIR[k]);let n='watch';const f=x=>J(b,x,'SKILL.md'),aj=await readText(f('watch')).catch(()=>'');if(aj&&!aj.includes('vistazo-instalable'))n='vistazo';
-    const t=skillMd(n);if(await readText(f(n)).catch(()=>'')!==t){await D.fs.mkdir(J(b,n),{recursive:true});await D.fs.writeFile(f(n),t,'utf8')}const l=ls.get('skills',[]);if(!l.includes(k))ls.set('skills',[...l,k]);
-    if(avisa)flash(k==='codex'?`Listo. En Codex, abrí una sesión nueva y escribí $${n} o pedile «mirá tal video de Vistazo».`:`Listo. En Antigravity, abrí una conversación nueva y escribí /${n} o pedile «mirá tal video de Vistazo».`)}
-  catch(e){if(avisa)flash('No pude instalarlo: '+(e.message||e))}}
+async function ponerSkill(k,avisa){const bt=avisa&&document.querySelector(`[data-skill="${k}"]`);if(bt){if(bt.disabled)return;bt.disabled=true;bt.textContent='Conectando…'}
+  try{const h=S.home||await D.os.homedir(),n=await skPone(J(h,...SK_DIR[k]));for(const x of SK_MAS[k])if(await hayR(h,...x))await skPone(J(h,...x,'skills')).catch(e=>console.warn('skill',e));
+    const l=ls.get('skills',[]);if(!l.includes(k))ls.set('skills',[...l,k]);if(avisa)skAviso(k,n,await skHay(k))}
+  catch(e){if(avisa)skAviso(k,'',false,String(e.message||e))}finally{if(bt)bt.disabled=false;skPinta()}}
+const SK_N={codex:'Codex',agy:'Antigravity'};
+function skAviso(k,n,hay,mal){const c=$('#skOut');if(!c)return;const N=SK_N[k],p=(k==='codex'?'$':'/')+n,pide=`${p} ¿cuál fue el último video que analicé en Vistazo?`;c.className='skout '+(mal||!hay?'ojo':'bien');
+  c.innerHTML=mal?`<b>No se pudo conectar con ${N}</b><p>${esc(mal)}</p>`:`<b>${hay?`${N} quedó conectado`:`El comando está puesto, pero no encontré ${N} en esta PC`}</b>${hay?'':`<p>Si no lo tenés, instalalo. Si ya lo tenés, seguí estos pasos igual.</p>`}<ol><li>Cerrá ${N} del todo y volvé a abrirlo.</li><li>Empezá una <b>conversación nueva</b>.</li><li>Probalo con esto: <code>${esc(pide)}</code> <button type="button" data-skcop="${esc(pide)}">Copiar</button></li><li>Si te pide permiso para leer la carpeta de Vistazo, aceptalo.</li></ol>${k==='agy'?'<p class="note">En Antigravity de terminal, si <b>'+esc(p)+'</b> no aparece, escribí <b>/skills reload</b>. Esto sirve para pedirle tus videos desde Antigravity. Para que Gemini haga los análisis acá, elegí <b>Gemini</b> arriba de todo.</p>':'<p class="note">Esto sirve para pedirle tus videos desde Codex. Para que ChatGPT haga los análisis acá, elegí <b>ChatGPT</b> arriba de todo.</p>'}`;
+  c.onclick=async e=>{const b=e.target.closest('[data-skcop]');if(b){await copiaT(b.dataset.skcop);b.textContent='Copiado ✓';setTimeout(()=>{b.textContent='Copiar'},1600)}};c.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})}
+/* el botón dice si ya está conectado */
+async function skPinta(){const h=S.home||await D.os.homedir();for(const k in SK_DIR){const b=document.querySelector(`[data-skill="${k}"]`);if(!b||b.disabled)continue;let ok=false;for(const n of ['watch','vistazo'])ok=ok||(await readText(J(h,...SK_DIR[k],n,'SKILL.md')).catch(()=>'')).includes('vistazo-instalable');b.classList.toggle('skok',ok);b.textContent=ok?SK_N[k]+' conectado ✓':'Conectar con '+SK_N[k];b.title=ok?'Tocá para conectarlo de nuevo y ver cómo se usa':''}}
 /* todo lo que la app le pide a Claude pasa por acá y sale con el modelo elegido */
 const ULTIMO={opus:'claude-opus-5-6',haiku:'claude-haiku-5-5'},NIVEL=m=>/opus/.test(m)?'complex':/haiku/.test(m)?'quick':'default';
 function conModelo(raw){const cl=o=>o.motor||motorDe(S.job?.meta);const op=()=>{const {m,e}=modeloAna(S.job?.meta?.opts,S.job?.meta);if(INST)return {model:m,effort:e};const id=m==='sonnet'?'':ULTIMO[m]||m;return {modelTier:NIVEL(m),...(id?{model:id}:{}),...(e?{effort:e}:{})}};
@@ -1565,7 +1579,7 @@ let msgT=0;new MutationObserver(()=>{const t=$('#toolLog').textContent,m=$('#ins
 async function updYt(){if(!S.tools.yt){flash('Primero instalá la base.');return}if(toolBusy)return;toolBusy=true;const lg=$('#toolLog');lg.classList.remove('hidden');lg.textContent='Actualizando yt-dlp…\n';
   try{const r=await run(P.yt(),['-U'],{onLine:l=>{lg.textContent+=l+'\n'}});lg.textContent+=r.code===0?'Listo.':'Falló.';if(r.code===0)try{localStorage.setItem('ytUpdAt',String(Date.now()))}catch{}}catch(e){lg.textContent+='Error: '+(e.message||e)}finally{toolBusy=false;renderTools()}}
 const ytUpd=()=>{try{return +(localStorage.getItem('ytUpdAt')||0)}catch{return 0}};
-function renderTools(){const t=S.tools,rows=[
+function renderTools(){skPinta().catch(()=>{});const t=S.tools,rows=[
   ['Y','yt-dlp','Baja videos, datos y subtítulos. Se actualiza solo cada 3 días'+(ytUpd()?' (última vez: '+new Date(ytUpd()).toLocaleDateString('es-AR')+')':''),t.yt],
   ['F','ffmpeg / ffprobe','Fotogramas, escenas y audio',t.ff&&t.fp],
   ['D','Deno','Lo necesita yt-dlp para YouTube',t.deno],

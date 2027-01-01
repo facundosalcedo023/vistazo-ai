@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.20.1
+
+- **Conectar con Codex** y **Conectar con Antigravity** ahora muestran si quedó conectado, comprueban que el programa esté en la PC y dan los pasos para usarlo, con un pedido de prueba para copiar. Antes decían «Listo» y el botón quedaba igual.
+- También se conecta la edición anterior de Antigravity (el IDE), que usa otra carpeta.
+
 ## 1.20.0
 
 - **El website por dentro** ya viene hecho: al tocar **Analizar** se hace todo junto, sin tocar otro botón.

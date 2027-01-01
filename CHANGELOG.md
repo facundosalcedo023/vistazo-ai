@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.20.0
+
+- **El website por dentro** ya viene hecho: al tocar **Analizar** se hace todo junto, sin tocar otro botón.
+- **Enlaces:** a dónde lleva cada uno, qué página abre, cuáles no funcionan, cuáles redirigen y cuáles están escondidos y cómo. También los botones que no son enlaces, los formularios y el resto de las páginas del sitio.
+- **Experiencia y diseño:** UX, UI, diseño gráfico y estilo, con una tabla de problemas y cómo arreglarlos.
+- **Inspiración:** ideas para tomar según lo que es la página, para qué proyectos sirve y qué mejorar.
+- **Revisión:** contraste, tamaño de los botones en el celular, letra, buscadores, seguridad y rapidez, cada cosa medida.
+- Si querés solo el contenido, escribí «solo la información» al lado del link.
+- Los carteles que tapaban la página ya no impiden probar los efectos del mouse.
+
 ## 1.19.1
 
 - Un website se analiza como siempre: se saca la información. Cómo está hecho se mira **solo si lo pedís**.

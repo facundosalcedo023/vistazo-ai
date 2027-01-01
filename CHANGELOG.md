@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.26.1
+
+- El asistente habla en español neutro.
+
 ## 1.26.0
 
 - **Tu ojo:** elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.

@@ -1,15 +1,18 @@
 {
-  "version": "1.26.0",
+  "version": "1.26.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Tu ojo: elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.",
+  "notas": "El asistente habla en español neutro.",
   "cambios": [
-    "Tu ojo: elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.",
-    "Guardá tus colores: elegí uno con «Otro color» y tocá «Guardar este color».",
-    "Solo el ojo de la pantalla principal sigue el cursor. El del perfil, el del menú, el del asistente y la vista previa quedan quietos.",
-    "Se sacó el monóculo."
+    "El asistente habla en español neutro."
   ],
   "historia": [
+    {
+      "v": "1.26.1",
+      "c": [
+        "El asistente habla en español neutro."
+      ]
+    },
     {
       "v": "1.26.0",
       "c": [
@@ -125,12 +128,6 @@
       "v": "1.17.4",
       "c": [
         "Ícono nuevo para websites."
-      ]
-    },
-    {
-      "v": "1.17.3",
-      "c": [
-        "Al desinstalar, el acceso directo desaparece primero, Vistazo no se puede abrir mientras se quita y no quedan archivos sueltos."
       ]
     }
   ]

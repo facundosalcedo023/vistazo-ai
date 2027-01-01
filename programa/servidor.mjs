@@ -136,17 +136,30 @@ const srv=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x')
     const [g,f]=q.split('/'),T=g==='fs'?FS:g==='shell'?SHELL:null;if(!T||!Object.hasOwn(T,f)){res.writeHead(404);return res.end()}return json(res,{r:(await T[f](a))??null})
   }catch(e){const c=e.code&&!String(e.message).startsWith(e.code)?e.code+': ':'';if(!res.headersSent)json(res,{x:c+(e.message||e)},500);else res.end()}});
 srv.requestTimeout=0;srv.headersTimeout=60000;srv.timeout=0;
+/* La ventana usa un perfil propio y vacío. Sin esto, Edge inicia sesión solo con la cuenta de Windows y le baja sus extensiones (por eso se abría AdBlock), favoritos y claves.
+   Si quedó un perfil de antes con eso, se cambia por uno limpio y se conserva solo lo que guardó Vistazo */
+function perfil(){const d=path.join(RAIZ,'Programa-ventana'),ok=path.join(d,'.limpio');if(fs.existsSync(ok))return d;
+  const v=path.join(RAIZ,'.actualizacion-ventana-'+Date.now());let hay=false;
+  try{if(fs.existsSync(d)){fs.renameSync(d,v);hay=true}}catch(e){log('perfil en uso',e.code||e.message);return d}
+  try{fs.mkdirSync(path.join(d,'Default'),{recursive:true});const ls=path.join(v,'Default','Local Storage');if(hay&&fs.existsSync(ls))fs.cpSync(ls,path.join(d,'Default','Local Storage'),{recursive:true})}catch(e){log('perfil',e.message)}
+  try{fs.mkdirSync(path.join(d,'Default'),{recursive:true});fs.writeFileSync(path.join(d,'Default','Preferences'),JSON.stringify({signin:{allowed:false,allowed_on_next_startup:false},credentials_enable_service:false,credentials_enable_autosignin:false}));fs.writeFileSync(ok,'1')}catch(e){log('perfil',e.message)}
+  return d}
+/* borra los perfiles viejos que quedaron apartados */
+function sacarPerfiles(){for(const n of fs.readdirSync(RAIZ))if(/^\.actualizacion-ventana-\d+$/.test(n))fsp.rm(path.join(RAIZ,n),{recursive:true,force:true,maxRetries:3,retryDelay:500}).catch(e=>log('perfil viejo',e.code||e.message))}
+/* deja el acceso directo con el nombre y el ícono de la app, una vez por versión */
+async function accesos(){const m=path.join(AQUI,'.accesos'),v=String(VER.version||'');if(!WIN||process.env.VISTAZO_SIN_VENTANA||fs.existsSync(m)&&fs.readFileSync(m,'utf8')===v)return;
+  const e=await ps("& (Join-Path $env:VZ_P 'accesos.ps1') -Prog $env:VZ_P",{VZ_P:AQUI});if(e)log('accesos',e);else await fsp.writeFile(m,v)}
 function ventana(){const u=`http://127.0.0.1:${puerto}/`;lanzada=Date.now();if(process.env.VISTAZO_SIN_VENTANA)return;const E=process.env,c=[];for(const b of [E['ProgramFiles(x86)'],E.ProgramFiles,E.LOCALAPPDATA].filter(Boolean))for(const n of ['Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe','BraveSoftware\\Brave-Browser\\Application\\brave.exe'])c.push(path.join(b,n));
   if(MAC)for(const b of ['/Applications',path.join(os.homedir(),'Applications')])for(const n of ['Google Chrome','Microsoft Edge','Brave Browser','Chromium','Vivaldi'])c.push(path.join(b,n+'.app','Contents','MacOS',n));
   else if(!WIN)for(const n of ['google-chrome-stable','google-chrome','chromium','chromium-browser','microsoft-edge-stable','microsoft-edge','brave-browser','vivaldi'])for(const b of [...String(E.PATH||'').split(':').filter(Boolean),'/usr/bin','/snap/bin'])c.push(path.join(b,n));
   const x=c.find(f=>fs.existsSync(f));if(!x){SHELL.abrirUrl({u}).catch(e=>log(e.message));return}
-  spawn(x,['--app='+u,'--user-data-dir='+path.join(RAIZ,'Programa-ventana'),'--window-size=1320,860','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-sync','--disable-features=msImplicitSignin','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
+  spawn(x,['--app='+u,'--user-data-dir='+perfil(),'--window-size=1320,860','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-component-extensions-with-background-pages','--disable-default-apps','--disable-sync','--allow-browser-signin=false','--disable-background-mode','--disable-features=msImplicitSignin','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--autoplay-policy=no-user-gesture-required'],{detached:true,stdio:'ignore'}).unref()}
 async function esVistazo(){try{const r=await fetch(`http://127.0.0.1:${puerto}/api/ping`,{signal:AbortSignal.timeout(2500)}),j=await r.json();return j.app===APP?j:null}catch{return null}}
 /* ya hay una ventana: avisa y lleva a esa. Devuelve true si hay que abrir una nueva (no hay otra, no responde o no se pudo avisar) */
 async function yaAbierto(j){if(j.abriendo||j.recien)return false;/* la primera tarda en aparecer y se tocó el ícono de nuevo: ya viene */if(!WIN||!j.ventanas)return true;
   return await new Promise(ok=>{try{const p=spawn('powershell.exe',['-NoProfile','-NonInteractive','-Sta','-ExecutionPolicy','Bypass','-File',path.join(AQUI,'ya-abierto.ps1'),'-Icono',path.join(AQUI,'vistazo.ico'),'-Imagen',path.join(AQUI,'vistazo.png'),...(QUE[j.haciendo]?['-Haciendo',QUE[j.haciendo]]:[]),...(j.hace>90000?['-Colgada']:[])],{windowsHide:true,stdio:['ignore','ignore','pipe']});
     let e='';p.stderr.on('data',b=>e+=b);p.on('error',x=>{log('ya-abierto',x.message);ok(true)});p.on('close',c=>{if(e)log('ya-abierto',e.slice(0,300));ok(c!==0)})}catch(x){log('ya-abierto',x.message);ok(true)}})}
 srv.on('error',async e=>{if(e.code!=='EADDRINUSE'){log(e.message);process.exit(1)}const j=await esVistazo();if(j){if(await yaAbierto(j)){ventana();setTimeout(()=>process.exit(0),1500)}else process.exit(0);return}if(++puerto>PUERTO+5)process.exit(1);srv.listen(puerto,'127.0.0.1')});
-srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});lanzada=Date.now();if(!re)ventana();registrar().catch(()=>{});
+srv.on('listening',()=>{let re=false;try{fs.rmSync(MARCA);re=true}catch{}log('abierto',puerto,VER.version||'');for(const d of [BASE,FICHAS])fs.mkdirSync(d,{recursive:true});lanzada=Date.now();if(!re)ventana();registrar().catch(()=>{});accesos().catch(e=>log('accesos',e.message));setTimeout(()=>{try{sacarPerfiles()}catch{}},4000);
   setInterval(()=>{if(!abiertas&&Date.now()-ultima>60000){for(const p of vivos.values())matar(p);log('cerrado');process.exit(0)}},5000)});
 srv.listen(puerto,'127.0.0.1');

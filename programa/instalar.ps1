@@ -61,8 +61,7 @@ try {
   [IO.File]::WriteAllText((Join-Path $sk ($n + '\SKILL.md')),$t,$utf8)
 
   Paso '5 de 5 · Creando los accesos directos'
-  $ws=New-Object -ComObject WScript.Shell
-  foreach($dir in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ if($dir){ $l=$ws.CreateShortcut((Join-Path $dir 'Vistazo AI.lnk')); $l.TargetPath=Join-Path $env:SystemRoot 'System32\wscript.exe'; $l.Arguments='"' + (Join-Path $prog 'abrir.vbs') + '"'; $l.WorkingDirectory=$prog; $l.IconLocation=(Join-Path $prog 'icono-vistazo.ico') + ',0'; $l.Description='Vistazo AI'; $l.Save() } }
+  & (Join-Path $prog 'accesos.ps1') -Prog $prog -Crear
   New-Item -ItemType Directory -Force -Path $marcaDir | Out-Null; [IO.File]::WriteAllText($marca,(@{raiz=$raiz}|ConvertTo-Json),$utf8)
 
   Write-Host ''; Write-Host '  LISTO. Vistazo AI quedó en tu Escritorio y en el menú Inicio.' -ForegroundColor Green

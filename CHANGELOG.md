@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.16.12
+
+- Ícono nuevo: cuadrado redondeado con el fondo de la app.
+- La ventana de Vistazo ya no inicia sesión con la cuenta de Windows ni carga extensiones de Edge, como AdBlock. Si había quedado algo de eso, se limpia al abrir.
+
 ## 1.16.11
 
 - «Funciona con» también muestra PDFs.

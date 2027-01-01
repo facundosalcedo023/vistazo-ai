@@ -1,10 +1,10 @@
 {
-  "version": "1.16.11",
+  "version": "1.16.12",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "PDFs a la vista en «Funciona con».",
+  "notas": "Ícono nuevo y ventana limpia.",
   "cambios": [
-    "«Funciona con» ahora también muestra PDFs.",
-    "Los PDF se analizan con la inteligencia artificial que elegiste, no siempre con Claude."
+    "Ícono nuevo, con el fondo de la app.",
+    "La ventana ya no usa la cuenta ni las extensiones de Edge. Por eso se abría AdBlock."
   ]
 }

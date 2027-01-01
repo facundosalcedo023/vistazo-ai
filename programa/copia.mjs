@@ -81,7 +81,7 @@ if($quedan.Count -eq 0){ Quitar $vid }
 if($Modo -eq 'borrar'){ Quitar $ana }
 if($win){
   $ws=New-Object -ComObject WScript.Shell
-  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ $l=Join-Path $e ($Nombre + '.lnk'); if(Test-Path -LiteralPath $l){ if($ws.CreateShortcut($l).Arguments.IndexOf($Raiz,[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l -Force } } }
+  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ foreach($q in 'Vistazo','Vistazo AI','Vistazo AI 2','Vistazo AI 3'){ $l=Join-Path $e ($q + '.lnk'); if(Test-Path -LiteralPath $l){ if($ws.CreateShortcut($l).Arguments.IndexOf(($Raiz + '\programa\'),[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l -Force } } } }
   $k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\' + $Nombre; if((Get-ItemProperty -LiteralPath $k).InstallLocation -eq $Raiz){ Remove-Item -LiteralPath $k -Recurse -Force }
 }
 $m=Join-Path (Join-Path $env:LOCALAPPDATA $Nombre) 'instalacion.json'; if(Test-Path -LiteralPath $m){ $r=(Get-Content -Raw -Encoding UTF8 -LiteralPath $m | ConvertFrom-Json).raiz; if($r -and [IO.Path]::GetFullPath($r).TrimEnd($sep) -eq $Raiz){ Remove-Item -LiteralPath $m -Force } }
@@ -111,6 +111,6 @@ for n in watch vistazo; do f="$HOME/.claude/skills/$n/SKILL.md"; [ -f "$f" ] && 
 q "$R/programa"; rmdir "$R" 2>/dev/null; rm -rf "$(cd "$(dirname "$0")" && pwd)"
 `;
 export const REGISTRO=String.raw`$k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\'+$env:VZ_N; New-Item -Path $k -Force | Out-Null
-$v=[ordered]@{DisplayName=$env:VZ_N;DisplayVersion=$env:VZ_V;Publisher='Vistazo AI';InstallLocation=$env:VZ_R;DisplayIcon=(Join-Path $env:VZ_R 'programa\vistazo.ico');UninstallString=('wscript.exe "'+(Join-Path $env:VZ_R 'programa\desinstalar.vbs')+'"')}
+$v=[ordered]@{DisplayName='Vistazo AI';DisplayVersion=$env:VZ_V;Publisher='Vistazo AI';InstallLocation=$env:VZ_R;DisplayIcon=(Join-Path $env:VZ_R 'programa\vistazo.ico');UninstallString=('wscript.exe "'+(Join-Path $env:VZ_R 'programa\desinstalar.vbs')+'"')}
 foreach($x in $v.Keys){ Set-ItemProperty -Path $k -Name $x -Value $v[$x] }
 foreach($x in 'NoModify','NoRepair'){ Set-ItemProperty -Path $k -Name $x -Value 1 -Type DWord }`;

@@ -48,7 +48,7 @@ button.wkb{display:inline-flex;flex-direction:column;align-items:center;justify-
 .splash{position:fixed;inset:0;z-index:200;pointer-events:none}
 .splash{background:var(--bg)}
 .appicon{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.vzojo{width:min(46vw,470px);height:auto;display:block;animation:vzent .4s ease-out both}.vzojo .vzlid{animation:vzlid 1.8s linear infinite}.vzojo .vzarc{opacity:0;animation:vzarc 1.8s linear infinite}@keyframes vzent{from{opacity:0}}@keyframes vzlid{0%,38%{d:path("M2380 -527.0C2560 -527.0 3120 -527.0 3300 -527.0V200H2380Z");animation-timing-function:cubic-bezier(.5,0,.9,.6)}45.5%,50%{d:path("M2380 -260.0C2560 1.0 3120 1.0 3300 -260.0V200H2380Z");animation-timing-function:cubic-bezier(.15,.6,.3,1)}63%,100%{d:path("M2380 -527.0C2560 -527.0 3120 -527.0 3300 -527.0V200H2380Z")}}@keyframes vzarc{0%,43.4%{opacity:0}43.5%,52.5%{opacity:1}52.6%,100%{opacity:0}}.splash.out .vzojo{animation:vzsal .35s ease-in forwards}@keyframes vzsal{to{opacity:0;transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.vzojo .vzlid,.vzojo .vzarc{animation:none}}
+.vzojo{width:min(46vw,470px);height:auto;display:block;animation:vzent .4s ease-out both}.vzojo .vzlid{animation:vzlid 3.4s linear infinite}.vzojo .vzarc{opacity:0;animation:vzarc 3.4s linear infinite}@keyframes vzent{from{opacity:0}}@keyframes vzlid{0%,26.5%{d:path("M2380 -527.0C2560 -527.0 3120 -527.0 3300 -527.0V200H2380Z");animation-timing-function:cubic-bezier(.45,0,.75,.75)}33%,35.6%{d:path("M2380 -260.0C2560 1.0 3120 1.0 3300 -260.0V200H2380Z");animation-timing-function:cubic-bezier(.3,.1,.25,1)}48%,100%{d:path("M2380 -527.0C2560 -527.0 3120 -527.0 3300 -527.0V200H2380Z")}}@keyframes vzarc{0%,32.1%{opacity:0}32.2%,37.2%{opacity:1}37.3%,100%{opacity:0}}.splash.out .vzojo{animation:vzsal .35s ease-in forwards}@keyframes vzsal{to{opacity:0;transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.vzojo .vzlid,.vzojo .vzarc{animation:none}}
 .splash{transition:opacity .35s ease-in}.splash.out{opacity:0}
 
 .app{display:grid;grid-template-rows:64px minmax(0,1fr);height:100vh}
@@ -1090,7 +1090,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.16.20';
+const VERSION='1.16.21';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -4066,7 +4066,7 @@ function startIntro(){introOn=true;introT0=Date.now();$('#splash').classList.rem
   setTimeout(()=>endIntro(true),8000)}
 async function endIntro(force){if(!introOn){$('#splash').classList.add('hidden');document.body.classList.add('ready');return}
   /* al menos un parpadeo entero, y nunca se va con el ojo cerrado */
-  if(!force){let t=0;try{t=+$('#splash .vzlid').getAnimations()[0].currentTime||0}catch{}const c=t%1800,w=t<1200?1200-t:c>620&&c<1180?1180-c:0;if(w)await new Promise(r=>setTimeout(r,w))}
+  if(!force){let t=0;try{t=+$('#splash .vzlid').getAnimations()[0].currentTime||0}catch{}const c=t%3400,w=t<1850?1850-t:c>800&&c<1750?1750-c:0;if(w)await new Promise(r=>setTimeout(r,w))}
   if(!introOn)return;introOn=false;const sp=$('#splash');sp.classList.add('out');sfx('open');setTimeout(()=>{sp.classList.add('hidden');sp.classList.remove('out')},360);
   document.body.classList.add('ready')}
 (async()=>{

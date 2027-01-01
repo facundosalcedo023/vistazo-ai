@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.21
+
+- El parpadeo del inicio, más lento y natural.
+
 ## 1.16.20
 
 - Nueva pantalla de inicio: el logo de Vistazo con el ojo que parpadea.

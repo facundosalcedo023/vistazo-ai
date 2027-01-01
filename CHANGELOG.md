@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.16.19
+
+- Si Windows deja la ventana escondida, Vistazo la muestra y la pone adelante.
+- Si ya está abierto, tocar el ícono trae la ventana directo, sin preguntar.
+- El arranque hace menos cosas a la vez.
+
 ## 1.16.16
 
 - Ícono definitivo: el play de vidrio de Vistazo sobre el fondo oscuro de la app.

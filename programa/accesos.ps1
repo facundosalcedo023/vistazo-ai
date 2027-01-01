@@ -14,16 +14,13 @@ foreach($dir in $dirs){
   foreach($n in 'Vistazo AI','Vistazo AI 2','Vistazo AI 3'){ $f=Join-Path $dir ($n + '.lnk'); if(-not (Test-Path -LiteralPath $f) -or (Mio $f)){ $a=$f; break } }
   if(-not $a){ continue }
   $l=$ws.CreateShortcut($a)
+  $ico=(Join-Path $Prog 'vistazo-app.ico') + ',0'
+  if($l.Arguments.Trim('"') -ne $vbs -or $l.IconLocation -ne $ico){
   $l.TargetPath=Join-Path $env:SystemRoot 'System32\wscript.exe'
   $l.Arguments='"' + $vbs + '"'
   $l.WorkingDirectory=$Prog
-  $l.IconLocation=(Join-Path $Prog 'vistazo-app.ico') + ',0'
+  $l.IconLocation=$ico
   $l.Description='Vistazo AI'
-  $l.Save()
+  $l.Save() }
   foreach($m in $mios){ if($m -ne $a){ Remove-Item -LiteralPath $m -Force } }
 }
-# le avisa a Windows que el icono cambio
-try{
-  Add-Type -Namespace Vz -Name Sh -MemberDefinition '[System.Runtime.InteropServices.DllImport("shell32.dll")] public static extern void SHChangeNotify(int e,uint f,System.IntPtr a,System.IntPtr b);'
-  [Vz.Sh]::SHChangeNotify(0x08000000,0,[IntPtr]::Zero,[IntPtr]::Zero)
-}catch{}

@@ -8,12 +8,12 @@ try{
   $primero=$false
   $mutex=New-Object Threading.Mutex($true,('VistazoAI-abriendo-'+$puerto),[ref]$primero)
   if(-not $primero){ exit 0 }
-  # si ya está abierto, no hace falta
+  # si ya está abierto y con su ventana, no hace falta
   $c=New-Object Net.Sockets.TcpClient
-  try{ $r=$c.BeginConnect('127.0.0.1',$puerto,$null,$null); if($r.AsyncWaitHandle.WaitOne(250) -and $c.Connected){ exit 0 } }catch{}finally{ $c.Close() }
+  try{ $r=$c.BeginConnect('127.0.0.1',$puerto,$null,$null); if($r.AsyncWaitHandle.WaitOne(250) -and $c.Connected){ $w=[Net.WebRequest]::Create('http://127.0.0.1:'+$puerto+'/api/ping'); $w.Proxy=$null; $w.Timeout=2500; $x=(New-Object IO.StreamReader($w.GetResponse().GetResponseStream())).ReadToEnd(); if($x -notmatch '"ventanas":0'){ if($x -match '"recien":true'){ & (Join-Path $aqui 'ya-abierto.ps1') -Directo }; exit 0 } } }catch{}finally{ $c.Close() }
   Add-Type -AssemblyName System.Windows.Forms
   Add-Type -AssemblyName System.Drawing
-  $script:inicio=[DateTime]::UtcNow
+  $script:inicio=[Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime()
   $script:fin=$null
   $script:vuelta=0
   $f=New-Object Windows.Forms.Form
@@ -59,4 +59,6 @@ try{
   })
   $f.Add_Shown({ $t.Start() })
   [Windows.Forms.Application]::Run($f)
+  # la ventana ya está: se asegura de que se vea, y adelante
+  if($script:fin){ & (Join-Path $aqui 'ya-abierto.ps1') -Directo }
 }catch{}

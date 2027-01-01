@@ -1,9 +1,11 @@
 {
-  "version": "1.16.16",
+  "version": "1.16.19",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Ícono nuevo, más simple.",
+  "notas": "Abre siempre a la vista.",
   "cambios": [
+    "La ventana siempre aparece, y adelante, al tocar el ícono.",
+    "El arranque es más liviano.",
     "Ícono nuevo: el play de Vistazo sobre el fondo oscuro de la app.",
     "La ventana ya no usa la cuenta ni las extensiones de Edge. Por eso se abría AdBlock."
   ]

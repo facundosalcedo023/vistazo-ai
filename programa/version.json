@@ -1,14 +1,18 @@
 {
-  "version": "1.30.0",
+  "version": "1.30.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Español neutro: toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.",
+  "notas": "PDFs y páginas web: la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo.",
   "cambios": [
-    "Español neutro: toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.",
-    "Menos falsas alarmas del antivirus al instalar: ya no se bajan unas 750 imágenes de ejemplo que después se borraban, algo que 360 Total Security confundía con un ransomware.",
-    "Si tu antivirus muestra un aviso, Vistazo te explica por qué salió y cómo seguir, con los pasos de cada antivirus. Está en la pantalla de instalación y en Ajustes > Programas."
+    "PDFs y páginas web: la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo."
   ],
   "historia": [
+    {
+      "v": "1.30.1",
+      "c": [
+        "PDFs y páginas web: la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo."
+      ]
+    },
     {
       "v": "1.30.0",
       "c": [
@@ -109,14 +113,6 @@
       "v": "1.24.1",
       "c": [
         "Tu ojo es más simple: sin iris. Cambias el color y la forma de la pupila, del tamaño de siempre."
-      ]
-    },
-    {
-      "v": "1.24.0",
-      "c": [
-        "Tu ojo: en Perfil eliges el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
-        "El ojo de la pantalla principal sigue el cursor y parpadea.",
-        "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
       ]
     }
   ]

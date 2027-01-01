@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.30.1
+
+- **PDFs y páginas web:** la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo.
+
 ## 1.30.0
 
 - **Español neutro:** toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.

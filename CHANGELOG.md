@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.25
+
+- Después de actualizar, el inicio ya no se ve dos veces enteras.
+
 ## 1.16.24
 
 - Inicio: después de cada parpadeo, el ojo mira a un costado y vuelve.

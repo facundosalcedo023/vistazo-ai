@@ -18,7 +18,7 @@ try{
   Add-Type -AssemblyName System.Windows.Forms
   Add-Type -AssemblyName System.Drawing
   $tira=[Drawing.Image]::FromFile((Join-Path $aqui 'abriendo.png'))
-  $n=10; $an=[int]($tira.Width/$n); $al=$tira.Height
+  $n=16; $an=[int]($tira.Width/$n); $al=$tira.Height
   $cuadros=@(0..($n-1) | ForEach-Object { ([Drawing.Bitmap]$tira).Clone((New-Object Drawing.Rectangle(($_*$an),0,$an,$al)),$tira.PixelFormat) })
   $f=New-Object Windows.Forms.Form
   $f.Text='Vistazo AI'
@@ -42,9 +42,9 @@ try{
     $script:vuelta++
     # Windows puede ocultar la primera ventana de un programa sin consola: se vuelve a mostrar
     if($script:vuelta -eq 1){ $f.Hide(); $f.Show() }
-    $m=([DateTime]::UtcNow-$script:t0).TotalMilliseconds % 2000
+    $z=([DateTime]::UtcNow-$script:t0).TotalMilliseconds; $m=$z % 2300; $k=10+2*([int][Math]::Floor($z/2300) % 3)
     $q=0
-    if($m -ge 500 -and $m -lt 720){ $q=[int][Math]::Min(9,[Math]::Floor(($m-500)/24.5)+1) } elseif($m -ge 720 -and $m -lt 810){ $q=9 } elseif($m -ge 810 -and $m -lt 1230){ $q=[int][Math]::Max(0,[Math]::Ceiling(9*[Math]::Pow(1-($m-810)/420,2))) }
+    if($m -ge 400 -and $m -lt 620){ $q=[int][Math]::Min(9,[Math]::Floor(($m-400)/24.5)+1) } elseif($m -ge 620 -and $m -lt 710){ $q=9 } elseif($m -ge 710 -and $m -lt 1130){ $q=[int][Math]::Max(0,[Math]::Ceiling(9*[Math]::Pow(1-($m-710)/420,2))) } elseif(($m -ge 1200 -and $m -lt 1260) -or ($m -ge 2100 -and $m -lt 2170)){ $q=$k } elseif($m -ge 1260 -and $m -lt 2100){ $q=$k+1 }
     if($q -ne $script:ver){ $script:ver=$q; $p.Image=$cuadros[$q] }
     if((($script:vuelta % 3) -eq 0 -and (Lista)) -or ([DateTime]::UtcNow-$script:inicio).TotalSeconds -gt 60){ $t.Stop(); $f.Close() }
   })

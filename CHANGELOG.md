@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.23
+
+- Inicio: después de cada parpadeo, el ojo mira a un costado y vuelve.
+
 ## 1.16.22
 
 - Inicio: el logo está desde el primer instante y parpadea más seguido.

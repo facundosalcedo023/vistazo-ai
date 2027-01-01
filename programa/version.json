@@ -1,12 +1,28 @@
 {
-  "version": "1.24.1",
+  "version": "1.25.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre.",
+  "notas": "Tu asistente: el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil.",
   "cambios": [
-    "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre."
+    "Tu asistente: el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil.",
+    "Te habla él: según tu perfil y tus objetivos, al abrir Vistazo, cuando termina un análisis o a la hora que le pediste. Se apaga en sus opciones.",
+    "Antes de mandar algo a la Papelera te pregunta, y muchos cambios se pueden deshacer desde la charla.",
+    "Dictado con Wispr Flow, si lo tenés, o con Whisper en tu PC.",
+    "Segundo cerebro: conectá la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.",
+    "Monóculo: el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto."
   ],
   "historia": [
+    {
+      "v": "1.25.0",
+      "c": [
+        "Tu asistente: el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil.",
+        "Te habla él: según tu perfil y tus objetivos, al abrir Vistazo, cuando termina un análisis o a la hora que le pediste. Se apaga en sus opciones.",
+        "Antes de mandar algo a la Papelera te pregunta, y muchos cambios se pueden deshacer desde la charla.",
+        "Dictado con Wispr Flow, si lo tenés, o con Whisper en tu PC.",
+        "Segundo cerebro: conectá la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.",
+        "Monóculo: el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto."
+      ]
+    },
     {
       "v": "1.24.1",
       "c": [
@@ -114,12 +130,6 @@
       "v": "1.17.2",
       "c": [
         "Si cerrás Vistazo y lo volvés a abrir enseguida, la ventana aparece igual. Antes podía quedarse en el logo."
-      ]
-    },
-    {
-      "v": "1.17.1",
-      "c": [
-        "Desinstalar ahora comprueba que el desinstalador arrancó antes de cerrar Vistazo. Antes, en Windows, podía quedarse en «se está quitando» sin borrar nada."
       ]
     }
   ]

@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.25.0
+
+- **Tu asistente:** el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil. Usa la inteligencia artificial que tengas elegida en Ajustes.
+- **Te habla él:** según tu perfil y tus objetivos, al abrir Vistazo, cuando termina un análisis o a la hora que le pediste. Se apaga en sus opciones.
+- Antes de mandar algo a la Papelera te pregunta, y muchos cambios se pueden **deshacer** desde la charla.
+- **Dictado** con Wispr Flow, si lo tenés, o con Whisper en tu PC.
+- **Segundo cerebro:** conectá la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.
+- **Monóculo:** el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto.
+
 ## 1.24.1
 
 - **Tu ojo** es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre.

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.26.3
+
+- **Perfil:** se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».
+- El nombre y la descripción de cada proyecto se leen enteros, sin cortarse.
+
 ## 1.26.2
 
 - El ojo grande de tu perfil vuelve a seguir el cursor.

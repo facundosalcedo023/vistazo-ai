@@ -1,12 +1,20 @@
 {
-  "version": "1.26.2",
+  "version": "1.26.3",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El ojo grande de tu perfil vuelve a seguir el cursor.",
+  "notas": "Perfil: se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».",
   "cambios": [
-    "El ojo grande de tu perfil vuelve a seguir el cursor."
+    "Perfil: se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».",
+    "El nombre y la descripción de cada proyecto se leen enteros, sin cortarse."
   ],
   "historia": [
+    {
+      "v": "1.26.3",
+      "c": [
+        "Perfil: se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».",
+        "El nombre y la descripción de cada proyecto se leen enteros, sin cortarse."
+      ]
+    },
     {
       "v": "1.26.2",
       "c": [
@@ -121,13 +129,6 @@
         "Dos botones nuevos: Copiar guía para rearmarlo, para pegar en Claude Code, y Copiar medidas en CSS.",
         "Los websites que ya tenías analizados tienen el botón Ver cómo está hecho.",
         "La tarjeta para guardar una copia y desinstalar volvió a su lugar en Ajustes."
-      ]
-    },
-    {
-      "v": "1.18.0",
-      "c": [
-        "Notion se importa soltando el ZIP en la ventana o sobre una carpeta. Aparece su tarjeta y se completa solo, sin tocar Analizar.",
-        "El botón Notion del inicio despliega el paso a paso para exportar, con cada opción."
       ]
     }
   ]

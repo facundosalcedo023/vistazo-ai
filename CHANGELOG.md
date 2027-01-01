@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.16.20
+
+- Nueva pantalla de inicio: el logo de Vistazo con el ojo que parpadea.
+- Al abrir se ve una sola pantalla de carga.
+
 ## 1.16.19
 
 - Si Windows deja la ventana escondida, Vistazo la muestra y la pone adelante.

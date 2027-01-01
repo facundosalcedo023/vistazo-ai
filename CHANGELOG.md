@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.17.3
+
+- Al desinstalar, el acceso directo desaparece primero, Vistazo no se puede abrir mientras se quita y no quedan archivos sueltos.
+
 ## 1.17.2
 
 - Si cerrás Vistazo y lo volvés a abrir enseguida, la ventana aparece igual. Antes podía quedarse en el logo.

@@ -3,6 +3,10 @@ Dim s, f, d
 Set s = CreateObject("WScript.Shell")
 Set f = CreateObject("Scripting.FileSystemObject")
 d = f.GetParentFolderName(WScript.ScriptFullName)
+' mientras se desinstala no se abre
+If f.FileExists(d & "\.quitando") Then
+  If DateDiff("n", f.GetFile(d & "\.quitando").DateLastModified, Now) < 5 Then WScript.Quit
+End If
 If Not f.FileExists(f.GetParentFolderName(d) & "\Videos\tools\deno\deno.exe") Then
   MsgBox "Falta una parte de Vistazo. Volve a abrir el instalador.", 48, "Vistazo AI"
 Else

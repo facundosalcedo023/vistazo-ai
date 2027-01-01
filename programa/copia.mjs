@@ -73,7 +73,18 @@ $D=Datos; $Raiz=[string]$D.raiz; $Modo=[string]$D.modo; $Nombre=[string]$D.nombr
 $sep=[IO.Path]::DirectorySeparatorChar; $win=($sep -eq '\')
 $Raiz=[IO.Path]::GetFullPath($Raiz).TrimEnd($sep)
 if($Raiz.Length -lt 4 -or $Raiz -eq [IO.Path]::GetPathRoot($Raiz).TrimEnd($sep) -or $Raiz -eq [Environment]::GetFolderPath('UserProfile') -or -not (Test-Path -LiteralPath (Join-Path (Join-Path $Raiz 'programa') 'servidor.mjs'))){ exit 1 }
+# lo primero: que no se pueda volver a abrir, y que desaparezcan los accesos directos
+$prog=Join-Path $Raiz 'programa'
+Set-Content -LiteralPath (Join-Path $prog '.quitando') -Value '1'
+if($win){
+  $ws=New-Object -ComObject WScript.Shell; $sacados=@()
+  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ foreach($l in @(Get-ChildItem -LiteralPath $e -Filter 'Vistazo*.lnk' -File)){ if($ws.CreateShortcut($l.FullName).Arguments.IndexOf(($prog + '\'),[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l.FullName -Force; $sacados+=$l.FullName } } }
+  try{ Add-Type -Namespace VZ -Name Esc -MemberDefinition '[DllImport("shell32.dll",CharSet=CharSet.Unicode)] public static extern void SHChangeNotify(int e,uint f,string a,IntPtr b);'; foreach($x in $sacados){ [VZ.Esc]::SHChangeNotify(4,0x1005,$x,[IntPtr]::Zero) } }catch{}
+}
+# el logo de espera y cualquier otro arranque a medias
+function Cortar { if($win){ Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.Name -match '^(powershell|wscript|cscript|cmd|deno)\.exe$' -and $_.CommandLine -and $_.CommandLine.IndexOf(($prog + '\'),[StringComparison]::OrdinalIgnoreCase) -ge 0 -and $_.ProcessId -ne $Espera } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } } }
 for($i=0;$i -lt 50 -and (Get-Process -Id $Espera);$i++){ Start-Sleep -Milliseconds 400 }
+Cortar
 # cierra la ventana y los programas que se esten usando desde esa carpeta
 if($win){
   $d=$Raiz + $sep
@@ -97,13 +108,13 @@ $quedan=@(); if($Modo -ne 'borrar'){ $quedan=@(Get-ChildItem -LiteralPath (Join-
 if($quedan.Count -eq 0){ Quitar $vid }
 if($Modo -eq 'borrar'){ Quitar $ana }
 if($win){
-  $ws=New-Object -ComObject WScript.Shell
-  foreach($e in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){ foreach($q in 'Vistazo','Vistazo AI','Vistazo AI 2','Vistazo AI 3'){ $l=Join-Path $e ($q + '.lnk'); if(Test-Path -LiteralPath $l){ if($ws.CreateShortcut($l).Arguments.IndexOf(($Raiz + '\programa\'),[StringComparison]::OrdinalIgnoreCase) -ge 0){ Remove-Item -LiteralPath $l -Force } } } }
   $k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\' + $Nombre; if((Get-ItemProperty -LiteralPath $k).InstallLocation -eq $Raiz){ Remove-Item -LiteralPath $k -Recurse -Force }
 }
 $m=Join-Path (Join-Path $env:LOCALAPPDATA $Nombre) 'instalacion.json'; if(Test-Path -LiteralPath $m){ $r=(Get-Content -Raw -Encoding UTF8 -LiteralPath $m | ConvertFrom-Json).raiz; if($r -and [IO.Path]::GetFullPath($r).TrimEnd($sep) -eq $Raiz){ Remove-Item -LiteralPath $m -Force } }
 $perfil=[Environment]::GetFolderPath('UserProfile'); foreach($n in 'watch','vistazo'){ $c=Join-Path (Join-Path (Join-Path $perfil '.claude') 'skills') $n; $f=Join-Path $c 'SKILL.md'; if(Test-Path -LiteralPath $f){ $t=[IO.File]::ReadAllText($f); if($t.Contains('vistazo-instalable') -and $t.Contains($Raiz)){ Remove-Item -LiteralPath $c -Recurse -Force } } }
-Quitar (Join-Path $Raiz 'programa')
+Cortar
+Quitar $prog
+if(Test-Path -LiteralPath $prog){ Cortar; Start-Sleep -Seconds 1; Quitar $prog }
 if((Test-Path -LiteralPath $Raiz) -and @(Get-ChildItem -LiteralPath $Raiz -Force).Count -eq 0){ [IO.Directory]::Delete($Raiz,$false) }
 if($win){
   Add-Type -AssemblyName System.Windows.Forms

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.15
+
+- Ícono definitivo: fondo oscuro de la app y contorno negro.
+
 ## 1.16.14
 
 - El fondo del ícono usa el color oscuro exacto de la app.

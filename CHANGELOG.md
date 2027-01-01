@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.22
+
+- Inicio: el logo está desde el primer instante y parpadea más seguido.
+
 ## 1.16.21
 
 - El parpadeo del inicio, más lento y natural.

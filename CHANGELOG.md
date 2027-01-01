@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.26.0
+
+- **Tu ojo:** elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.
+- **Guardá tus colores:** elegí uno con «Otro color» y tocá «Guardar este color».
+- Solo el ojo de la pantalla principal sigue el cursor. El del perfil, el del menú, el del asistente y la vista previa quedan quietos.
+- Se sacó el monóculo.
+
 ## 1.25.0
 
 - **Tu asistente:** el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil. Usa la inteligencia artificial que tengas elegida en Ajustes.

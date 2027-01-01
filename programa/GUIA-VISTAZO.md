@@ -70,6 +70,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 - **PDF:** arriba a la derecha se ve la tapa y, abajo, el documento entero tal cual es, para recorrerlo, acercarlo, saltar a una página o verlo en grande. Las páginas que cita el informe se tocan y llevan ahí. Las páginas se dibujan al llegar a ellas y quedan en la carpeta `vista`, que no se exporta.
 - **Copiar transcripción:** botón al final de cada video, PDF o website. Copia el texto entero.
 - **Importar** (ícono de la bandeja, arriba de las carpetas): acepta archivos `.vistazo`, PDF, videos, audios y el ZIP de un Notion.
+- **Link de un video subido como archivo:** dentro del video, a la derecha, **Agregar el link**. Con el link de donde está publicado se completan canal, link y métricas.
 - **Soltar archivos en la ventana:** un PDF, un video o un audio se analiza solo, en la carpeta donde se suelta. Si antes se escribió una pregunta en **Opciones de este video**, la responde.
 - **Cursos de Skool, Whop, Vimeo, Loom o Wistia:** botón **Conseguir el link del curso** y seguir los pasos. Solo con cursos a los que la persona tiene acceso.
 - **Google Drive:** un archivo compartido con «cualquiera con el enlace» se puede pegar como cualquier link. Si es privado o Drive no deja bajarlo, descargarlo desde el navegador y arrastrarlo a Vistazo.

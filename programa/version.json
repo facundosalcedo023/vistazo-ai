@@ -1,12 +1,24 @@
 {
-  "version": "1.26.4",
+  "version": "1.27.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.",
+  "notas": "Avisos: los mensajes de la app ahora los dice el asistente, en su globo de texto.",
   "cambios": [
-    "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
+    "Avisos: los mensajes de la app ahora los dice el asistente, en su globo de texto.",
+    "Videos que subís como archivo: a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.",
+    "La papelera y el asistente ya no se superponen al arrastrar.",
+    "«Volver a analizar» ya no queda gris cuando termina otro análisis."
   ],
   "historia": [
+    {
+      "v": "1.27.0",
+      "c": [
+        "Avisos: los mensajes de la app ahora los dice el asistente, en su globo de texto.",
+        "Videos que subís como archivo: a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.",
+        "La papelera y el asistente ya no se superponen al arrastrar.",
+        "«Volver a analizar» ya no queda gris cuando termina otro análisis."
+      ]
+    },
     {
       "v": "1.26.4",
       "c": [
@@ -116,14 +128,6 @@
         "Revisión: contraste, tamaño de los botones en el celular, letra, buscadores, seguridad y rapidez, cada cosa medida.",
         "Si querés solo el contenido, escribí «solo la información» al lado del link.",
         "Los carteles que tapaban la página ya no impiden probar los efectos del mouse."
-      ]
-    },
-    {
-      "v": "1.19.1",
-      "c": [
-        "Un website se analiza como siempre: se saca la información. Cómo está hecho se mira solo si lo pedís.",
-        "Podés escribir el pedido al lado del link: «https://… quiero ver cómo está hecho». También desde /watch, en la pregunta o en el chat del website.",
-        "El botón Ver cómo está hecho ahora responde. Antes no hacía nada."
       ]
     }
   ]

@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.27.0
+
+- **Avisos:** los mensajes de la app ahora los dice el asistente, en su globo de texto.
+- **Videos que subís como archivo:** a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.
+- La papelera y el asistente ya no se superponen al arrastrar.
+- «Volver a analizar» ya no queda gris cuando termina otro análisis.
+
 ## 1.26.4
 
 - **Color de las carpetas:** lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.

@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.16.23
+## 1.16.24
 
 - Inicio: después de cada parpadeo, el ojo mira a un costado y vuelve.
 

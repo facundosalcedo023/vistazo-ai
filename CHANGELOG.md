@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.30.2
+
+- **Pedidos desde Claude:** al llegar al 100 %, el video se abre solo. Antes podía quedarse en la pantalla de carga.
+- Si un paso no se hizo, la pantalla de carga dice por qué.
+- Si Claude pidió solo una parte, como la transcripción, el video tiene el botón **Hacer el análisis completo**.
+
 ## 1.30.1
 
 - **PDFs y páginas web:** la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo.

@@ -247,6 +247,8 @@ La app tiene que estar abierta y con todos los programas instalados. Se escribe 
 | Actualizar Vistazo | `{"actualizar":true}` |
 | Un tramo de cerca | `{"look":"<id>","options":{"start":"0:12","end":"0:15","fps":24}}` |
 
+Mandar siempre `"analyze":"app"`. No usar `"detail":"transcript"` ni ningún otro valor de `analyze` por cuenta propia, tampoco para gastar menos: el video queda sin imágenes ni informe. Solo si la persona pide la transcripción y nada más. Un video que quedó así se completa en la app con **Hacer el análisis completo**.
+
 Opciones de un análisis, solo si la persona las pide: `model` (`auto`, `sonnet`, `opus`, `haiku` o un nombre completo como `claude-opus-5-6`), `effort` (`low`, `medium`, `high`, `xhigh`, `max`), `question`, `start`, `end`, `timestamps` (lista), `tipo` (`video` o `web`, solo si Vistazo se equivoca con lo que hay en el link), `detail` (`transcript`, `efficient`, `balanced`, `token-burner`), `res` (512, 768, 1024), `maxFrames`, `fps` (hasta 2), `dedup` (false conserva cuadros parecidos), `whisper` (`local`, `groq`, `openai`, `none`), `subLang`, `folder` ("A/B"), `creator`, `referer` (`skool`, `whop` o una dirección https).
 
 `state` pasa por `recibido`, `descargando`, `fotogramas`, `transcribiendo` y `analizando`, y termina en `listo` (con `videoId`) o `error`. Para mandar un video y elegir su carpeta, seguir `RAIZ/Análisis/CLAUDE.md`.

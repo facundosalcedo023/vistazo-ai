@@ -1,12 +1,22 @@
 {
-  "version": "1.30.1",
+  "version": "1.30.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "PDFs y páginas web: la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo.",
+  "notas": "Pedidos desde Claude: al llegar al 100 %, el video se abre solo. Antes podía quedarse en la pantalla de carga.",
   "cambios": [
-    "PDFs y páginas web: la rueda del mouse mueve el documento solo cuando el cursor está encima. Con el cursor afuera se mueve Vistazo."
+    "Pedidos desde Claude: al llegar al 100 %, el video se abre solo. Antes podía quedarse en la pantalla de carga.",
+    "Si un paso no se hizo, la pantalla de carga dice por qué.",
+    "Si Claude pidió solo una parte, como la transcripción, el video tiene el botón Hacer el análisis completo."
   ],
   "historia": [
+    {
+      "v": "1.30.2",
+      "c": [
+        "Pedidos desde Claude: al llegar al 100 %, el video se abre solo. Antes podía quedarse en la pantalla de carga.",
+        "Si un paso no se hizo, la pantalla de carga dice por qué.",
+        "Si Claude pidió solo una parte, como la transcripción, el video tiene el botón Hacer el análisis completo."
+      ]
+    },
     {
       "v": "1.30.1",
       "c": [
@@ -107,12 +117,6 @@
         "Dictado con Wispr Flow, si lo tienes, o con Whisper en tu PC.",
         "Segundo cerebro: conecta la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.",
         "Monóculo: el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto."
-      ]
-    },
-    {
-      "v": "1.24.1",
-      "c": [
-        "Tu ojo es más simple: sin iris. Cambias el color y la forma de la pupila, del tamaño de siempre."
       ]
     }
   ]

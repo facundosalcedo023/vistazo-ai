@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.29.1
+
+- En los carteles de actualización, las líneas del fondo ya no se ven a través del logo.
+
 ## 1.29.0
 
 - **Windows:** Vistazo ahora es una aplicación propia, `Vistazo AI.exe`. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.

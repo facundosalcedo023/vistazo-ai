@@ -1,17 +1,18 @@
 {
-  "version": "1.29.0",
+  "version": "1.29.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Windows: Vistazo ahora es una aplicación propia, Vistazo AI.exe. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.",
+  "notas": "En los carteles de actualización, las líneas del fondo ya no se ven a través del logo.",
   "cambios": [
-    "Windows: Vistazo ahora es una aplicación propia, Vistazo AI.exe. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.",
-    "Elegís dónde instalarlo: la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.",
-    "La animación de entrada va pareja desde el primer momento, aunque la PC esté ocupada, y la primera vez abre más rápido.",
-    "Mientras se instalan los programas se ve «vistazo» con el ojo animado, en lugar del play.",
-    "Tu ojo: elegís el tamaño de la pupila, y cada control vuelve a su valor original con Predeterminado. Los colores que armás con «Otro color» se guardan solos.",
-    "Spotify: si el podcast no está en el directorio público, encuentra mejor el mismo episodio en el YouTube de su autor, y ya no lo confunde con otro de la misma serie."
+    "En los carteles de actualización, las líneas del fondo ya no se ven a través del logo."
   ],
   "historia": [
+    {
+      "v": "1.29.1",
+      "c": [
+        "En los carteles de actualización, las líneas del fondo ya no se ven a través del logo."
+      ]
+    },
     {
       "v": "1.29.0",
       "c": [
@@ -116,19 +117,6 @@
         "Copiar transcripción: un botón que la copia entera, en videos, PDF y websites.",
         "Importar acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.",
         "Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas."
-      ]
-    },
-    {
-      "v": "1.22.0",
-      "c": [
-        "Podcasts de Spotify: pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.",
-        "Canales vuelve a leer los Shorts. YouTube cambió dónde muestra las vistas y por eso decía que no encontraba videos.",
-        "Soltar un PDF, un video o un audio en la ventana ya lo analiza: aparece su tarjeta en la carpeta, sin tocar Analizar.",
-        "Exportar ya no incluye lo tuyo: ni tu perfil, ni el valor para vos, ni tus notas, ni tu chat, ni la respuesta a tu pregunta.",
-        "Al importar un video o una carpeta, Vistazo calcula solo cuánto te sirve a vos, con tu perfil.",
-        "Perfil renovado: foto, nombre, cuánto falta completar y todo repartido en cinco partes.",
-        "Este cartel ahora cuenta lo que cambió de verdad, versión por versión. Antes repetía siempre lo mismo.",
-        "Guardar una copia incluye tu perfil y tu foto."
       ]
     }
   ]

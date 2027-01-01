@@ -34,13 +34,13 @@ static class Vistazo{
     bool primera;unico=new Mutex(true,"VistazoAI-ventana-"+Clave(),out primera);Llamado=new EventWaitHandle(false,EventResetMode.AutoReset,"VistazoAI-llamado-"+Clave());
     if(!primera){AllowSetForegroundWindow(-1);Llamado.Set();return 0;}
     Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-    if(!File.Exists(F(Raiz,"Videos","tools","deno","deno.exe"))){MessageBox.Show("Falta una parte de Vistazo. Volvé a abrir el instalador.","Vistazo AI",MessageBoxButtons.OK,MessageBoxIcon.Warning);return 1;}
+    if(!File.Exists(F(Raiz,"Videos","tools","deno","deno.exe"))){MessageBox.Show("Falta una parte de Vistazo. Vuelve a abrir el instalador.","Vistazo AI",MessageBoxButtons.OK,MessageBoxIcon.Warning);return 1;}
     int v;if(Buscar(out v)>0&&v>0){Anterior();return 0;} // quedó abierta una ventana de la versión anterior: va a esa, para no tener dos
     Application.ThreadException+=delegate(object o,ThreadExceptionEventArgs e){Log(e.Exception.ToString());};
     Paso("crea");var w=new Ventana();Paso("creada");Application.Run(w);Paso("termina");return 0;}
 }
 /* «vistazo» con el ojo y el play, dibujado cuadro por cuadro. Son las mismas curvas y los mismos tiempos que la animación de la página (ojo_parpadeo.py y ojo.js),
-   para que se puedan relevar sin que se note. Acá no la frena lo que esté cargando la página */
+   para que se puedan relevar sin que se note. Aquí no la frena lo que esté cargando la página */
 class Logo{
   const float CX=2840.6f,CY=-342.6f,RO=354.6f;static readonly Color HUESO=Color.FromArgb(241,239,236),ROJO=Color.FromArgb(236,59,49);
   static readonly double[] PARP={350,4200,6850};static readonly double[,] MIRA={{1050,340,-278,130},{2230,270,70,48},{4430,120,0,0},{5650,360,-200,30},{7080,120,0,0}};
@@ -142,5 +142,5 @@ class Ventana:Form{
   /* ---- cerrar ---- */
   async Task<string> Haciendo(){if(!lista)return "";try{var t=web.CoreWebView2.ExecuteScriptAsync("(window.__vzQue&&window.__vzQue())||''");if(await Task.WhenAny(t,Task.Delay(1500))!=t)return "";return t.Result.Trim(new[]{'"'});}catch{return "";}}
   protected override async void OnFormClosing(FormClosingEventArgs e){base.OnFormClosing(e);if(cerrar||e.CloseReason!=CloseReason.UserClosing){Recordar();return;}e.Cancel=true;if(preguntando)return;preguntando=true;
-    try{var q=await Haciendo();if(q=="analizando"||q=="instalando"){if(MessageBox.Show(this,(q=="analizando"?"Vistazo está analizando un video.":"Vistazo está instalando sus programas.")+" Si lo cerrás ahora, se corta.\n\n¿Cerrar igual?","Vistazo AI",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;}cerrar=true;Recordar();Close();}finally{preguntando=false;}}
+    try{var q=await Haciendo();if(q=="analizando"||q=="instalando"){if(MessageBox.Show(this,(q=="analizando"?"Vistazo está analizando un video.":"Vistazo está instalando sus programas.")+" Si lo cierras ahora, se corta.\n\n¿Cerrar igual?","Vistazo AI",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;}cerrar=true;Recordar();Close();}finally{preguntando=false;}}
 }

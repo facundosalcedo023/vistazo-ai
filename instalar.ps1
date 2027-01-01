@@ -16,6 +16,6 @@
     $x=if($env:VISTAZO_PRUEBA){ $env:VISTAZO_PRUEBA } else { 'powershell.exe' }
     & $x -NoProfile -ExecutionPolicy Bypass -File $i
     if($LASTEXITCODE -ne 0){ throw 'El instalador no termino. El motivo esta arriba.' }
-  } catch { Write-Host ''; Write-Host ('  No se pudo instalar: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '  No se borro nada tuyo. Podes volver a probar.' }
+  } catch { Write-Host ''; Write-Host ('  No se pudo instalar: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '  No se borro nada tuyo. Puedes volver a probar.' }
   finally { Remove-Item -Recurse -Force -LiteralPath $t -ErrorAction SilentlyContinue }
 }

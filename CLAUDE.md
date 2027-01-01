@@ -1,24 +1,24 @@
 # Vistazo AI: instrucciones para Claude
 
-Este repositorio es el programa **Vistazo AI**: corre en la computadora de la persona, baja videos y le da a Claude lo necesario para mirarlos. Llegaste acá porque te pasaron el enlace, o porque el repositorio está conectado a la conversación. Respondé en el idioma de la persona, con pasos cortos.
+Este repositorio es el programa **Vistazo AI**: corre en la computadora de la persona, baja videos y le da a Claude lo necesario para mirarlos. Llegaste aquí porque te pasaron el enlace, o porque el repositorio está conectado a la conversación. Responde en el idioma de la persona, con pasos cortos.
 
 ## Qué necesita la persona
 
-Entendé la intención, aunque lo diga con sus palabras:
+Entiende la intención, aunque lo diga con sus palabras:
 
-- **Instalarlo** («instalame esto», «quiero usar Vistazo», o solo pega el enlace): seguí «Instalar».
-- **Actualizarlo** («actualizá», «ponelo al día», «¿hay versión nueva?»): seguí «Actualizar».
-- **Aprender a usarlo o resolver un error**: leé `programa/GUIA-VISTAZO.md` y respondé con eso. Las formas de usar `/watch` y para qué sirve cada una están en su sección 6.
+- **Instalarlo** («instálame esto», «quiero usar Vistazo», o solo pega el enlace): sigue «Instalar».
+- **Actualizarlo** («actualiza», «ponlo al día», «¿hay versión nueva?»): sigue «Actualizar».
+- **Aprender a usarlo o resolver un error**: lee `programa/GUIA-VISTAZO.md` y responde con eso. Las formas de usar `/watch` y para qué sirve cada una están en su sección 6.
 
-Si no está claro, preguntá en una sola línea.
+Si no está claro, pregunta en una sola línea.
 
 ## Instalar
 
 Vistazo se instala **en la computadora de la persona**. No sirve instalarlo en la nube, en un contenedor ni en una máquina virtual: los videos y los programas quedan en su disco y la app abre una ventana.
 
-Primero fijate dónde se ejecutan tus comandos.
+Primero fíjate dónde se ejecutan tus comandos.
 
-**Si es la computadora de la persona** (una sesión local de Claude Code): contale en una línea qué vas a hacer, que baja unos 2 GB y que al final tiene que iniciar sesión. Con su sí, corré la línea de su sistema:
+**Si es la computadora de la persona** (una sesión local de Claude Code): cuéntale en una línea qué vas a hacer, que baja unos 2 GB y que al final tiene que iniciar sesión. Con su sí, corre la línea de su sistema:
 
 Windows 10 u 11:
 
@@ -32,14 +32,14 @@ Mac y Linux (en prueba; con el usuario de siempre, sin `sudo`). En Linux hacen f
 curl -fsSL https://raw.githubusercontent.com/facundosalcedo023/vistazo-ai/main/instalar.sh | bash
 ```
 
-En Windows, la primera vez se abre una ventana para elegir el disco y la carpeta. Avisale que la mire, elija y toque **Instalar**, y corré la línea con un tiempo de espera largo (10 minutos). Si ya te dijo dónde lo quiere, o si trabajás en Mac o Linux, pasá la carpeta en la variable `VISTAZO_CARPETA` y no pregunta nada. Ejemplos: `$env:VISTAZO_CARPETA='E:\Vistazo AI'` antes de la línea en PowerShell, o `| VISTAZO_CARPETA="$HOME/Vistazo AI" bash` al final de la de Mac y Linux. La carpeta no se cambia después sin reinstalar: los programas y los videos van ahí.
+En Windows, la primera vez se abre una ventana para elegir el disco y la carpeta. Avísale que la mire, elija y toque **Instalar**, y corre la línea con un tiempo de espera largo (10 minutos). Si ya te dijo dónde lo quiere, o si trabajas en Mac o Linux, pasa la carpeta en la variable `VISTAZO_CARPETA` y no pregunta nada. Ejemplos: `$env:VISTAZO_CARPETA='E:\Vistazo AI'` antes de la línea en PowerShell, o `| VISTAZO_CARPETA="$HOME/Vistazo AI" bash` al final de la de Mac y Linux. La carpeta no se cambia después sin reinstalar: los programas y los videos van ahí.
 
-El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anotala: hace falta después. La app se abre sola y sigue bajando programas.
+El instalador muestra la línea «Carpeta:» con el lugar donde quedó. Anótala: hace falta después. La app se abre sola y sigue bajando programas.
 
-**Si no es su computadora** (un proyecto, la web, el celular, o una terminal que es una máquina virtual de Linux dentro de su PC con Windows): no lo instales ahí. Decile que desde esa conversación no podés instalar programas en su PC y dale a elegir:
+**Si no es su computadora** (un proyecto, la web, el celular, o una terminal que es una máquina virtual de Linux dentro de su PC con Windows): no lo instales ahí. Dile que desde esa conversación no puedes instalar programas en su PC y dale a elegir:
 
-1. Abrir la pestaña **Code** de la app de Claude, empezar una sesión **local** y pedirle: «Instalá Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai».
-2. Instalarlo a mano. Preguntale qué sistema usa y dale solo sus pasos:
+1. Abrir la pestaña **Code** de la app de Claude, empezar una sesión **local** y pedirle: «Instala Vistazo AI desde https://github.com/facundosalcedo023/vistazo-ai».
+2. Instalarlo a mano. Pregúntale qué sistema usa y dale solo sus pasos:
    - **Windows:** abrir **PowerShell** desde el menú Inicio, pegar la línea de Windows de arriba y apretar Enter.
    - **Mac:** Cmd + Espacio, escribir `Terminal`, Enter, y pegar la línea de Mac y Linux.
    - **Linux:** abrir la Terminal y pegar la línea de Mac y Linux.
@@ -59,9 +59,9 @@ Conectar este repositorio le da a Claude el código, no los videos de la persona
 2. En la configuración del proyecto, en la parte de su computadora, agregar la carpeta donde quedó instalado, por ejemplo `C:\Vistazo AI`.
 3. Pegar esto en las instrucciones del proyecto, con la ruta de la persona:
 
-> Para todo lo que sea videos o Vistazo AI, leé primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y seguila. No abras las carpetas `config` ni `cuenta`.
+> Para todo lo que sea videos o Vistazo AI, lee primero `C:\Vistazo AI\programa\GUIA-VISTAZO.md` y síguela. No abras las carpetas `config` ni `cuenta`.
 
-La computadora tiene que estar prendida y Vistazo abierto. Está en prueba: si algo no anda, `/watch` en una sesión local de Claude Code es el camino seguro.
+La computadora tiene que estar encendida y Vistazo abierto. Está en prueba: si algo no funciona, `/watch` en una sesión local de Claude Code es el camino seguro.
 
 ## Actualizar
 

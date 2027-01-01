@@ -32,7 +32,7 @@ public class YaAbierto:Form{
     PictureBox im=new PictureBox();im.SetBounds(24,26,48,48);im.SizeMode=PictureBoxSizeMode.Zoom;
     try{Icon=new Icon(icono);}catch{}try{im.Image=Image.FromFile(imagen);}catch{im.Image=SystemIcons.Information.ToBitmap();}
     Label a=new Label();a.SetBounds(90,22,356,30);a.Font=new Font("Segoe UI Semibold",13F);a.Text=colgada?"Vistazo AI no responde":"Vistazo AI ya está abierto";
-    Label b=new Label();b.SetBounds(91,56,355,62);b.ForeColor=Color.FromArgb(70,70,74);b.Text=colgada?"Hay una ventana abierta que dejó de responder. ¿Querés abrirlo de nuevo?":(que==""?"":"Está "+que+". ")+"¿Querés ir a esa ventana?";
+    Label b=new Label();b.SetBounds(91,56,355,62);b.ForeColor=Color.FromArgb(70,70,74);b.Text=colgada?"Hay una ventana abierta que dejó de responder. ¿Quieres abrirlo de nuevo?":(que==""?"":"Está "+que+". ")+"¿Quieres ir a esa ventana?";
     Panel f=new Panel();f.SetBounds(0,136,470,60);f.BackColor=Color.FromArgb(243,243,243);
     Button si=new Button(),no=new Button();si.Text=colgada?"Abrir de nuevo":"Ir a Vistazo";si.SetBounds(206,14,128,32);si.DialogResult=DialogResult.OK;no.Text="Cancelar";no.SetBounds(342,14,104,32);no.DialogResult=DialogResult.Cancel;
     si.UseVisualStyleBackColor=no.UseVisualStyleBackColor=true;f.Controls.Add(si);f.Controls.Add(no);Controls.Add(im);Controls.Add(a);Controls.Add(b);Controls.Add(f);AcceptButton=si;CancelButton=no;ActiveControl=si;ResumeLayout(false);

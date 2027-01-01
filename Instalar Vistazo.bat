@@ -4,8 +4,8 @@ title Instalar Vistazo AI
 cd /d "%~dp0"
 if not exist "programa\instalar.ps1" (
   echo.
-  echo  Primero descomprimi el archivo ZIP: clic derecho, "Extraer todo".
-  echo  Despues abri "Instalar Vistazo" desde la carpeta extraida.
+  echo  Primero descomprime el archivo ZIP: clic derecho, "Extraer todo".
+  echo  Despues abre "Instalar Vistazo" desde la carpeta extraida.
   echo.
   pause
   exit /b 1

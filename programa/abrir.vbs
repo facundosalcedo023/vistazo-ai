@@ -8,7 +8,7 @@ If f.FileExists(d & "\.quitando") Then
   If DateDiff("n", f.GetFile(d & "\.quitando").DateLastModified, Now) < 5 Then WScript.Quit
 End If
 If Not f.FileExists(f.GetParentFolderName(d) & "\Videos\tools\deno\deno.exe") Then
-  MsgBox "Falta una parte de Vistazo. Volve a abrir el instalador.", 48, "Vistazo AI"
+  MsgBox "Falta una parte de Vistazo. Vuelve a abrir el instalador.", 48, "Vistazo AI"
 Else
   On Error Resume Next
   ' la ventana propia. Si Windows no la deja abrir, sigue de la forma anterior

@@ -4,28 +4,28 @@
 principal(){
 set -u
 REPO="facundosalcedo023/vistazo-ai"; R="${VISTAZO_CARPETA:-}"; GUARDA="$HOME/.config/vistazo-ai/raiz"
-# dónde: lo ya instalado, lo pedido o lo que se elija acá. Enter deja la carpeta personal
+# dónde: lo ya instalado, lo pedido o lo que se elija aquí. Enter deja la carpeta personal
 for x in "$(cat "$GUARDA" 2>/dev/null)" "$HOME/Vistazo AI"; do [ -z "$R" ] && [ -n "$x" ] && [ -f "$x/programa/servidor.mjs" ] && R="$x"; done
 paso(){ printf '\n  \033[33m%s\033[0m\n' "$1"; }; nota(){ echo "    $1"; }
-falla(){ printf '\n  \033[31mNo se pudo instalar: %s\033[0m\n  No se borró nada tuyo. Podés volver a probar.\n\n' "$1"; exit 1; }
+falla(){ printf '\n  \033[31mNo se pudo instalar: %s\033[0m\n  No se borró nada tuyo. Puedes volver a probar.\n\n' "$1"; exit 1; }
 printf '\n  \033[31mVISTAZO AI\033[0m\n  Se instala solo. No cierres esta ventana.\n'
 paso '1 de 5 · Revisando esta computadora'
 SO="$(uname -s)"; ARQ="$(uname -m)"
-[ "$(id -u)" != 0 ] || [ -n "${VISTAZO_PRUEBA:-}" ] || falla 'no lo instales con sudo ni como administrador. Abrilo con tu usuario de siempre.'
+[ "$(id -u)" != 0 ] || [ -n "${VISTAZO_PRUEBA:-}" ] || falla 'no lo instales con sudo ni como administrador. Ábrelo con tu usuario de siempre.'
 case "$SO-$ARQ" in Darwin-arm64) P=aarch64-apple-darwin;; Darwin-x86_64) P=x86_64-apple-darwin;; Linux-x86_64) P=x86_64-unknown-linux-gnu;; Linux-aarch64) P=aarch64-unknown-linux-gnu;; *) falla "este sistema no es compatible ($SO $ARQ).";; esac
 if [ "$SO" = Linux ] && ! ldd --version 2>&1 | grep -qiE 'glibc|gnu'; then falla 'esta versión de Linux no es compatible (hace falta una con glibc, como Ubuntu, Fedora, Debian o Mint).'; fi
 if [ -z "$R" ]; then R="$HOME/Vistazo AI"
   if [ -z "${VISTAZO_PRUEBA:-}" ] && { : < /dev/tty; } 2>/dev/null; then
-    printf '\n  ¿Dónde lo instalo? Ocupa unos 3 GB, más tus videos.\n  Apretá Enter para usar %s, o escribí otra carpeta: ' "$R" > /dev/tty
+    printf '\n  ¿Dónde lo instalo? Ocupa unos 3 GB, más tus videos.\n  Presiona Enter para usar %s, o escribe otra carpeta: ' "$R" > /dev/tty
     D=''; IFS= read -r -t 180 D < /dev/tty || D=''
     case "$D" in '~') D="$HOME";; '~/'*) D="$HOME/${D#'~/'}";; esac; D="${D%/}"
     if [ -n "$D" ]; then case "$D" in /*) ;; *) D="$HOME/$D";; esac; [ "$(basename "$D")" = 'Vistazo AI' ] || D="$D/Vistazo AI"; mkdir -p "$D" 2>/dev/null && [ -w "$D" ] || falla "no puedo escribir en $D."; R="$D"; fi; fi; fi
-for x in curl tar; do command -v $x >/dev/null 2>&1 || falla "falta el programa $x. Instalalo y probá de nuevo."; done
+for x in curl tar; do command -v $x >/dev/null 2>&1 || falla "falta el programa $x. Instálalo y prueba de nuevo."; done
 CERCA="$R"; while [ ! -d "$CERCA" ]; do CERCA="$(dirname "$CERCA")"; done; libre=$(df -Pk "$CERCA" | awk 'NR==2{print int($4/1048576)}'); nota "Carpeta: $R ($libre GB libres)"; [ "$libre" -ge 6 ] || nota 'Ojo: hay menos de 6 GB libres y puede no alcanzar.'
 paso '2 de 5 · Bajando Vistazo'
 TMPV="$(mktemp -d)" || falla 'no pude crear una carpeta temporal.'
 if [ -n "${VISTAZO_ORIGEN:-}" ]; then O="$VISTAZO_ORIGEN"; else
-  curl -fsSL --retry 3 "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -o "$TMPV/v.tgz" && tar -xzf "$TMPV/v.tgz" -C "$TMPV" || falla 'no pude bajar Vistazo. Revisá tu conexión a internet.'
+  curl -fsSL --retry 3 "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -o "$TMPV/v.tgz" && tar -xzf "$TMPV/v.tgz" -C "$TMPV" || falla 'no pude bajar Vistazo. Revisa tu conexión a internet.'
   O="$(find "$TMPV" -mindepth 1 -maxdepth 1 -type d | head -1)"; fi
 [ -f "$O/programa/servidor.mjs" ] && [ -f "$O/app/index.html" ] || falla 'la descarga vino incompleta.'
 V="$R/Videos"; A="$R/Análisis"
@@ -43,8 +43,8 @@ mkdir -p "$(dirname "$GUARDA")" && printf %s "$R" > "$GUARDA"
 paso '3 de 5 · Bajando el motor (unos 45 MB)'
 D="$V/tools/deno"
 if ! "$D/deno.exe" --version >/dev/null 2>&1; then mkdir -p "$D"
-  curl -fsSL --retry 3 "https://github.com/denoland/deno/releases/latest/download/deno-$P.zip" -o "$TMPV/deno.zip" || falla 'no pude bajar el motor. Revisá tu conexión a internet.'
-  if command -v unzip >/dev/null 2>&1; then unzip -qo "$TMPV/deno.zip" -d "$TMPV"; elif command -v bsdtar >/dev/null 2>&1; then bsdtar -xf "$TMPV/deno.zip" -C "$TMPV"; elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$TMPV/deno.zip" "$TMPV"; else falla 'falta el programa unzip. Instalalo y probá de nuevo.'; fi
+  curl -fsSL --retry 3 "https://github.com/denoland/deno/releases/latest/download/deno-$P.zip" -o "$TMPV/deno.zip" || falla 'no pude bajar el motor. Revisa tu conexión a internet.'
+  if command -v unzip >/dev/null 2>&1; then unzip -qo "$TMPV/deno.zip" -d "$TMPV"; elif command -v bsdtar >/dev/null 2>&1; then bsdtar -xf "$TMPV/deno.zip" -C "$TMPV"; elif command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$TMPV/deno.zip" "$TMPV"; else falla 'falta el programa unzip. Instálalo y prueba de nuevo.'; fi
   mv -f "$TMPV/deno" "$D/deno.exe" && chmod +x "$D/deno.exe" && "$D/deno.exe" --version >/dev/null 2>&1 || falla 'el motor no arranca en esta computadora.'
 fi
 paso '4 de 5 · Sumando el comando /watch'
@@ -63,7 +63,7 @@ PL
   touch "$B"; ln -sfn "$B" "$HOME/Desktop/Vistazo AI" 2>/dev/null; DONDE='tu Escritorio y en Aplicaciones (la de tu usuario)'
 else
   X="${XDG_DATA_HOME:-$HOME/.local/share}/applications"; mkdir -p "$X"
-  printf '[Desktop Entry]\nType=Application\nName=Vistazo AI\nComment=Claude mira videos por vos\nExec=/bin/bash "%s/programa/unix/arrancar.sh"\nIcon=%s/programa/vistazo.png\nTerminal=false\nCategories=AudioVideo;\n' "$R" "$R" > "$X/vistazo-ai.desktop"; chmod +x "$X/vistazo-ai.desktop"
+  printf '[Desktop Entry]\nType=Application\nName=Vistazo AI\nComment=Claude mira videos por ti\nExec=/bin/bash "%s/programa/unix/arrancar.sh"\nIcon=%s/programa/vistazo.png\nTerminal=false\nCategories=AudioVideo;\n' "$R" "$R" > "$X/vistazo-ai.desktop"; chmod +x "$X/vistazo-ai.desktop"
   E="$(command -v xdg-user-dir >/dev/null 2>&1 && xdg-user-dir DESKTOP || echo "$HOME/Desktop")"; if [ -d "$E" ] && [ "$E" != "$HOME" ]; then cp "$X/vistazo-ai.desktop" "$E/"; command -v gio >/dev/null 2>&1 && gio set "$E/vistazo-ai.desktop" metadata::trusted true 2>/dev/null; fi
   DONDE='el menú de aplicaciones'; fi
 rm -rf "$TMPV"

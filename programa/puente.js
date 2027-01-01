@@ -1,6 +1,6 @@
 /* Le da a la app, en la versión instalada, lo mismo que tiene dentro de Claude: archivos, programas y Claude. */
 {const V=window.__VZ,H={'x-vistazo':V.token};let n=0;const nid=()=>'p'+Date.now().toString(36)+(++n);
-const pide=async(q,a={})=>{let r;try{r=await fetch('/api/'+q,{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify(a)})}catch{throw new Error('Vistazo se cerró. Volvé a abrirlo desde su ícono.')}const j=await r.json().catch(()=>({x:'error '+r.status}));if(j.x)throw new Error(j.x);return j.r};
+const pide=async(q,a={})=>{let r;try{r=await fetch('/api/'+q,{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify(a)})}catch{throw new Error('Vistazo se cerró. Vuelve a abrirlo desde su ícono.')}const j=await r.json().catch(()=>({x:'error '+r.status}));if(j.x)throw new Error(j.x);return j.r};
 const ruta=p=>({...H,'x-ruta':encodeURIComponent(p)}),b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const guarda=async(q,p,d,enc)=>{const b=typeof d==='string'?(enc==='base64'?Uint8Array.from(atob(d),c=>c.charCodeAt(0)):new TextEncoder().encode(d)):d;const r=await fetch('/api/fs/'+q,{method:'POST',headers:ruta(p),body:b});const j=await r.json();if(j.x)throw new Error(j.x)};
 /* respuestas que llegan de a pedazos (una línea JSON por vez) */
@@ -23,7 +23,7 @@ async function sample(p,o={}){const imagenes=[];for(const b of o.images||[]){con
   const id=nid();let text='',mal=null;if(o.signal?.aborted)throw err({code:'cancelled',message:'Cancelado.'});let r;
   try{r=await fetch('/api/claude',{method:'POST',headers:H,signal:o.signal,body:JSON.stringify({id,texto:plano(p),imagenes,modelo:o.model||'',esfuerzo:o.effort||''})});await lineas(r,j=>{if(j.t){text+=j.t;o.onText?.({text,delta:j.t})}else if(j.f!=null)text=j.f;else if(j.x)mal=typeof j.x==='string'?{message:j.x}:j.x})}
   catch(e){if(e.name==='AbortError')throw err({code:'cancelled',message:'Cancelado.'});throw e}if(mal)throw err(mal);return {text}}
-sample.json=async(p,o)=>{const t=(await sample(plano(p)+'\n\nRespondé únicamente con JSON válido.',o)).text,m=t.match(/```(?:json)?\s*([\s\S]*?)```/),x=(m?m[1]:t).trim(),a=x.search(/[\[{]/),z=Math.max(x.lastIndexOf(']'),x.lastIndexOf('}'));try{return JSON.parse(x.slice(a,z+1))}catch{throw err({code:'bad_json',message:'Claude no devolvió el formato esperado.'})}};
+sample.json=async(p,o)=>{const t=(await sample(plano(p)+'\n\nResponde únicamente con JSON válido.',o)).text,m=t.match(/```(?:json)?\s*([\s\S]*?)```/),x=(m?m[1]:t).trim(),a=x.search(/[\[{]/),z=Math.max(x.lastIndexOf(']'),x.lastIndexOf('}'));try{return JSON.parse(x.slice(a,z+1))}catch{throw err({code:'bad_json',message:'Claude no devolvió el formato esperado.'})}};
 sample.limits=async()=>({images:{maxCount:20}});
 window.claude=Object.freeze({use:async k=>k==='desktop'?D:k==='sample'?sample:null});V.pide=pide;
 const seed=(k,v)=>{try{if(localStorage.getItem('watch.'+k)==null)localStorage.setItem('watch.'+k,JSON.stringify(v))}catch{}};/* los ajustes también se guardan en la carpeta de Vistazo: si se reinstala, se cambia de navegador o se borra su memoria, vuelven solos */

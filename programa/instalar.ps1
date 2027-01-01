@@ -14,7 +14,7 @@ try {
   Paso '1 de 5 · Revisando esta PC'
   if([Environment]::OSVersion.Version.Major -lt 10){ throw 'Vistazo necesita Windows 10 u 11.' }
   if(-not [Environment]::Is64BitOperatingSystem){ throw 'Vistazo necesita Windows de 64 bits.' }
-  foreach($x in 'curl.exe','tar.exe'){ if(-not (Get-Command $x -ErrorAction SilentlyContinue)){ throw ('Falta ' + $x + '. Actualizá Windows 10 desde Windows Update y probá de nuevo.') } }
+  foreach($x in 'curl.exe','tar.exe'){ if(-not (Get-Command $x -ErrorAction SilentlyContinue)){ throw ('Falta ' + $x + '. Actualiza Windows 10 desde Windows Update y prueba de nuevo.') } }
 
   # donde: lo ya instalado, o lo pedido, o el disco interno con mas lugar
   $raiz=$Destino; $nueva=$true
@@ -30,7 +30,7 @@ try {
       $i=New-Object Diagnostics.ProcessStartInfo; $i.FileName=$gui; $i.Arguments='--local "' + $PSCommandPath + '" --aviso "' + $av + '"'; $i.UseShellExecute=$false
       $q=[Diagnostics.Process]::Start($i)
       for($n=0; $n -lt 100 -and -not $q.HasExited -and -not (Aviso); $n++){ Start-Sleep -Milliseconds 200 }
-      if((Aviso) -and -not $q.HasExited){ Write-Host ''; Write-Host '  Se abrió una ventana de Vistazo. Elegí ahí dónde instalarlo y tocá Instalar.' -ForegroundColor Yellow }
+      if((Aviso) -and -not $q.HasExited){ Write-Host ''; Write-Host '  Se abrió una ventana de Vistazo. Elige ahí dónde instalarlo y toca Instalar.' -ForegroundColor Yellow }
       elseif(-not $q.HasExited){ $q.Kill() }
       while(-not $q.HasExited -and (Aviso) -notlike 'LISTO*'){ Start-Sleep -Milliseconds 400 }
       $t=Aviso; if($t -like 'LISTO*'){ $null=$q.WaitForExit(15000) }
@@ -46,7 +46,7 @@ try {
     if(-not $raiz){ $raiz=Join-Path $env:LOCALAPPDATA 'Vistazo AI\Datos' }
   }
   $raiz=[IO.Path]::GetFullPath($raiz)
-  if($origen.TrimEnd('\') -eq $raiz.TrimEnd('\')){ throw 'Descomprimí el ZIP en otra carpeta (por ejemplo, Descargas) y volvé a probar.' }
+  if($origen.TrimEnd('\') -eq $raiz.TrimEnd('\')){ throw 'Descomprime el ZIP en otra carpeta (por ejemplo, Descargas) y vuelve a probar.' }
   if(Test-Path (Join-Path $raiz 'programa\servidor.mjs')){ $nueva=$false }
   New-Item -ItemType Directory -Force -Path $raiz | Out-Null
   $q=[IO.Path]::GetPathRoot($raiz); if($q -match '^[A-Za-z]:'){ $libre=(New-Object IO.DriveInfo($q)).AvailableFreeSpace/1GB; Nota ('Carpeta: ' + $raiz + ' (' + [math]::Round($libre) + ' GB libres)'); if($nueva -and $libre -lt 5){ Write-Host '    Ojo: hay menos de 5 GB libres. Los programas ocupan unos 3 GB, más los videos.' -ForegroundColor Yellow } }
@@ -71,7 +71,7 @@ try {
   $deno=Join-Path $vid 'tools\deno\deno.exe'
   if(-not (Test-Path $deno)){
     $z=Join-Path $vid 'tools\deno.zip'; & curl.exe -L --fail --retry 3 -sS -o $z 'https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip'
-    if($LASTEXITCODE -ne 0){ throw 'No pude bajar el motor. Revisá tu conexión a internet y probá de nuevo.' }
+    if($LASTEXITCODE -ne 0){ throw 'No pude bajar el motor. Revisa tu conexión a internet y prueba de nuevo.' }
     New-Item -ItemType Directory -Force -Path (Split-Path $deno) | Out-Null; Expand-Archive -Path $z -DestinationPath (Split-Path $deno) -Force; Remove-Item -Force $z
   }
   & $deno --version | Out-Null; if($LASTEXITCODE -ne 0){ throw 'El motor no arranca. Puede que un antivirus lo haya bloqueado.' }
@@ -92,5 +92,5 @@ try {
   if(-not $SinAbrir){ Write-Host '  Vistazo se abre solo en unos segundos: no hace falta tocar el ícono.'; Start-Process (Join-Path $env:SystemRoot 'System32\wscript.exe') -ArgumentList ('"' + (Join-Path $prog 'abrir.vbs') + '"'); Start-Sleep 6 }
   exit 0
 } catch {
-  Write-Host ''; Write-Host ('  No se pudo instalar: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '  No se borró nada tuyo. Podés volver a abrir el instalador.'; Write-Host ''; exit 1
+  Write-Host ''; Write-Host ('  No se pudo instalar: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '  No se borró nada tuyo. Puedes volver a abrir el instalador.'; Write-Host ''; exit 1
 }

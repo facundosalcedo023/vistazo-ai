@@ -1,12 +1,22 @@
 {
-  "version": "1.29.1",
+  "version": "1.30.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "En los carteles de actualización, las líneas del fondo ya no se ven a través del logo.",
+  "notas": "Español neutro: toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.",
   "cambios": [
-    "En los carteles de actualización, las líneas del fondo ya no se ven a través del logo."
+    "Español neutro: toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.",
+    "Menos falsas alarmas del antivirus al instalar: ya no se bajan unas 750 imágenes de ejemplo que después se borraban, algo que 360 Total Security confundía con un ransomware.",
+    "Si tu antivirus muestra un aviso, Vistazo te explica por qué salió y cómo seguir, con los pasos de cada antivirus. Está en la pantalla de instalación y en Ajustes > Programas."
   ],
   "historia": [
+    {
+      "v": "1.30.0",
+      "c": [
+        "Español neutro: toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.",
+        "Menos falsas alarmas del antivirus al instalar: ya no se bajan unas 750 imágenes de ejemplo que después se borraban, algo que 360 Total Security confundía con un ransomware.",
+        "Si tu antivirus muestra un aviso, Vistazo te explica por qué salió y cómo seguir, con los pasos de cada antivirus. Está en la pantalla de instalación y en Ajustes > Programas."
+      ]
+    },
     {
       "v": "1.29.1",
       "c": [
@@ -17,10 +27,10 @@
       "v": "1.29.0",
       "c": [
         "Windows: Vistazo ahora es una aplicación propia, Vistazo AI.exe. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.",
-        "Elegís dónde instalarlo: la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.",
+        "Eliges dónde instalarlo: la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.",
         "La animación de entrada va pareja desde el primer momento, aunque la PC esté ocupada, y la primera vez abre más rápido.",
         "Mientras se instalan los programas se ve «vistazo» con el ojo animado, en lugar del play.",
-        "Tu ojo: elegís el tamaño de la pupila, y cada control vuelve a su valor original con Predeterminado. Los colores que armás con «Otro color» se guardan solos.",
+        "Tu ojo: eliges el tamaño de la pupila, y cada control vuelve a su valor original con Predeterminado. Los colores que armas con «Otro color» se guardan solos.",
         "Spotify: si el podcast no está en el directorio público, encuentra mejor el mismo episodio en el YouTube de su autor, y ya no lo confunde con otro de la misma serie.",
         "Los mensajes del asistente apuntan a su ojo y ya no se cortan a la mitad.",
         "El título grande ya no queda tapado: «Vistazo AI» se apoya justo sobre la línea del cuadro. También en Ajustes, en el instalador y en los avisos de versión nueva."
@@ -37,7 +47,7 @@
       "v": "1.28.0",
       "c": [
         "Qué se comentó: cada video de YouTube, TikTok o Instagram trae sus comentarios al analizarlo. Se ordenan por principales, más recientes o con más me gusta, y se pueden buscar y copiar.",
-        "El mismo video en otras plataformas: en los videos verticales, pegá el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.",
+        "El mismo video en otras plataformas: en los videos verticales, pega el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.",
         "Un solo botón actualiza las métricas y los comentarios."
       ]
     },
@@ -45,7 +55,7 @@
       "v": "1.27.0",
       "c": [
         "Avisos: los mensajes de la app ahora los dice el asistente, en su globo de texto.",
-        "Videos que subís como archivo: a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.",
+        "Videos que subes como archivo: a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.",
         "La papelera y el asistente ya no se superponen al arrastrar.",
         "«Volver a analizar» ya no queda gris cuando termina otro análisis."
       ]
@@ -53,7 +63,7 @@
     {
       "v": "1.26.4",
       "c": [
-        "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
+        "Color de las carpetas: lo que eliges en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
       ]
     },
     {
@@ -78,8 +88,8 @@
     {
       "v": "1.26.0",
       "c": [
-        "Tu ojo: elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.",
-        "Guardá tus colores: elegí uno con «Otro color» y tocá «Guardar este color».",
+        "Tu ojo: eliges qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.",
+        "Guarda tus colores: elige uno con «Otro color» y toca «Guardar este color».",
         "Solo el ojo de la pantalla principal sigue el cursor. El del perfil, el del menú, el del asistente y la vista previa quedan quietos.",
         "Se sacó el monóculo."
       ]
@@ -90,33 +100,23 @@
         "Tu asistente: el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil.",
         "Te habla él: según tu perfil y tus objetivos, al abrir Vistazo, cuando termina un análisis o a la hora que le pediste. Se apaga en sus opciones.",
         "Antes de mandar algo a la Papelera te pregunta, y muchos cambios se pueden deshacer desde la charla.",
-        "Dictado con Wispr Flow, si lo tenés, o con Whisper en tu PC.",
-        "Segundo cerebro: conectá la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.",
+        "Dictado con Wispr Flow, si lo tienes, o con Whisper en tu PC.",
+        "Segundo cerebro: conecta la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.",
         "Monóculo: el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto."
       ]
     },
     {
       "v": "1.24.1",
       "c": [
-        "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre."
+        "Tu ojo es más simple: sin iris. Cambias el color y la forma de la pupila, del tamaño de siempre."
       ]
     },
     {
       "v": "1.24.0",
       "c": [
-        "Tu ojo: en Perfil elegís el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
+        "Tu ojo: en Perfil eliges el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
         "El ojo de la pantalla principal sigue el cursor y parpadea.",
         "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
-      ]
-    },
-    {
-      "v": "1.23.0",
-      "c": [
-        "Los PDF se ven como son: la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.",
-        "Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. Qué valor tiene para vos ahora dice qué páginas conviene leer.",
-        "Copiar transcripción: un botón que la copia entera, en videos, PDF y websites.",
-        "Importar acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.",
-        "Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas."
       ]
     }
   ]

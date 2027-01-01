@@ -14,7 +14,7 @@ motor(){ [ -x mm/micromamba ] && return; mkdir -p mm; local p
   case "$SO-$ARQ" in mac-arm) p=osx-arm64;; mac-x64) p=osx-64;; linux-arm) p=linux-aarch64;; *) p=linux-64;; esac
   bajar "https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-$p" mm/micromamba; chmod +x mm/micromamba; }
 # paquetes <carpeta> <paquetes...>
-paquetes(){ motor; local d="$1"; shift; rm -rf "./$d"; MAMBA_ROOT_PREFIX="$T/mm/base" mm/micromamba create -y -q --no-rc --override-channels -c conda-forge -p "$T/$d" "$@" 2>&1 || { rm -rf "./$d"; falla "No se pudieron instalar los programas. Revisá la conexión y el espacio libre."; }; rm -rf ./mm/base; }
+paquetes(){ motor; local d="$1"; shift; rm -rf "./$d"; MAMBA_ROOT_PREFIX="$T/mm/base" mm/micromamba create -y -q --no-rc --override-channels -c conda-forge -p "$T/$d" "$@" 2>&1 || { rm -rf "./$d"; falla "No se pudieron instalar los programas. Revisa la conexión y el espacio libre."; }; rm -rf ./mm/base; }
 python(){ local p
   if [ ! -x uv/uv ]; then case "$SO-$ARQ" in mac-arm) p=aarch64-apple-darwin;; mac-x64) p=x86_64-apple-darwin;; linux-arm) p=aarch64-unknown-linux-gnu;; *) p=x86_64-unknown-linux-gnu;; esac
     mkdir -p uv; bajar "https://github.com/astral-sh/uv/releases/latest/download/uv-$p.tar.gz" uv.tgz; tar -xzf uv.tgz -C uv --strip-components 1 || falla 'No pude descomprimir uv'; rm -f uv.tgz; fi
@@ -30,7 +30,7 @@ base)
   echo 'LISTO: herramientas base instaladas.';;
 whisper)
   echo 'Instalando Whisper ...'; motor
-  # la variante que anda en cualquier computadora, sin depender de una placa de video
+  # la variante que funciona en cualquier computadora, sin depender de una placa de video
   v="$(MAMBA_ROOT_PREFIX="$T/mm/base" mm/micromamba search -c conda-forge --override-channels --json whisper.cpp 2>/dev/null | deno/deno.exe eval 'const j=JSON.parse(await new Response(Deno.stdin.readable).text()),c=a=>a.version.split(".").map(Number),l=j.result.pkgs.filter(p=>!p.depends.some(d=>/cuda|cublas|mkl|rocm|vulkan/.test(d))).sort((a,b)=>{const x=c(a),y=c(b);for(let i=0;i<4;i++)if((x[i]||0)!==(y[i]||0))return(y[i]||0)-(x[i]||0);return b.build_number-a.build_number});if(l[0])console.log(`whisper.cpp=${l[0].version}=${l[0].build}`)' 2>/dev/null)"
   paquetes voz "${v:-whisper.cpp}"
   acceso voz/bin/whisper-cli whisper/whisper-cli.exe; whisper/whisper-cli.exe --help >/dev/null 2>&1 || falla 'Whisper no arranca en esta computadora'
@@ -53,7 +53,9 @@ pdf)
   echo 'LISTO: lector de PDF instalado.';;
 rea)
   python rea; echo 'Instalando rea-video y sus dependencias (unos minutos) ...'
-  uv/uv pip install --python rea/bin/python 'rea-video[ocr] @ https://github.com/JuneYaooo/rea-video/archive/79840bd201216ffa040a9ac93d4eaf1a0cda0266.zip' 2>&1 || falla 'No pude instalar rea-video'
+  # sin sus 750 imágenes de ejemplo: borrarlas después parecía un ransomware para algunos antivirus
+  rm -rf ./rea-src; mkdir rea-src; bajar 'https://github.com/JuneYaooo/rea-video/archive/79840bd201216ffa040a9ac93d4eaf1a0cda0266.tar.gz' rea.tgz; tar -xzf rea.tgz -C rea-src --strip-components 1 --exclude='*/docs/*' --exclude='*/.github/*' || falla 'No pude descomprimir rea-video'; rm -f rea.tgz
+  (cd rea-src && ../uv/uv pip install --python "$T/rea/bin/python" '.[ocr]') 2>&1 || falla 'No pude instalar rea-video'; rm -rf ./rea-src
   uv/uv pip uninstall --python rea/bin/python opencv-python 2>&1
   uv/uv pip install --python rea/bin/python --reinstall --no-deps 'opencv-python-headless>=4.8,<5' 2>&1 || falla 'No pude instalar opencv'
   mkdir -p rea-models; rm -rf ./uv-cache; acceso rea/bin/rea-video rea/Scripts/rea-video.exe

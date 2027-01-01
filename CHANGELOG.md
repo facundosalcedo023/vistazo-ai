@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.30.0
+
+- **Español neutro:** toda la aplicación, el instalador y la guía hablan de «tú», para que se entiendan igual en cualquier país. Los informes y las respuestas nuevas también salen así; los que ya tienes no cambian.
+- **Menos falsas alarmas del antivirus al instalar:** ya no se bajan unas 750 imágenes de ejemplo que después se borraban, algo que 360 Total Security confundía con un ransomware. Tampoco se copia un archivo que Windows ya trae ni se crea el enlace que marcaba como sospechoso.
+- **Si tu antivirus muestra un aviso**, Vistazo te explica por qué salió y cómo seguir, con los pasos de cada antivirus. Está en la pantalla de instalación y en **Ajustes > Programas**.
+
 ## 1.29.1
 
 - En los carteles de actualización, las líneas del fondo ya no se ven a través del logo.
@@ -7,14 +13,14 @@
 ## 1.29.0
 
 - **Windows:** Vistazo ahora es una aplicación propia, `Vistazo AI.exe`. Ya no se abre en una ventana de Edge: en la barra de tareas figura como Vistazo AI. Lo que analiza y cómo lo hace no cambia.
-- **Elegís dónde instalarlo:** la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.
+- **Eliges dónde instalarlo:** la primera vez se abre una ventana con el disco y la carpeta, y cuánto lugar libre tienen. Ahí van los programas y tus videos.
 - La animación de entrada va pareja desde el primer momento, aunque la PC esté ocupada, y la primera vez abre más rápido.
 - Mientras se instalan los programas se ve «vistazo» con el ojo animado, en lugar del play.
-- **Tu ojo:** elegís el tamaño de la pupila, y cada control vuelve a su valor original con **Predeterminado**. Los colores que armás con «Otro color» se guardan solos. Mientras lo armás se mueve el de la prueba y el del perfil queda quieto.
+- **Tu ojo:** eliges el tamaño de la pupila, y cada control vuelve a su valor original con **Predeterminado**. Los colores que armas con «Otro color» se guardan solos. Mientras lo armas se mueve el de la prueba y el del perfil queda quieto.
 - **Spotify:** si el podcast no está en el directorio público, encuentra mejor el mismo episodio en el YouTube de su autor, y ya no lo confunde con otro de la misma serie.
 - Los mensajes del asistente apuntan a su ojo y ya no se cortan a la mitad.
 - El título grande ya no queda tapado: «Vistazo AI» se apoya justo sobre la línea del cuadro. También en Ajustes, en el instalador y en los avisos de versión nueva.
-- Recuerda el tamaño y el lugar de la ventana, y si la cerrás en medio de un análisis, pregunta antes.
+- Recuerda el tamaño y el lugar de la ventana, y si la cierras en medio de un análisis, pregunta antes.
 
 ## 1.28.1
 
@@ -24,19 +30,19 @@
 ## 1.28.0
 
 - **Qué se comentó:** cada video de YouTube, TikTok o Instagram trae sus comentarios al analizarlo. Se ordenan por principales, más recientes o con más me gusta, y se pueden buscar y copiar. Instagram solo muestra los primeros.
-- **El mismo video en otras plataformas:** en los videos verticales, pegá el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.
+- **El mismo video en otras plataformas:** en los videos verticales, pega el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.
 - Un solo botón actualiza las métricas y los comentarios.
 
 ## 1.27.0
 
 - **Avisos:** los mensajes de la app ahora los dice el asistente, en su globo de texto.
-- **Videos que subís como archivo:** a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.
+- **Videos que subes como archivo:** a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.
 - La papelera y el asistente ya no se superponen al arrastrar.
 - «Volver a analizar» ya no queda gris cuando termina otro análisis.
 
 ## 1.26.4
 
-- **Color de las carpetas:** lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.
+- **Color de las carpetas:** lo que eliges en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.
 
 ## 1.26.3
 
@@ -53,8 +59,8 @@
 
 ## 1.26.0
 
-- **Tu ojo:** elegís qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.
-- **Guardá tus colores:** elegí uno con «Otro color» y tocá «Guardar este color».
+- **Tu ojo:** eliges qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.
+- **Guarda tus colores:** elige uno con «Otro color» y toca «Guardar este color».
 - Solo el ojo de la pantalla principal sigue el cursor. El del perfil, el del menú, el del asistente y la vista previa quedan quietos.
 - Se sacó el monóculo.
 
@@ -63,44 +69,44 @@
 - **Tu asistente:** el ojo de abajo a la derecha abre una ventana al costado para hablarle. Busca en tu biblioteca, lee tus videos, analiza links, ordena carpetas, cambia ajustes y completa tu perfil. Usa la inteligencia artificial que tengas elegida en Ajustes.
 - **Te habla él:** según tu perfil y tus objetivos, al abrir Vistazo, cuando termina un análisis o a la hora que le pediste. Se apaga en sus opciones.
 - Antes de mandar algo a la Papelera te pregunta, y muchos cambios se pueden **deshacer** desde la charla.
-- **Dictado** con Wispr Flow, si lo tenés, o con Whisper en tu PC.
-- **Segundo cerebro:** conectá la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.
+- **Dictado** con Wispr Flow, si lo tienes, o con Whisper en tu PC.
+- **Segundo cerebro:** conecta la carpeta de tus notas (Obsidian, un Notion exportado o archivos de texto) para que las lea y escriba las suyas.
 - **Monóculo:** el marco de tu ojo, con forma, color, grosor, detalle, cadena y vidrio a gusto.
 
 ## 1.24.1
 
-- **Tu ojo** es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre.
+- **Tu ojo** es más simple: sin iris. Cambias el color y la forma de la pupila, del tamaño de siempre.
 
 ## 1.24.0
 
-- **Tu ojo:** en Perfil elegís el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.
+- **Tu ojo:** en Perfil eliges el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.
 - El ojo de la pantalla principal **sigue el cursor** y parpadea.
 - Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia.
 
 ## 1.23.0
 
 - **Los PDF se ven como son:** la tapa arriba a la derecha y, abajo, todas sus páginas para recorrer, acercar o ver en grande.
-- Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. **Qué valor tiene para vos** ahora dice qué páginas conviene leer.
+- Las páginas que cita el informe, como [p. 12], se tocan y te llevan ahí. **Qué valor tiene para ti** ahora dice qué páginas conviene leer.
 - **Copiar transcripción:** un botón que la copia entera, en videos, PDF y websites.
 - **Importar** acepta también PDF, videos, audios y el ZIP de un Notion, no solo archivos .vistazo.
 - Si se vence la sesión de Claude Code, Vistazo lo explica y prueba de nuevo antes de pedirte que entres. Las fichas que quedaron pendientes se escriben solas.
 
 ## 1.22.0
 
-- **Podcasts de Spotify:** pegá el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.
+- **Podcasts de Spotify:** pega el link de un episodio, o el de un podcast para elegir cuáles. Vistazo toma el audio de donde lo publica su autor. Los que solo están en Spotify no se pueden.
 - **Canales** vuelve a leer los Shorts. YouTube cambió dónde muestra las vistas y por eso decía que no encontraba videos.
 - **Soltar un PDF, un video o un audio** en la ventana ya lo analiza: aparece su tarjeta en la carpeta, sin tocar **Analizar**.
-- **Exportar** ya no incluye lo tuyo: ni tu perfil, ni el valor para vos, ni tus notas, ni tu chat, ni la respuesta a tu pregunta.
-- Al **importar** un video o una carpeta, Vistazo calcula solo cuánto te sirve a vos, con tu perfil.
+- **Exportar** ya no incluye lo tuyo: ni tu perfil, ni el valor para ti, ni tus notas, ni tu chat, ni la respuesta a tu pregunta.
+- Al **importar** un video o una carpeta, Vistazo calcula solo cuánto te sirve a ti, con tu perfil.
 - **Perfil** renovado: foto, nombre, cuánto falta completar y todo repartido en cinco partes.
 - Este cartel ahora cuenta lo que cambió de verdad, versión por versión. Antes repetía siempre lo mismo.
 - **Guardar una copia** incluye tu perfil y tu foto.
 
 ## 1.21.0
 
-- **Perfil**, nuevo en el menú: en qué estás, tus proyectos, tus números, qué sabés y qué no te sirve. Podés contarlo con tus palabras y la inteligencia artificial lo ordena. Queda en tu PC y no se exporta.
-- **Qué valor tiene para vos**, análisis nuevo y aparte de las vistas: cuánto te sirve, qué tan bueno es el contenido y qué tan original es la idea. Compara con tu perfil, con lo que ya guardaste y con otros videos del mismo tema en YouTube. Dice si conviene mirarlo entero, por partes, leer el informe o saltearlo, y qué hacer con eso.
-- Marcá si un video te sirvió: Vistazo lo usa para acertar mejor.
+- **Perfil**, nuevo en el menú: en qué estás, tus proyectos, tus números, qué sabes y qué no te sirve. Puedes contarlo con tus palabras y la inteligencia artificial lo ordena. Queda en tu PC y no se exporta.
+- **Qué valor tiene para ti**, análisis nuevo y aparte de las vistas: cuánto te sirve, qué tan bueno es el contenido y qué tan original es la idea. Compara con tu perfil, con lo que ya guardaste y con otros videos del mismo tema en YouTube. Dice si conviene mirarlo entero, por partes, leer el informe u omitirlo, y qué hacer con eso.
+- Marca si un video te sirvió: Vistazo lo usa para acertar mejor.
 - **Qué tanto se pegó** ahora compara cada video con los 10 que el canal publicó justo antes, y a los nuevos con lo que se espera a su edad. Calibrado contra vidIQ: en la misma muestra, la diferencia típica bajó de 38 % a 13 %.
 - La interacción se compara con videos reales de YouTube, y «Actualizar métricas» muestra las vistas por hora de ese momento.
 
@@ -116,13 +122,13 @@
 - **Experiencia y diseño:** UX, UI, diseño gráfico y estilo, con una tabla de problemas y cómo arreglarlos.
 - **Inspiración:** ideas para tomar según lo que es la página, para qué proyectos sirve y qué mejorar.
 - **Revisión:** contraste, tamaño de los botones en el celular, letra, buscadores, seguridad y rapidez, cada cosa medida.
-- Si querés solo el contenido, escribí «solo la información» al lado del link.
+- Si quieres solo el contenido, escribe «solo la información» al lado del link.
 - Los carteles que tapaban la página ya no impiden probar los efectos del mouse.
 
 ## 1.19.1
 
-- Un website se analiza como siempre: se saca la información. Cómo está hecho se mira **solo si lo pedís**.
-- Podés escribir el pedido al lado del link: «https://… quiero ver cómo está hecho». También desde `/watch`, en la pregunta o en el chat del website.
+- Un website se analiza como siempre: se saca la información. Cómo está hecho se mira **solo si lo pides**.
+- Puedes escribir el pedido al lado del link: «https://… quiero ver cómo está hecho». También desde `/watch`, en la pregunta o en el chat del website.
 - El botón **Ver cómo está hecho** ahora responde. Antes no hacía nada.
 
 ## 1.19.0
@@ -148,7 +154,7 @@
 
 ## 1.17.2
 
-- Si cerrás Vistazo y lo volvés a abrir enseguida, la ventana aparece igual. Antes podía quedarse en el logo.
+- Si cierras Vistazo y lo vuelves a abrir enseguida, la ventana aparece igual. Antes podía quedarse en el logo.
 
 ## 1.17.1
 
@@ -156,7 +162,7 @@
 
 ## 1.17.0
 
-- **Notion:** arrastrá el ZIP de «Exportar > HTML» y Vistazo guarda todas las páginas con el aspecto de Notion: portadas, íconos, columnas, galerías y bases de datos.
+- **Notion:** arrastra el ZIP de «Exportar > HTML» y Vistazo guarda todas las páginas con el aspecto de Notion: portadas, íconos, columnas, galerías y bases de datos.
 - Las subpáginas se abren tocando las tarjetas y los links, o desde la lista del costado.
 - El informe trae el mapa de páginas, las bases de datos completas y los pasos para rearmarlo.
 - En **Opciones de este video** se elige si el fondo va oscuro o claro.
@@ -175,7 +181,7 @@
 
 ## 1.16.22
 
-- Inicio: el logo está desde el primer instante y parpadea más seguido.
+- Inicio: el logo está desde el primer instante y parpadea con más frecuencia.
 
 ## 1.16.21
 
@@ -261,7 +267,7 @@
 
 ## 1.16.2
 
-- Logo nuevo: la V de Vistazo acostada, que forma un play con otro más chico adentro. Reemplaza al del ojo, también en el ícono.
+- Logo nuevo: la V de Vistazo acostada, que forma un play con otro más pequeño adentro. Reemplaza al del ojo, también en el ícono.
 - Vuelve la textura de líneas en el fondo. El play sigue liso.
 
 ## 1.16.1
@@ -277,12 +283,12 @@
 ## 1.15.3
 
 - Los websites se guardan solos con el nombre de la marca o la persona dueña del sitio, como los videos con el del canal. Si ya tenías a ese creador, usa el mismo nombre. Se puede cambiar.
-- Si analizás dos veces el mismo link, la ficha compartida aparece bien en los dos.
+- Si analizas dos veces el mismo link, la ficha compartida aparece bien en los dos.
 
 ## 1.15.2
 
 - La captura de un website sale limpia, como la de una extensión de captura completa: los carteles que tapan la página (promos, cookies) se sacan. El de promo se guarda aparte, como imagen y con su texto.
-- Se ven también las partes que la página muestra recién al bajar.
+- Se ven también las partes que la página muestra solo al bajar.
 - Los textos y las fotos de menús cerrados ya no se mezclan con lo que se ve.
 
 ## 1.15.1
@@ -317,7 +323,7 @@
 ## 1.13.0
 
 - En Ajustes hay una tarjeta nueva, «Tus videos y el programa»: guardar una copia de todos los videos, carpetas y fichas, recuperarla y desinstalar Vistazo.
-- Al desinstalar se elige qué hacer con los videos. Por defecto se guardan en una carpeta aparte, y recién después de comprobar que están todos se quita el programa.
+- Al desinstalar se elige qué hacer con los videos. Por defecto se guardan en una carpeta aparte, y solo después de comprobar que están todos se quita el programa.
 - Al instalar de nuevo, Vistazo encuentra la copia y ofrece recuperarla.
 - En Windows aparece en «Aplicaciones instaladas», con su botón Desinstalar.
 
@@ -378,17 +384,17 @@
 - Arreglado: después de iniciar sesión en Claude, el cartel seguía pidiéndola hasta reiniciar la app. Ahora Vistazo lo detecta solo en segundos, desde cualquier pantalla, y muestra que está esperando. Vale también para ChatGPT y Gemini.
 
 ## 1.9.1
-- Gasta menos plan: los videos con código o texto chico se analizan con Sonnet en esfuerzo alto en lugar de Opus, y Opus queda para el repaso y las fichas. En la comparación, Sonnet con repaso encontró más que Opus sin repaso.
+- Gasta menos plan: los videos con código o texto pequeño se analizan con Sonnet en esfuerzo alto en lugar de Opus, y Opus queda para el repaso y las fichas. En la comparación, Sonnet con repaso encontró más que Opus sin repaso.
 
 ## 1.9.0
 - **Repaso automático:** al terminar cada informe, Opus lo compara con todo lo que se vio y se dijo, y suma lo que faltaba en «Detalles que completan el informe». Las contradicciones quedan en «Para confirmar». Nunca cambia lo ya escrito.
-- **El modelo se decide dos veces:** con la mirada rápida y otra vez con todos los cuadros. Si aparece código o texto chico, sigue el más capaz y se miran más momentos de cerca (hasta 20).
+- **El modelo se decide dos veces:** con la mirada rápida y otra vez con todos los cuadros. Si aparece código o texto pequeño, sigue el más capaz y se miran más momentos de cerca (hasta 20).
 - La ficha se controla contra el informe y la transcripción antes de guardarse. Un video que enseña sin hablar ya no recibe la ficha más básica.
-- `/watch` y «mirá en Vistazo tal video» hacen lo mismo, y Claude no responde hasta abrir todas las imágenes.
+- `/watch` y «mira en Vistazo tal video» hacen lo mismo, y Claude no responde hasta abrir todas las imágenes.
 
 ## 1.8.1
 - La mirada rápida que elige el modelo ve hasta 16 cuadros (antes 4), evita las placas vacías y decide por el momento más exigente. Así no se le escapa un video con código o tablas en un solo tramo.
-- Si hay código, planillas o texto chico, el análisis usa Opus con esfuerzo alto.
+- Si hay código, hojas de cálculo o texto pequeño, el análisis usa Opus con esfuerzo alto.
 - Equivalencias nuevas para ChatGPT (Astra, Sol, Terra, Luna) y Gemini (Neon, Helium). Si la cuenta no tiene un modelo, usa el siguiente con más esfuerzo.
 
 ## 1.8.0
@@ -470,7 +476,7 @@
 - Arrastrar un archivo a la ventana: un recuadro muestra en qué carpeta va a quedar y el video aparece al instante.
 - Botón «Entrar a la aplicación» al terminar la primera instalación.
 - Botón «Mis videos» más grande, también durante el análisis.
-- El nombre de la cuenta aparece solo como creador y se guarda si no escribís otro.
+- El nombre de la cuenta aparece solo como creador y se guarda si no escribes otro.
 - Al actualizar se quitan los archivos viejos del programa y se conservan videos, carpetas, claves y ajustes.
 - Si un programa no se instala, se reintenta solo.
 - La espera entre videos de YouTube se explica mejor y ya no parece trabada.

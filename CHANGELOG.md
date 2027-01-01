@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.18.0
+
+- **Notion** se importa soltando el ZIP en la ventana o sobre una carpeta. Aparece su tarjeta y se completa solo, sin tocar **Analizar**.
+- El botón **Notion** del inicio despliega el paso a paso para exportar, con cada opción.
+
 ## 1.17.4
 
 - Ícono nuevo para websites.

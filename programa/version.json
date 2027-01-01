@@ -1,12 +1,18 @@
 {
-  "version": "1.26.1",
+  "version": "1.26.2",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El asistente habla en español neutro.",
+  "notas": "El ojo grande de tu perfil vuelve a seguir el cursor.",
   "cambios": [
-    "El asistente habla en español neutro."
+    "El ojo grande de tu perfil vuelve a seguir el cursor."
   ],
   "historia": [
+    {
+      "v": "1.26.2",
+      "c": [
+        "El ojo grande de tu perfil vuelve a seguir el cursor."
+      ]
+    },
     {
       "v": "1.26.1",
       "c": [
@@ -122,12 +128,6 @@
       "c": [
         "Notion se importa soltando el ZIP en la ventana o sobre una carpeta. Aparece su tarjeta y se completa solo, sin tocar Analizar.",
         "El botón Notion del inicio despliega el paso a paso para exportar, con cada opción."
-      ]
-    },
-    {
-      "v": "1.17.4",
-      "c": [
-        "Ícono nuevo para websites."
       ]
     }
   ]

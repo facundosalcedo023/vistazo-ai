@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.26.2
+
+- El ojo grande de tu perfil vuelve a seguir el cursor.
+
 ## 1.26.1
 
 - El asistente habla en español neutro.

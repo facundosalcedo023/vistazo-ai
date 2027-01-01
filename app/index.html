@@ -1203,7 +1203,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.26.1';
+const VERSION='1.26.2';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -3588,9 +3588,9 @@ function pintaCab(){if(!pf)return;const ya=PF_HAY.filter(x=>pfTiene(x[0])).lengt
   document.querySelectorAll('#pfT button').forEach((b,i)=>b.classList.toggle('ok',i===5?!VZOJO.esDef(ojC):i===4?!!pf.votos?.length:PF_HAY.filter(x=>x[2]===i).every(x=>pfTiene(x[0]))));pintaAv()}
 /* ---------- tu ojo: se guarda en el perfil y una copia liviana acá, para que la carga lo muestre desde el primer cuadro ---------- */
 let ojC=VZOJO.norm(ls.get('ojo',null)),ojG=0;
-/* solo el de la pantalla principal se mueve: los demás muestran cómo queda, quietos.
+/* se mueven el de la pantalla principal y el grande del perfil: los demás muestran cómo queda, quietos.
    el de la pantalla principal (y el cartel de versión nueva), el del menú y el del perfil. El logo de arriba a la izquierda es de la marca: no se toca */
-function ojPinta(){const t=document.querySelectorAll('.hero .vzo,.ubh .vzo,.ojt .vzo');for(const e of t)VZOJO.vivo(e,ojC,e.closest('.hero')?{tapa:()=>$('.srcrow')}:{quieto:1});for(const q of ['#navPerfil .navojo','#pfOjo .pfsv','#ojGr','#asB>svg','#asP .ash>svg']){const e=$(q);if(e)VZOJO.vivo(e,ojC,{quieto:1})}}
+function ojPinta(){const t=document.querySelectorAll('.hero .vzo,.ubh .vzo,.ojt .vzo');for(const e of t)VZOJO.vivo(e,ojC,e.closest('.hero')?{tapa:()=>$('.srcrow')}:{quieto:1});for(const q of ['#navPerfil .navojo','#pfOjo .pfsv','#ojGr','#asB>svg','#asP .ash>svg']){const e=$(q);if(e)VZOJO.vivo(e,ojC,q==='#pfOjo .pfsv'?{}:{quieto:1})}}
 function ojLee(){if(Array.isArray(pf?.ojoColores)){ojMis=pf.ojoColores.filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,24);ls.set('ojoColores',ojMis)}const o=pf?.ojo;if(!o)return;const c=VZOJO.norm(o);if(JSON.stringify(c)===JSON.stringify(ojC))return;ojC=c;ls.set('ojo',c);ojPinta()}
 function pintaAv(){const b=$('#pfOjoT');if(b)b.textContent=VZOJO.esDef(ojC)?'Armar tu ojo':'Cambiar tu ojo'}
 async function pintaNav(){if(!pf){const p=await leePerfil();if(p?.ojo){const c=VZOJO.norm(p.ojo);if(JSON.stringify(c)!==JSON.stringify(ojC)){ojC=c;ls.set('ojo',c);ojPinta()}}}}

@@ -1,18 +1,22 @@
 {
-  "version": "1.24.0",
+  "version": "1.24.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
+  "notas": "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre.",
   "cambios": [
-    "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
-    "El ojo de la pantalla principal sigue el cursor y parpadea.",
-    "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
+    "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre."
   ],
   "historia": [
     {
+      "v": "1.24.1",
+      "c": [
+        "Tu ojo es más simple: sin iris. Cambiás el color y la forma de la pupila, del tamaño de siempre."
+      ]
+    },
+    {
       "v": "1.24.0",
       "c": [
-        "Tu ojo: en Perfil elegís el color del iris y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
+        "Tu ojo: en Perfil elegís el color y la forma de la pupila del ojo de Vistazo. Reemplaza a la foto.",
         "El ojo de la pantalla principal sigue el cursor y parpadea.",
         "Tu ojo aparece también en la carga y en el menú. El logo de arriba a la izquierda no cambia."
       ]
@@ -116,15 +120,6 @@
       "v": "1.17.1",
       "c": [
         "Desinstalar ahora comprueba que el desinstalador arrancó antes de cerrar Vistazo. Antes, en Windows, podía quedarse en «se está quitando» sin borrar nada."
-      ]
-    },
-    {
-      "v": "1.17.0",
-      "c": [
-        "Notion: arrastrá el ZIP de «Exportar > HTML» y Vistazo guarda todas las páginas con el aspecto de Notion: portadas, íconos, columnas, galerías y bases de datos.",
-        "Las subpáginas se abren tocando las tarjetas y los links, o desde la lista del costado.",
-        "El informe trae el mapa de páginas, las bases de datos completas y los pasos para rearmarlo.",
-        "En Opciones de este video se elige si el fondo va oscuro o claro."
       ]
     }
   ]

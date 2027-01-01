@@ -1,13 +1,18 @@
 {
-  "version": "1.26.3",
+  "version": "1.26.4",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Perfil: se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».",
+  "notas": "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.",
   "cambios": [
-    "Perfil: se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».",
-    "El nombre y la descripción de cada proyecto se leen enteros, sin cortarse."
+    "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
   ],
   "historia": [
+    {
+      "v": "1.26.4",
+      "c": [
+        "Color de las carpetas: lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
+      ]
+    },
     {
       "v": "1.26.3",
       "c": [
@@ -119,16 +124,6 @@
         "Un website se analiza como siempre: se saca la información. Cómo está hecho se mira solo si lo pedís.",
         "Podés escribir el pedido al lado del link: «https://… quiero ver cómo está hecho». También desde /watch, en la pregunta o en el chat del website.",
         "El botón Ver cómo está hecho ahora responde. Antes no hacía nada."
-      ]
-    },
-    {
-      "v": "1.19.0",
-      "c": [
-        "Cómo está hecho un website. Al analizar una página, Vistazo también la desarma.",
-        "El informe suma la explicación y una receta para rearmar algo propio con el mismo método.",
-        "Dos botones nuevos: Copiar guía para rearmarlo, para pegar en Claude Code, y Copiar medidas en CSS.",
-        "Los websites que ya tenías analizados tienen el botón Ver cómo está hecho.",
-        "La tarjeta para guardar una copia y desinstalar volvió a su lugar en Ajustes."
       ]
     }
   ]

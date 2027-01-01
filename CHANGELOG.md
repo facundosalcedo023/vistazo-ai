@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.26.4
+
+- **Color de las carpetas:** lo que elegís en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera.
+
 ## 1.26.3
 
 - **Perfil:** se sacó la importancia de cada proyecto. Todos cuentan igual, y arriba se ven tus proyectos en lugar de uno «principal».

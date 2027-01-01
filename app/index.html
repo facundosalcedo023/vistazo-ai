@@ -4063,7 +4063,7 @@ async function setupWindow(){/* ventana normal de Windows: minimizar, agrandar y
   ls.set('ov',false);try{const r=await D.window.setOptions(BASEWIN);if(r?.reloading)return true}catch{}return false}
 let introT0=0,introOn=false;
 function startIntro(){introOn=true;introT0=Date.now();$('#splash').classList.remove('hidden','out');if(ls.get('skipIntro',false)){ls.set('skipIntro',false);endIntro(true);return}
-  setTimeout(()=>endIntro(true),8000)}
+  /* sigue en bucle hasta que carga; esto es solo por si algo se cuelga */setTimeout(()=>endIntro(true),60000)}
 async function endIntro(force){if(!introOn){$('#splash').classList.add('hidden');document.body.classList.add('ready');return}
   /* al menos un parpadeo entero, y nunca se va con el ojo cerrado */
   if(!force){let t=0;try{t=+$('#splash .vzlid').getAnimations()[0].currentTime||0}catch{}const c=t%2000,w=t<1450?1450-t:c>400&&c<1350?1350-c:0;if(w)await new Promise(r=>setTimeout(r,w))}

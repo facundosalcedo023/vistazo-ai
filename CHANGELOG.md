@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.28.0
+
+- **Qué se comentó:** cada video de YouTube, TikTok o Instagram trae sus comentarios al analizarlo. Se ordenan por principales, más recientes o con más me gusta, y se pueden buscar y copiar. Instagram solo muestra los primeros.
+- **El mismo video en otras plataformas:** en los videos verticales, pegá el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.
+- Un solo botón actualiza las métricas y los comentarios.
+
 ## 1.27.0
 
 - **Avisos:** los mensajes de la app ahora los dice el asistente, en su globo de texto.

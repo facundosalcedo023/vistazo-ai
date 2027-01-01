@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.14
+
+- El fondo del ícono usa el color oscuro exacto de la app.
+
 ## 1.16.13
 
 - Ícono más simple: fondo liso y línea fina.

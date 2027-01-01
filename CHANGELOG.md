@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.17.4
+
+- Ícono nuevo para websites.
+
 ## 1.17.3
 
 - Al desinstalar, el acceso directo desaparece primero, Vistazo no se puede abrir mientras se quita y no quedan archivos sueltos.

@@ -43,7 +43,7 @@ Pegá el link de una página pública: Vistazo la captura entera, saca su texto 
 
 *«¿Cómo ordena las secciones esta landing para que la gente compre?»*
 
-De cada website también te dice **cómo está hecho**: tecnología con su prueba, colores, letras y medidas, estructura, animaciones, versión de celular y peso. Con **Copiar guía para rearmarlo** te llevás el método a Claude Code para hacer algo tuyo. No copia la marca, los textos, las imágenes ni el código del sitio.
+Si además le pedís **cómo está hecho** (al lado del link, en el chat o con el botón), lo desarma: tecnología con su prueba, colores, letras y medidas, estructura, animaciones, versión de celular y peso. Con **Copiar guía para rearmarlo** te llevás el método a Claude Code para hacer algo tuyo. No copia la marca, los textos, las imágenes ni el código del sitio.
 
 ### Guardar y entender un Notion
 En Notion tocá ••• > **Exportar** > **HTML**, con **Incluir subpáginas**, y arrastrá el ZIP a Vistazo. Quedan todas sus páginas con el diseño original, para recorrerlas como en Notion, y un informe con el mapa, las bases de datos y cómo rearmarlo.
@@ -196,7 +196,7 @@ Se escribe en Claude Code, con Vistazo abierto. No hace falta memorizarlas: tamb
 | `/watch <link>` | Entender un video sin verlo entero |
 | `/watch <link> ¿qué herramienta usa?` | Buscar un dato puntual, con el minuto |
 | `/watch <link> del 2:10 al 3:40` | Mirar solo una parte y gastar menos |
-| `/watch <link de un website o un tweet>` | Entender qué dice y cómo está hecho |
+| `/watch <link de un website o un tweet>` | Entender qué dice. Sumá «cómo está hecho» y además lo desarma |
 | `/watch <canal de YouTube>` | Estudiar a un creador: elegís qué videos |
 | `/watch <archivo o PDF de tu PC>` | Revisar un video tuyo o leer una guía |
 | `/watch <nombre, creador o carpeta>` | Volver a lo que ya tenés guardado |

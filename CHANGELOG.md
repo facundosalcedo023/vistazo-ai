@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.19.1
+
+- Un website se analiza como siempre: se saca la información. Cómo está hecho se mira **solo si lo pedís**.
+- Podés escribir el pedido al lado del link: «https://… quiero ver cómo está hecho». También desde `/watch`, en la pregunta o en el chat del website.
+- El botón **Ver cómo está hecho** ahora responde. Antes no hacía nada.
+
 ## 1.19.0
 
 - **Cómo está hecho un website.** Al analizar una página, Vistazo también la desarma: con qué la construyeron (con la prueba de cada cosa), colores, letras, medidas y botones, cómo está armada cada sección, qué se mueve y con qué curva, qué pasa con el mouse encima, cómo queda en tablet y celular y cuánto pesa.

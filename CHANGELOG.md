@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.16
+
+- Ícono definitivo: el play de vidrio de Vistazo sobre el fondo oscuro de la app.
+
 ## 1.16.15
 
 - Ícono definitivo: fondo oscuro de la app y contorno negro.

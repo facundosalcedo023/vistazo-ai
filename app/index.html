@@ -1099,7 +1099,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.16.12';
+const VERSION='1.16.13';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];

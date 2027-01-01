@@ -1,10 +1,10 @@
 {
-  "version": "1.16.12",
+  "version": "1.16.13",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Ícono nuevo y ventana limpia.",
+  "notas": "Ícono nuevo, más simple.",
   "cambios": [
-    "Ícono nuevo, con el fondo de la app.",
+    "Ícono nuevo, con fondo liso y línea fina.",
     "La ventana ya no usa la cuenta ni las extensiones de Edge. Por eso se abría AdBlock."
   ]
 }

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.13
+
+- Ícono más simple: fondo liso y línea fina.
+
 ## 1.16.12
 
 - Ícono nuevo: cuadrado redondeado con el fondo de la app.

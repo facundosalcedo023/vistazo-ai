@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.28.1
+
+- **Spotify:** en Windows 10, los links de podcast fallaban con «Spotify no mostró los datos». Ya se pueden analizar. Lo mismo con los comentarios de TikTok.
+- Si un podcast no está en el directorio público, Vistazo busca el mismo episodio en el YouTube de su autor y analiza ese.
+
 ## 1.28.0
 
 - **Qué se comentó:** cada video de YouTube, TikTok o Instagram trae sus comentarios al analizarlo. Se ordenan por principales, más recientes o con más me gusta, y se pueden buscar y copiar. Instagram solo muestra los primeros.

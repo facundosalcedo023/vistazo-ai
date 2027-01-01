@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.16.26
+
+- Inicio: el ojo se mueve con más calma, llegan ondas de sonido y el play salta como un resorte.
+
 ## 1.16.25
 
 - Después de actualizar, el inicio ya no se ve dos veces enteras.

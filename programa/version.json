@@ -1,10 +1,10 @@
 {
-  "version": "1.16.25",
+  "version": "1.16.26",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
   "notas": "Nueva pantalla de inicio.",
   "cambios": [
-    "Nueva pantalla de inicio: el ojo de Vistazo parpadea y mira alrededor mientras carga.",
+    "El ojo del inicio se mueve más natural, y el play salta cuando le llega un sonido.",
     "Al abrir se ve una sola pantalla de carga, no dos.",
     "La ventana siempre aparece, y adelante, al tocar el ícono.",
     "Ícono nuevo: el play de Vistazo sobre el fondo oscuro de la app."

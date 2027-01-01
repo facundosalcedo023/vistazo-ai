@@ -17,21 +17,21 @@ try{
   while(([DateTime]::UtcNow-$script:inicio).TotalSeconds -lt 3){ if(Lista){ exit 0 }; Start-Sleep -Milliseconds 120 }
   Add-Type -AssemblyName System.Windows.Forms
   Add-Type -AssemblyName System.Drawing
-  $tira=[Drawing.Image]::FromFile((Join-Path $aqui 'abriendo.png'))
-  $n=16; $an=[int]($tira.Width/$n); $al=$tira.Height
-  $cuadros=@(0..($n-1) | ForEach-Object { ([Drawing.Bitmap]$tira).Clone((New-Object Drawing.Rectangle(($_*$an),0,$an,$al)),$tira.PixelFormat) })
+  $tira=[Drawing.Bitmap]::FromFile((Join-Path $aqui 'abriendo.png'))
+  # cada cuadro mide 600x150 y van de a 8 por fila, 20 por segundo
+  function Cuadro($q){ $tira.Clone((New-Object Drawing.Rectangle((($q % 8)*600),([int][Math]::Floor($q/8)*150),600,150)),[Drawing.Imaging.PixelFormat]::Format24bppRgb) }
   $f=New-Object Windows.Forms.Form
   $f.Text='Vistazo AI'
   $f.FormBorderStyle='None'
   $f.StartPosition='CenterScreen'
-  $f.ClientSize=New-Object Drawing.Size(460,190)
+  $f.ClientSize=New-Object Drawing.Size(600,190)
   $f.BackColor=[Drawing.Color]::FromArgb(11,12,14)
   $f.TopMost=$true
   $f.ShowInTaskbar=$false
   $p=New-Object Windows.Forms.PictureBox
-  $p.SetBounds(50,55,360,80)
+  $p.SetBounds(0,20,600,150)
   $p.SizeMode='Zoom'
-  $p.Image=$cuadros[0]
+  $p.Image=Cuadro 0
   $f.Controls.Add($p)
   $script:ver=0
   $script:t0=[DateTime]::UtcNow
@@ -42,10 +42,8 @@ try{
     $script:vuelta++
     # Windows puede ocultar la primera ventana de un programa sin consola: se vuelve a mostrar
     if($script:vuelta -eq 1){ $f.Hide(); $f.Show() }
-    $z=([DateTime]::UtcNow-$script:t0).TotalMilliseconds; $m=$z % 2300; $k=10+2*([int][Math]::Floor($z/2300) % 3)
-    $q=0
-    if($m -ge 400 -and $m -lt 620){ $q=[int][Math]::Min(9,[Math]::Floor(($m-400)/24.5)+1) } elseif($m -ge 620 -and $m -lt 710){ $q=9 } elseif($m -ge 710 -and $m -lt 1130){ $q=[int][Math]::Max(0,[Math]::Ceiling(9*[Math]::Pow(1-($m-710)/420,2))) } elseif(($m -ge 1200 -and $m -lt 1260) -or ($m -ge 2100 -and $m -lt 2170)){ $q=$k } elseif($m -ge 1260 -and $m -lt 2100){ $q=$k+1 }
-    if($q -ne $script:ver){ $script:ver=$q; $p.Image=$cuadros[$q] }
+    $q=[int][Math]::Floor((([DateTime]::UtcNow-$script:t0).TotalMilliseconds % 8000)/50) % 160
+    if($q -ne $script:ver){ $script:ver=$q; $v=$p.Image; $p.Image=Cuadro $q; if($v){ $v.Dispose() } }
     if((($script:vuelta % 3) -eq 0 -and (Lista)) -or ([DateTime]::UtcNow-$script:inicio).TotalSeconds -gt 60){ $t.Stop(); $f.Close() }
   })
   $f.Add_Shown({ $t.Start() })

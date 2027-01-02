@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.31.0
+
+- **Instalación nueva:** al terminar de bajar los programas, Vistazo pregunta con qué inteligencia artificial analizar y muestra los pasos ahí mismo. Hay que elegir y conectar una para entrar. Si ya usas Claude Code en esa computadora, aparece conectado y solo tienes que tocar **Entrar a Vistazo**.
+- Si ya usabas Vistazo, no cambia nada.
+
 ## 1.30.2
 
 - **Pedidos desde Claude:** al llegar al 100 %, el video se abre solo. Antes podía quedarse en la pantalla de carga.

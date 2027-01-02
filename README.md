@@ -101,8 +101,8 @@ Elige tu sistema: **[Windows 10 u 11](#windows-10-u-11)** · **[Mac](#mac-en-pru
 4. **Si Windows dice «Windows protegió su PC»:** toca **Más información** > **Ejecutar de todas formas**. Aparece porque el instalador no tiene una firma paga.
 5. **Elige dónde instalarlo:** aparece el disco con más lugar. Para usar otro, toca **Cambiar**. Después toca **Instalar**.
 6. **Espera:** Vistazo se abre solo y baja los programas que usa (unos 2 GB) en esa misma carpeta. Puede tardar un rato.
-7. **Elige tu inteligencia artificial:** Claude, ChatGPT o Gemini. Se despliegan los pasos para conectar tu cuenta o tu clave. Es una sola vez. Si ya usas Claude Code en esa PC, se conecta solo.
-8. **Listo:** cuando diga **¡Ya está todo listo!**, toca **Entrar a la aplicación**. Te queda un ícono en el Escritorio.
+7. **Elige tu inteligencia artificial:** Claude, ChatGPT o Gemini. La pantalla aparece sola y te muestra los pasos para conectar tu cuenta o tu clave. Hace falta una para entrar, es una sola vez y después la puedes cambiar. Si ya usas Claude Code en esa PC, aparece conectado.
+8. **Listo:** cuando diga **Todo listo**, toca **Entrar a Vistazo**. Te queda un ícono en el Escritorio.
 9. **Para usar `/watch`:** abre una sesión nueva en Claude Code. Si no aparece, cierra Claude por completo y vuelve a abrirlo.
 
 **Sin bajar el ZIP:** abre **PowerShell** desde el menú Inicio, pega esta línea y presiona Enter. Después sigue desde el paso 5.
@@ -125,7 +125,7 @@ Para macOS 12 o más nuevo, con chip Apple o Intel.
 3. **Espera** a que diga **LISTO** y no cierres la Terminal antes.
 4. **Espera:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
 5. **Inicia sesión en Claude:** se abre el navegador, entras con tu cuenta y tocas **Autorizar**. Es una sola vez.
-6. **Listo:** cuando diga **¡Ya está todo listo!**, toca **Entrar a la aplicación**. Te queda en el Escritorio y en la carpeta Aplicaciones de tu usuario.
+6. **Listo:** cuando diga **Todo listo**, toca **Entrar a Vistazo**. Te queda en el Escritorio y en la carpeta Aplicaciones de tu usuario.
 7. **Para usar `/watch`:** abre una sesión nueva en Claude Code. Si no aparece, cierra Claude por completo y vuelve a abrirlo.
 
 Conviene tener Chrome, Edge o Brave: así se abre en su propia ventana. Si no, se abre en tu navegador.
@@ -145,7 +145,7 @@ Para Ubuntu, Fedora, Debian, Mint y otros de escritorio con glibc. Alpine no es 
 3. **Espera** a que diga **LISTO** y no cierres la Terminal antes.
 4. **Espera:** Vistazo se abre solo y baja los programas que usa (unos 2 GB). Puede tardar un rato.
 5. **Inicia sesión en Claude:** se abre el navegador, entras con tu cuenta y tocas **Autorizar**. Es una sola vez.
-6. **Listo:** cuando diga **¡Ya está todo listo!**, toca **Entrar a la aplicación**. Te queda en el menú de aplicaciones.
+6. **Listo:** cuando diga **Todo listo**, toca **Entrar a Vistazo**. Te queda en el menú de aplicaciones.
 7. **Para usar `/watch`:** abre una sesión nueva en Claude Code. Si no aparece, cierra Claude por completo y vuelve a abrirlo.
 
 Conviene tener Chrome, Edge o Brave: así se abre en su propia ventana. Si no, se abre en tu navegador.

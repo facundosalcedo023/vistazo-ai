@@ -169,7 +169,7 @@ Para gastar menos del plan: un modelo más pequeño (Haiku, Luna o Helium), deta
 
 ### Elegir la inteligencia artificial
 
-Ninguna viene elegida: alcanza con una, y quien usa ChatGPT o Gemini no necesita Claude. Si al instalar ya hay un Claude Code con la sesión iniciada, se usa ese. Se elige en Ajustes > **Programas** > **Con qué inteligencia artificial analizar**: se toca una opción y se despliegan los pasos.
+Ninguna viene elegida: alcanza con una, y quien usa ChatGPT o Gemini no necesita Claude. Si al instalar ya hay un Claude Code con la sesión iniciada, se usa ese. La primera vez, al terminar la instalación, aparece una pantalla para elegirla y conectarla: sin una conectada no se puede entrar. Si se cierra Vistazo en ese paso, vuelve a aparecer al abrirlo. Después se cambia en Ajustes > **Programas** > **Con qué inteligencia artificial analizar**: se toca una opción y se despliegan los pasos.
 
 | Cuál | Con la cuenta mensual | Con clave de API |
 |---|---|---|
@@ -300,7 +300,7 @@ La carpeta se elige una sola vez, al instalar: ahí van los programas y los vide
 2. Pegar la misma línea que en Mac, sin `sudo`. Si faltan `curl` o `unzip`: `sudo apt install curl unzip`, o `sudo dnf install curl unzip` en Fedora, y repetir.
 3. Esperar a que diga **LISTO**. Queda en el menú de aplicaciones.
 
-**En los tres, después:** Vistazo se abre solo y baja unos 2 GB. Después se elige la inteligencia artificial y se inicia sesión en el navegador (si ya había un Claude Code con sesión, no hace falta). Cuando diga **¡Ya está todo listo!**, tocar **Entrar a la aplicación**. Para usar `/watch`, abrir una sesión nueva en Claude Code.
+**En los tres, después:** Vistazo se abre solo y baja unos 2 GB. Después, en esa misma pantalla, se elige la inteligencia artificial y se inicia sesión en el navegador (si ya había un Claude Code con sesión, aparece conectado). Cuando diga **Todo listo**, tocar **Entrar a Vistazo**. Para usar `/watch`, abrir una sesión nueva en Claude Code.
 
 ## 7. Problemas y soluciones
 

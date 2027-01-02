@@ -767,6 +767,8 @@ body.puerta :is(#asB,#asG,#asP){display:none!important}
 #vTools #ajT{grid-template-columns:repeat(4,minmax(0,1fr))}#vTools #ajT i{width:calc((100% - 22px)/4)}
 @media (max-width:620px){.cbf,.cbr,.cbok{flex-wrap:wrap}.cbf>div,.cbr>div{flex-basis:100%}#cbD .avh,#cbD .cbc{padding-inline:18px}}
 #lqJ{width:100%;margin:22px auto 0;text-align:left}#lqJ .lqi span{text-align:left}#lqIr{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 0;min-height:38px;padding:0 16px;font-size:14.5px}#lqIr.hidden{display:none}.lq .lqi span em.gu{color:#e7b36a}
+.ficha+.cols{margin-top:20px}
+#vTools #ckBox{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:16px 18px;margin:0 0 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035)}#vTools #ckBox.hidden{display:none}#ckBox .ckt{flex:1 1 320px;min-width:0}#ckBox .ckt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3}#ckBox .ckt small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;font-weight:400;color:var(--muted)}#vTools #ckBox .tools-row{margin:0;flex:none}
 #instV{position:fixed;inset:0;z-index:85;overflow:auto;display:grid;align-items:center;padding:40px clamp(20px,5vw,60px);container-type:inline-size;background:radial-gradient(420px 330px at 50% 27%,rgba(118,28,30,.6),rgba(74,20,22,.28) 56%,transparent 100%),radial-gradient(60% 240px at 50% 0,#2a2b30 0,transparent 100%),#0c0d0f;animation:instE .5s cubic-bezier(.2,.8,.2,1) both}#instV.hidden{display:none}#instV.sale{animation:instS .42s cubic-bezier(.5,0,.8,.4) both}
 @keyframes instE{from{opacity:0;transform:scale(.985)}}@keyframes instS{to{opacity:0;transform:scale(1.03)}}
 #instV .jobwrap{width:100%;padding:0;text-align:center}#instV h1{margin:30px 0 0;font-size:clamp(28px,4.200cqw,44px);line-height:1.1;letter-spacing:-.04em;text-wrap:balance}#instV .lead{margin-top:12px;font-size:19px;color:#c3c4ca}#instV #instQue{margin:8px 0 0;min-height:24px;font-size:15.500px;color:#8d8e95}
@@ -1181,7 +1183,7 @@ const v=setInterval(()=>{if(sp.classList.contains("hidden")||ms.classList.contai
               </ol>
               <p class="note"><b>Si vuelve a pasar:</b> espera unas horas o sube los «Segundos entre videos de YouTube». Si el archivo venció, repite desde el paso 3. Para Instagram es igual, pero entrando a instagram.com y sin el paso 4.</p>
               <p class="note"><b>Cuidado:</b> ese archivo abre tu cuenta sin contraseña. No se lo mandes a nadie y bórralo de Descargas después de cargarlo.</p></div></details>
-            <div class="field hidden" id="ckBox"><span>Archivo cookies.txt</span><div class="tools-row"><button id="ckLoad" type="button">Cargar cookies.txt…</button><button id="ckDel" type="button">Quitar</button><input type="file" id="ckIn" accept=".txt,text/plain" hidden></div><span class="note" id="ckSt"></span><span class="note">Ese archivo es tu sesión: queda solo en tu carpeta de Vistazo. No se lo pases a nadie.</span></div>
+            <div class="hidden" id="ckBox"><div class="ckt"><b>Archivo cookies.txt</b><small><span id="ckSt"></span> Ese archivo es tu sesión: queda solo en tu carpeta de Vistazo. No se lo pases a nadie.</small></div><div class="tools-row"><button id="ckLoad" type="button">Cargar cookies.txt…</button><button id="ckDel" type="button">Quitar</button><input type="file" id="ckIn" accept=".txt,text/plain" hidden></div></div>
           </div>
           <div class="tools-row"><button class="primary" id="saveSet">Guardar ajustes</button></div>
           <p class="note mono" id="setNote"></p>
@@ -1254,7 +1256,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.33.1';
+const VERSION='1.33.2';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];

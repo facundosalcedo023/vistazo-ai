@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.33.2
+
+- La **Ficha** queda separada de lo que tiene debajo, igual que el resto de las secciones.
+- El recuadro **Archivo cookies.txt** de Ajustes se ve como los demás: centrado y sin espacio de sobra.
+
 ## 1.33.1
 
 - **La cola se ve siempre:** también en la pantalla de progreso, debajo del video que se está analizando. Antes solo estaba en Mis videos.

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.31.2
+
+- **Spotify:** si el episodio se analizó desde el YouTube de su autor, la pantalla del video lo dice: muestra el link de Spotify que pegaste y, abajo, el de YouTube.
+- Los videos nuevos se bajan en H.264 cuando el sitio lo ofrece, un formato que se reproduce fluido también en computadoras modestas.
+
 ## 1.31.1
 
 - Mientras se analiza, el título del video queda en el centro de la pantalla, alineado con el play.

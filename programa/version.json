@@ -1,12 +1,20 @@
 {
-  "version": "1.34.0",
+  "version": "1.35.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Duplicar aquí: al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras.",
+  "notas": "Favoritos: cada video tiene una estrella arriba a la derecha. Al tocarla, el video queda con un marco dorado y aparece en la sección nueva Favoritos, entre Canales y Perfil.",
   "cambios": [
-    "Duplicar aquí: al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras."
+    "Favoritos: cada video tiene una estrella arriba a la derecha. Al tocarla, el video queda con un marco dorado y aparece en la sección nueva Favoritos, entre Canales y Perfil.",
+    "Pedidos a YouTube: en Ajustes se ve cuántos videos pediste y con cuántos frenó YouTube. Solo anota la hora y el resultado, y queda en tu computadora."
   ],
   "historia": [
+    {
+      "v": "1.35.0",
+      "c": [
+        "Favoritos: cada video tiene una estrella arriba a la derecha. Al tocarla, el video queda con un marco dorado y aparece en la sección nueva Favoritos, entre Canales y Perfil.",
+        "Pedidos a YouTube: en Ajustes se ve cuántos videos pediste y con cuántos frenó YouTube. Solo anota la hora y el resultado, y queda en tu computadora."
+      ]
+    },
     {
       "v": "1.34.0",
       "c": [
@@ -104,13 +112,6 @@
         "Spotify: si el podcast no está en el directorio público, encuentra mejor el mismo episodio en el YouTube de su autor, y ya no lo confunde con otro de la misma serie.",
         "Los mensajes del asistente apuntan a su ojo y ya no se cortan a la mitad.",
         "El título grande ya no queda tapado: «Vistazo AI» se apoya justo sobre la línea del cuadro. También en Ajustes, en el instalador y en los avisos de versión nueva."
-      ]
-    },
-    {
-      "v": "1.28.1",
-      "c": [
-        "Spotify: en Windows 10, los links de podcast fallaban con «Spotify no mostró los datos». Ya se pueden analizar. Lo mismo con los comentarios de TikTok.",
-        "Si un podcast no está en el directorio público, Vistazo busca el mismo episodio en el YouTube de su autor y analiza ese."
       ]
     }
   ]

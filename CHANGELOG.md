@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.35.0
+
+- **Favoritos:** cada video tiene una estrella arriba a la derecha. Al tocarla, el video queda con un marco dorado y aparece en la sección nueva **Favoritos**, entre Canales y Perfil. Ahí puedes crear carpetas propias y ordenar los favoritos sin mover nada de Mis videos.
+- **Pedidos a YouTube:** en Ajustes se ve cuántos videos pediste y con cuántos frenó YouTube. Solo anota la hora y el resultado, y queda en tu computadora.
+
 ## 1.34.0
 
 - **Duplicar aquí:** al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras. Sirve también para PDF, websites y todo lo que esté guardado. Es el mismo análisis: no ocupa más lugar.

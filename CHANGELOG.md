@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.33.0
+
+- **El asistente conoce Vistazo por dentro:** le preguntas cómo se usa algo, para qué sirve un ajuste o cómo analiza, y responde con la guía de tu versión.
+- **Te ayuda con los errores:** revisa qué falló, te dice por qué y te da los pasos. Te lleva a la parte justa de Ajustes, como la guía para cargar `cookies.txt`, y puede actualizar yt-dlp.
+- Cuando un análisis falla, el botón **Ayúdame a arreglarlo** se lo pregunta por ti.
+
 ## 1.32.0
 
 - **Tu segundo cerebro:** en **Ajustes > Segundo cerebro** vinculas tu Obsidian, o cualquier carpeta de notas.

@@ -1,14 +1,22 @@
 {
-  "version": "1.33.0",
+  "version": "1.33.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "El asistente conoce Vistazo por dentro: le preguntas cómo se usa algo, para qué sirve un ajuste o cómo analiza, y responde con la guía de tu versión.",
+  "notas": "La cola se ve siempre: también en la pantalla de progreso, debajo del video que se está analizando. Antes solo estaba en Mis videos.",
   "cambios": [
-    "El asistente conoce Vistazo por dentro: le preguntas cómo se usa algo, para qué sirve un ajuste o cómo analiza, y responde con la guía de tu versión.",
-    "Te ayuda con los errores: revisa qué falló, te dice por qué y te da los pasos. Te lleva a la parte justa de Ajustes, como la guía para cargar cookies.txt, y puede actualizar yt-dlp.",
-    "Cuando un análisis falla, el botón Ayúdame a arreglarlo se lo pregunta por ti."
+    "La cola se ve siempre: también en la pantalla de progreso, debajo del video que se está analizando. Antes solo estaba en Mis videos.",
+    "Los archivos que eliges o arrastras ya no se pierden de la cola si cierras Vistazo: quedan guardados hasta que les toque.",
+    "Los videos que pides con /watch aparecen en la cola mientras esperan, y los puedes quitar."
   ],
   "historia": [
+    {
+      "v": "1.33.1",
+      "c": [
+        "La cola se ve siempre: también en la pantalla de progreso, debajo del video que se está analizando. Antes solo estaba en Mis videos.",
+        "Los archivos que eliges o arrastras ya no se pierden de la cola si cierras Vistazo: quedan guardados hasta que les toque.",
+        "Los videos que pides con /watch aparecen en la cola mientras esperan, y los puedes quitar."
+      ]
+    },
     {
       "v": "1.33.0",
       "c": [
@@ -109,12 +117,6 @@
         "Videos que subes como archivo: a la derecha dice de dónde salió, y con «Agregar el link» se completan el canal, el link y las métricas.",
         "La papelera y el asistente ya no se superponen al arrastrar.",
         "«Volver a analizar» ya no queda gris cuando termina otro análisis."
-      ]
-    },
-    {
-      "v": "1.26.4",
-      "c": [
-        "Color de las carpetas: lo que eliges en «Otro color» ahora queda guardado. Antes se veía en la carpeta, pero se perdía si cerrabas la paleta haciendo clic afuera."
       ]
     }
   ]

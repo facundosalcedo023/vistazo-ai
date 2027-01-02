@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.33.1
+
+- **La cola se ve siempre:** también en la pantalla de progreso, debajo del video que se está analizando. Antes solo estaba en Mis videos.
+- Los archivos que eliges o arrastras ya no se pierden de la cola si cierras Vistazo: quedan guardados hasta que les toque.
+- Los videos que pides con `/watch` aparecen en la cola mientras esperan, y los puedes quitar.
+
 ## 1.33.0
 
 - **El asistente conoce Vistazo por dentro:** le preguntas cómo se usa algo, para qué sirve un ajuste o cómo analiza, y responde con la guía de tu versión.

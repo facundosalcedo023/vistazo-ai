@@ -27,7 +27,7 @@ Pasos de cada análisis:
 4. **Ritmo y desarme:** cortes, silencios, volumen, música, efectos y desarme toma por toma.
 5. **Análisis:** Claude mira los cuadros, el movimiento y una segunda pasada, y escribe el informe. Después se escribe la ficha.
 
-Los videos se analizan de a uno. Los demás esperan en la cola.
+Los videos se analizan de a uno. Los demás esperan en la cola. La cola se ve en **Mis videos** y, mientras se analiza uno, debajo del progreso; ahí se pueden adelantar, quitar o pausar. Si se cierra Vistazo, la cola queda guardada, también con los archivos elegidos a mano (hasta 4 GB en espera; los que pasan ese tope llevan un aviso).
 
 ## 3. Dónde está cada cosa
 

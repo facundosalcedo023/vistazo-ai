@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.32.0
+
+- **Tu segundo cerebro:** en **Ajustes > Segundo cerebro** vinculas tu Obsidian, o cualquier carpeta de notas.
+- En cada video y en cada carpeta hay un botón, **Sumar al segundo cerebro**. Escribes qué guardar, de qué forma y a dónde, y tu inteligencia artificial escribe las notas. Si no dices a dónde va, te lo pregunta.
+- **Rutas:** puedes asignar una general y una para cada carpeta de Vistazo, y crear carpetas nuevas ahí mismo. Si en el mensaje nombras otro lugar, va a ese.
+- No cambia ni borra tus notas: crea nuevas, solo le suma a una existente si se lo pides, y todo tiene **Deshacer**.
+
 ## 1.31.2
 
 - **Spotify:** si el episodio se analizó desde el YouTube de su autor, la pantalla del video lo dice: muestra el link de Spotify que pegaste y, abajo, el de YouTube.

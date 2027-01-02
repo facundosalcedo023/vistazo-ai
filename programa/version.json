@@ -1,13 +1,18 @@
 {
-  "version": "1.33.2",
+  "version": "1.34.0",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "La Ficha queda separada de lo que tiene debajo, igual que el resto de las secciones.",
+  "notas": "Duplicar aquí: al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras.",
   "cambios": [
-    "La Ficha queda separada de lo que tiene debajo, igual que el resto de las secciones.",
-    "El recuadro Archivo cookies.txt de Ajustes se ve como los demás: centrado y sin espacio de sobra."
+    "Duplicar aquí: al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras."
   ],
   "historia": [
+    {
+      "v": "1.34.0",
+      "c": [
+        "Duplicar aquí: al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras."
+      ]
+    },
     {
       "v": "1.33.2",
       "c": [
@@ -106,14 +111,6 @@
       "c": [
         "Spotify: en Windows 10, los links de podcast fallaban con «Spotify no mostró los datos». Ya se pueden analizar. Lo mismo con los comentarios de TikTok.",
         "Si un podcast no está en el directorio público, Vistazo busca el mismo episodio en el YouTube de su autor y analiza ese."
-      ]
-    },
-    {
-      "v": "1.28.0",
-      "c": [
-        "Qué se comentó: cada video de YouTube, TikTok o Instagram trae sus comentarios al analizarlo. Se ordenan por principales, más recientes o con más me gusta, y se pueden buscar y copiar.",
-        "El mismo video en otras plataformas: en los videos verticales, pega el link de su versión de YouTube, TikTok o Instagram y se comparan las métricas lado a lado.",
-        "Un solo botón actualiza las métricas y los comentarios."
       ]
     }
   ]

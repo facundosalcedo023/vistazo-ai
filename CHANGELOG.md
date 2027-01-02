@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.34.0
+
+- **Duplicar aquí:** al duplicar una carpeta o un video, la primera opción lo deja dos veces en el mismo lugar, y después arrastras uno de los dos a donde quieras. Sirve también para PDF, websites y todo lo que esté guardado. Es el mismo análisis: no ocupa más lugar.
+
 ## 1.33.2
 
 - La **Ficha** queda separada de lo que tiene debajo, igual que el resto de las secciones.

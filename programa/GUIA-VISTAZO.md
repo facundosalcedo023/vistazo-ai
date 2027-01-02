@@ -93,7 +93,7 @@ Estados de un video: `procesando`, `listo`, `error`, `esperando-claude`.
 
 **Dentro de un video:** informe, chat para preguntar, cuadros, estadísticas, **Renombrar**, cambiar carpeta y creador, **Ver archivos**, **Volver a analizar**, **Copiar para Claude** (copia nombre, id y ruta para pegarlos en Claude Code) y **Exportar**.
 
-**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Las nuevas salen con un color y un símbolo al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.
+**Carpetas:** crear con el botón de carpeta. Al pasar el mouse: Renombrar, Duplicar, Eliminar, color y símbolo, y exportar. Al duplicar una carpeta o un video, **Duplicar aquí** lo deja dos veces en el mismo lugar, para arrastrar uno de los dos a otra carpeta; también se puede elegir el destino en la lista. Es el mismo análisis y no ocupa más lugar. Las nuevas salen con un color y un símbolo al azar. Los videos y las carpetas se ordenan y se mueven arrastrando. Los videos eliminados van a la Papelera del sistema. Todo lo que Vistazo manda ahí queda anotado, con el motivo, en `Videos/papelera.log`.
 
 **Accesos directos:** un mismo video puede estar en varias carpetas sin ocupar más lugar. El ícono de cadena con un número dice en cuántas está. Quitarlo de una carpeta no lo borra de las otras.
 

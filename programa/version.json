@@ -1,13 +1,18 @@
 {
-  "version": "1.31.0",
+  "version": "1.31.1",
   "repo": "facundosalcedo023/vistazo-ai",
   "rama": "main",
-  "notas": "Instalación nueva: al terminar de bajar los programas, Vistazo pregunta con qué inteligencia artificial analizar y muestra los pasos ahí mismo. Hay que elegir y conectar una para entrar.",
+  "notas": "Mientras se analiza, el título del video queda en el centro de la pantalla, alineado con el play.",
   "cambios": [
-    "Instalación nueva: al terminar de bajar los programas, Vistazo pregunta con qué inteligencia artificial analizar y muestra los pasos ahí mismo. Hay que elegir y conectar una para entrar.",
-    "Si ya usabas Vistazo, no cambia nada."
+    "Mientras se analiza, el título del video queda en el centro de la pantalla, alineado con el play."
   ],
   "historia": [
+    {
+      "v": "1.31.1",
+      "c": [
+        "Mientras se analiza, el título del video queda en el centro de la pantalla, alineado con el play."
+      ]
+    },
     {
       "v": "1.31.0",
       "c": [
@@ -103,15 +108,6 @@
       "v": "1.26.1",
       "c": [
         "El asistente habla en español neutro."
-      ]
-    },
-    {
-      "v": "1.26.0",
-      "c": [
-        "Tu ojo: eliges qué tan abierto está, y queda igual en la pantalla principal, el perfil, el menú y la carga.",
-        "Guarda tus colores: elige uno con «Otro color» y toca «Guardar este color».",
-        "Solo el ojo de la pantalla principal sigue el cursor. El del perfil, el del menú, el del asistente y la vista previa quedan quietos.",
-        "Se sacó el monóculo."
       ]
     }
   ]

@@ -746,6 +746,7 @@ select[data-abierta]{border-color:rgba(255,255,255,.42)}
 /* resto */.gate img{border-radius:0;width:112px;height:auto}
 .halo svg{border-radius:0!important;box-shadow:none!important}.halo::before{filter:blur(34px) brightness(.42)!important}.halo::after{display:none}
 /* pantalla de espera de la primera instalación */
+.jobwrap .tline:not(:has(.tin)){display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:6px 28px}.jobwrap .tline:not(:has(.tin))::before{content:'';width:104px}.jobwrap .tline:not(:has(.tin)) #jobRen{justify-self:start}@container (max-width:620px){.jobwrap .tline:not(:has(.tin)){grid-template-columns:minmax(0,1fr);justify-items:center}.jobwrap .tline:not(:has(.tin))::before{display:none}.jobwrap .tline:not(:has(.tin)) #jobRen{justify-self:center}}
 /* elegir la inteligencia artificial antes de entrar */
 #instI{display:none}#instV.ia #instI{display:block;text-align:left;margin-top:30px;container-type:inline-size}#instV.ia :is(#instS,.bar,.instN,#instQue,.instOk),#instV.ia .jobwrap>.tools-row{display:none!important}
 #instV.ia .jobwrap{max-width:1080px;padding-top:0}#instV.ia #instO{display:block;min-height:118px;padding:0}#instV.ia #instO .vzojo{width:min(46cqw,380px)}#instV.ia h1{margin-top:10px;font-size:clamp(26px,4cqw,40px);line-height:1.15}#instT:focus{outline:0}#instV.ia .lead{margin:10px auto 0;max-width:640px}#instV.ia .lead b{color:#fff}
@@ -1228,7 +1229,7 @@ const VALID={delFolder:['ask','subir','borrar'],engine:['claude','codex','agy','
 const MODELOS=[['Sonnet · equilibrado',[['sonnet','Sonnet (siempre el último)'],['claude-sonnet-5-6','Sonnet 5.6'],['claude-sonnet-5-5','Sonnet 5.5'],['claude-sonnet-5','Sonnet 5'],['claude-sonnet-4-6','Sonnet 4.6']]],
   ['Opus · más detalle, gasta más',[['opus','Opus (siempre el último)'],['claude-opus-5-6','Opus 5.6'],['claude-opus-5-5','Opus 5.5'],['claude-opus-5','Opus 5'],['claude-opus-4-8','Opus 4.8'],['claude-opus-4-7','Opus 4.7'],['claude-opus-4-6','Opus 4.6']]],
   ['Haiku · el que menos gasta',[['haiku','Haiku (siempre el último)'],['claude-haiku-4-5-20251001','Haiku 4.5'],['claude-haiku-5-5','Haiku 5.5']].sort((a,b)=>(a[0]==='haiku'?-1:b[0]==='haiku'?1:b[1].localeCompare(a[1])))]];
-const VERSION='1.31.0';
+const VERSION='1.31.1';
 const MODELO={auto:'Automático',...Object.fromEntries(MODELOS.flatMap(g=>g[1]))},ESF={'':'Recomendado',low:'Bajo',medium:'Medio',high:'Alto',xhigh:'Muy alto',max:'Máximo'},INST=!!window.__VZ;
 /* qué niveles acepta cada modelo. Dentro de Claude, los análisis llegan hasta Alto; con Claude Code, hasta Máximo */
 const nivelesDe=(m,ana)=>typeof FAM_ALT==='object'&&FAM_ALT[m]?['','low','medium','high',...(m==='carbon'?[]:['xhigh'])]:m==='defecto'?['','low','medium','high']:m==='auto'||/haiku-4-5/.test(m)?['']:['','low','medium','high',...(ana&&!INST?[]:/-4-6$/.test(m)?['max']:['xhigh','max'])];
@@ -1519,7 +1520,7 @@ function pintaOpMod(){const e=$('#oEngine').value||cfg('engine'),k=CLI[e]?e:'',M
 const cfg=k=>{const v=ls.get(k,DEF[k]);if(VALID[k]&&!VALID[k].includes(v))return DEF[k];if((k==='subLang'||k==='gmodel'||k==='fichaDir')&&typeof v!=='string')return DEF[k];return v};
 let D=null,sample=null;
 const S={cli:{},localQ:[],starting:false,base:'',tools:{},keys:{},lib:[],folders:[],folder:null,editing:null,view:'',cur:null,job:null,who:null,picked:null,limits:null,chatBusy:false,chat:[]};
-const STEPS=[['get','Conseguir el video','Datos, subtítulos y video'],['frames','Fotogramas','Según el nivel de detalle'],['tx','Transcripción','Subtítulos o respaldo'],['deep','Ritmo y desarme','Cortes, sonido y toma por toma'],['ai','Análisis','Claude o Gemini']];
+const STEPS=[['get','Conseguir el video','Datos, subtítulos y video'],['frames','Fotogramas','Según el nivel de detalle'],['tx','Transcripción','Subtítulos o respaldo'],['deep','Ritmo y desarme','Cortes, sonido y toma por toma'],['ai','Análisis','Con tu inteligencia artificial']];
 const DETAIL_LBL={transcript:'Solo transcripción',efficient:'Eficiente',balanced:'Equilibrado','token-burner':'Máximo'};
 let flashT;const flash=(m,ms=4800)=>{const f=$('#flash');f.textContent=m;if(asAviso(m,ms)){f.style.display='none';return}f.style.display='block';clearTimeout(flashT);flashT=setTimeout(()=>f.style.display='none',ms)};
 
@@ -1724,7 +1725,7 @@ function instCierra(){if(S.puerta)return;const v=$('#instV');for(const q of ['.s
 /* ---------- la primera vez se elige y se conecta una inteligencia artificial: sin eso no se entra ---------- */
 const puFalta=()=>INST&&!ls.get('iaElegida',false)&&!ls.get('entro',false);let puOk=false;
 function puAbre(){if(S.puerta||!puFalta()||S.job)return;S.puerta=true;puOk=false;const v=$('#instV');instOjo();clearInterval(instReloj);document.body.classList.add('puerta');$('#instI').prepend($('#iaCard .ia3'),$('#iaPan'));v.classList.remove('hidden','sale','listo','abre','pue');v.classList.add('ia');for(const q of ['.side','#main'])document.querySelector(q)?.toggleAttribute('inert',true);v.scrollTop=0;iaPinta();if(!$('#updBox')?.classList.contains('on')){$('#instT').tabIndex=-1;$('#instT').focus({preventScroll:true})}}
-function puPinta(){if(!S.puerta)return;const ok=!!S.iaVisto&&!missing().length,a=iaActual(),v=$('#instV'),q=S.ccHasta||S.quiere;if(ok&&!puOk&&iaSel){puOk=ok;iaAbre('');return}puOk=ok;v.classList.toggle('abre',!!iaSel);v.classList.toggle('pue',ok);$('#entrarB').disabled=!ok;$('#instT').textContent=ok?'Todo listo':'¿Con qué inteligencia artificial analizar?';
+function puPinta(){if(!S.puerta)return;const ok=!!S.iaVisto&&!missing().length,a=iaActual(),v=$('#instV'),q=S.ccHasta;if(ok&&!puOk&&iaSel){puOk=ok;iaAbre('');return}puOk=ok;v.classList.toggle('abre',!!iaSel);v.classList.toggle('pue',ok);$('#entrarB').disabled=!ok;$('#instT').textContent=ok?'Todo listo':'¿Con qué inteligencia artificial analizar?';
   if(ok)$('#instL').innerHTML=`Vistazo va a analizar con <b>${a?IAS[a][1]:'Gemini, con clave de API'}</b>.`;else $('#instL').textContent='Es la que mira tus videos. Elige una para entrar: después la puedes cambiar en Ajustes.';$('#puEsp').textContent=!ok&&q?'Esperando que entres en la ventana que se abrió. Vistazo lo detecta solo.':''}
 function puEntra(){if(!S.puerta||!S.iaVisto||missing().length)return;ls.set('iaElegida',true);ls.set('entro',true);S.primera=false;S.puerta=false;S.wasLocked=false;const v=$('#instV'),h=()=>{v.classList.add('hidden');v.classList.remove('ia','abre','pue','sale');$('#iaAhora').after($('#instI .ia3'),$('#iaPan'))};iaAbre('');document.body.classList.remove('puerta');for(const q of ['.side','#main'])document.querySelector(q)?.removeAttribute('inert');
   renderTools();go('home');if(RM())h();else{v.classList.add('sale');setTimeout(h,420)}setTimeout(()=>{runLocalQ();pollQueue()},700)}

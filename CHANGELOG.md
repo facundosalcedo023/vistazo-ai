@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.31.1
+
+- Mientras se analiza, el título del video queda en el centro de la pantalla, alineado con el play.
+
 ## 1.31.0
 
 - **Instalación nueva:** al terminar de bajar los programas, Vistazo pregunta con qué inteligencia artificial analizar y muestra los pasos ahí mismo. Hay que elegir y conectar una para entrar. Si ya usas Claude Code en esa computadora, aparece conectado y solo tienes que tocar **Entrar a Vistazo**.
